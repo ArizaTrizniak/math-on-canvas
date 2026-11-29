@@ -147,6 +147,10 @@
 
 .catalog-card__open {
     pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     min-height: 40px;
     padding: 0 16px;
     border-radius: 12px;
@@ -156,8 +160,14 @@
     font: inherit;
     font-size: 14px;
     font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
     box-shadow: 0 10px 30px rgba(232, 111, 29, 0.35);
+}
+
+.catalog-card__open:focus-visible {
+    outline: 2px solid var(--c-accent, #0a6c78);
+    outline-offset: 2px;
 }
 
 /* Body */

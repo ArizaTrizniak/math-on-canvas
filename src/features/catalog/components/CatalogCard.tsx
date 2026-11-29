@@ -59,10 +59,7 @@ export function CatalogCard({ doc, lang }: Props) {
           <OpenInEditorCTA
             className="catalog-card__open"
             documentId={doc.documentId}
-            title={doc.title}
-            thumbnailUrl={thumbnailUrl}
             label={strings.open}
-            intro={strings.gateIntro}
           />
         </div>
       </div>
