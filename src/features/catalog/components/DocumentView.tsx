@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { LANGUAGES } from '@/lib/i18n/constants'
 import type { CatalogDocumentMeta, DocumentSummary } from '../types'
-import { buildThumbnailUrl } from '../thumbnail'
 import { getCatalogStrings, getCategoryLabel } from '../i18n'
 import { categoryGlyph, resolveDocumentCategory } from '../taxonomy'
 import { formatCompactCount, sheetOrientation } from '../format'
@@ -28,7 +27,6 @@ export function DocumentView({ doc, lang, related }: Props) {
   const { title, description } = documentLocalizedMeta(doc, lang)
   // documentLocalizedMeta falls back to the title when there is no description.
   const hasDescription = Boolean(description) && description !== title
-  const thumbnailUrl = buildThumbnailUrl(doc.thumbnailS3Key)
   const orientation = sheetOrientation(doc.metadata)
   // Server component: rendered on the server only and never re-rendered on the client, so reading
   // the clock here cannot cause a render mismatch. Revisit when adopting Cache Components
@@ -87,10 +85,7 @@ export function DocumentView({ doc, lang, related }: Props) {
             <OpenInEditorCTA
               className="catalog-doc__cta"
               documentId={doc.documentId}
-              title={title}
-              thumbnailUrl={thumbnailUrl}
               label={strings.open}
-              intro={strings.gateIntro}
             />
             <ShareButton label={strings.share} copiedLabel={strings.shareCopied} className="catalog-doc__share" />
           </div>

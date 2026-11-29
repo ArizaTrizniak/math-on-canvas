@@ -3,8 +3,7 @@
 import React, { act, useEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { AuthUnauthenticatedError, type UserProfile } from '@/lib/auth/authTypes'
-import { saveIntent, readIntent } from '../intent'
+import { AuthUnauthenticatedError, type UserProfile } from './authTypes'
 
 const mockAuthApiClient = vi.hoisted(() => ({
   getMe: vi.fn(),
@@ -19,7 +18,6 @@ const mockAuthApiClient = vi.hoisted(() => ({
 }))
 
 const mockReloadToRecoverSession = vi.hoisted(() => vi.fn())
-const mockFlushAnalytics = vi.hoisted(() => vi.fn().mockResolvedValue(undefined))
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: vi.fn() }),
@@ -34,7 +32,6 @@ vi.mock('@/lib/i18n', () => ({
 }))
 
 vi.mock('@/common/utils/analytics', () => ({
-  flushAnalytics: mockFlushAnalytics,
   syncInternalFromRole: vi.fn(),
 }))
 
@@ -42,16 +39,15 @@ vi.mock('@/common/analytics/track', () => ({
   track: vi.fn(),
 }))
 
-vi.mock('@/lib/auth/recoverSession', () => ({
+vi.mock('./recoverSession', () => ({
   reloadToRecoverSession: mockReloadToRecoverSession,
 }))
 
-vi.mock('@/lib/auth/authApiClient', () => ({
+vi.mock('./authApiClient', () => ({
   authApiClient: mockAuthApiClient,
 }))
 
-import { AuthProvider, useAuthContext } from '@/lib/auth/authContext'
-import { CatalogIntentResume } from './CatalogIntentResume'
+import { AuthProvider, useAuthContext } from './authContext'
 
 const testUser: UserProfile = {
   userId: 'usr_1',
@@ -68,10 +64,9 @@ async function flushEffects() {
   })
 }
 
-describe('AuthProvider + CatalogIntentResume integration', () => {
+describe('AuthProvider flows', () => {
   let container: HTMLDivElement
   let root: Root
-  let assignSpy: ReturnType<typeof vi.fn>
   let latestAuth: ReturnType<typeof useAuthContext> | null = null
 
   function Probe({ onUpdate }: { onUpdate: (auth: ReturnType<typeof useAuthContext>) => void }) {
@@ -79,7 +74,7 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
     useEffect(() => {
       onUpdate(auth)
     }, [auth, onUpdate])
-    return <CatalogIntentResume />
+    return null
   }
 
   const renderProbe = () => (
@@ -91,10 +86,7 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
   beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     vi.clearAllMocks()
-    sessionStorage.clear()
     window.history.replaceState(null, '', '/en/catalog')
-    assignSpy = vi.fn()
-    vi.spyOn(window.location, 'assign').mockImplementation(assignSpy as unknown as (url: string | URL) => void)
 
     container = document.createElement('div')
     document.body.appendChild(container)
@@ -110,7 +102,7 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
     vi.restoreAllMocks()
   })
 
-  it('opens the editor after confirmSignUp auto-signIn fails and user signs in manually', async () => {
+  it('keeps the modal open when confirmSignUp auto-signIn fails and succeeds on manual signIn', async () => {
     mockAuthApiClient.getMe.mockRejectedValueOnce(new AuthUnauthenticatedError())
     mockAuthApiClient.signUp.mockResolvedValueOnce({ confirmationRequired: true, email: 'teacher@example.com' })
     mockAuthApiClient.confirmSignUp.mockResolvedValueOnce({ confirmed: true })
@@ -127,8 +119,7 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
     expect(latestAuth?.status).toBe('guest')
 
     await act(async () => {
-      saveIntent('doc-1')
-      latestAuth?.openSignUpModal('catalog')
+      latestAuth?.openSignUpModal('landing')
       await latestAuth?.submitSignUp('teacher@example.com', 'Password123!', 'Teacher')
       await latestAuth?.submitConfirmEmail('teacher@example.com', '123456')
     })
@@ -136,7 +127,6 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
 
     expect(latestAuth?.status).toBe('guest')
     expect(latestAuth?.nativeAuthModalOpen).toBe(true)
-    expect(assignSpy).not.toHaveBeenCalled()
 
     await act(async () => {
       await latestAuth?.submitSignIn('teacher@example.com', 'Password123!')
@@ -145,29 +135,9 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
 
     expect(latestAuth?.status).toBe('authenticated')
     expect(latestAuth?.nativeAuthModalOpen).toBe(false)
-    expect(assignSpy).toHaveBeenCalledTimes(1)
-    expect(assignSpy).toHaveBeenCalledWith('/editor?doc=doc-1')
   })
 
-  it('resumes intent on Google OAuth return (?auth_result=login)', async () => {
-    saveIntent('doc-2')
-    window.history.replaceState(null, '', '/en/catalog?auth_result=login')
-    mockAuthApiClient.getMe.mockResolvedValueOnce(testUser)
-
-    await act(async () => {
-      root.render(renderProbe())
-    })
-    await flushEffects()
-
-    expect(assignSpy).toHaveBeenCalledTimes(1)
-    expect(assignSpy).toHaveBeenCalledWith('/editor?doc=doc-2')
-    expect(readIntent()).toBeNull()
-  })
-
-  // AUTH_INIT_DONE (guest) and OPEN_OAUTH_ERROR must land in the same render: a guest render
-  // with the modal closed in between would clear the intent before the retry banner shows.
-  it('keeps intent while the OAuth error banner is open (?auth_error=access_denied) and clears it on close', async () => {
-    saveIntent('doc-6')
+  it('opens the OAuth error banner alongside AUTH_INIT_DONE (?auth_error=access_denied)', async () => {
     window.history.replaceState(null, '', '/en/catalog?auth_error=access_denied')
     mockAuthApiClient.getMe.mockRejectedValueOnce(new AuthUnauthenticatedError())
 
@@ -178,51 +148,16 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
 
     expect(latestAuth?.status).toBe('guest')
     expect(latestAuth?.nativeAuthModalOpen).toBe(true)
-    expect(readIntent()).toBe('doc-6')
 
     await act(async () => {
       latestAuth?.closeNativeAuthModal()
     })
     await flushEffects()
 
-    expect(readIntent()).toBeNull()
-    expect(assignSpy).not.toHaveBeenCalled()
+    expect(latestAuth?.nativeAuthModalOpen).toBe(false)
   })
 
-  it('clears intent when guest closes the modal and does not redirect on later sign-in', async () => {
-    mockAuthApiClient.getMe
-      .mockRejectedValueOnce(new AuthUnauthenticatedError())
-      .mockResolvedValueOnce(testUser)
-    mockAuthApiClient.signIn.mockResolvedValueOnce({ success: true })
-
-    await act(async () => {
-      root.render(renderProbe())
-    })
-    await flushEffects()
-
-    await act(async () => {
-      saveIntent('doc-3')
-      latestAuth?.openSignUpModal('catalog')
-    })
-    expect(readIntent()).toBe('doc-3')
-
-    await act(async () => {
-      latestAuth?.closeNativeAuthModal()
-    })
-    await flushEffects()
-
-    expect(readIntent()).toBeNull()
-
-    await act(async () => {
-      latestAuth?.openSignInModal('landing')
-      await latestAuth?.submitSignIn('teacher@example.com', 'Password123!')
-    })
-    await flushEffects()
-
-    expect(assignSpy).not.toHaveBeenCalled()
-  })
-
-  it('closes modal and redirects when CTA was clicked while auth status was loading', async () => {
+  it('closes a modal opened during loading once getMe resolves authenticated', async () => {
     let resolveGetMe!: (user: UserProfile) => void
     mockAuthApiClient.getMe.mockReturnValueOnce(
       new Promise<UserProfile>((resolve) => {
@@ -237,12 +172,10 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
     expect(latestAuth?.status).toBe('loading')
 
     await act(async () => {
-      saveIntent('doc-4')
-      latestAuth?.openSignUpModal('catalog')
+      latestAuth?.openSignUpModal('landing')
     })
 
     expect(latestAuth?.nativeAuthModalOpen).toBe(true)
-    expect(assignSpy).not.toHaveBeenCalled()
 
     await act(async () => {
       resolveGetMe(testUser)
@@ -251,11 +184,9 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
 
     expect(latestAuth?.status).toBe('authenticated')
     expect(latestAuth?.nativeAuthModalOpen).toBe(false)
-    expect(assignSpy).toHaveBeenCalledTimes(1)
-    expect(assignSpy).toHaveBeenCalledWith('/editor?doc=doc-4')
   })
 
-  it('keeps intent across reloadToRecoverSession when finishSignIn cannot load getMe', async () => {
+  it('calls reloadToRecoverSession and keeps the modal open when getMe fails after signIn', async () => {
     mockAuthApiClient.getMe
       .mockRejectedValueOnce(new AuthUnauthenticatedError())
       .mockRejectedValueOnce(new Error('network glitch'))
@@ -267,14 +198,12 @@ describe('AuthProvider + CatalogIntentResume integration', () => {
     await flushEffects()
 
     await act(async () => {
-      saveIntent('doc-5')
-      latestAuth?.openSignUpModal('catalog')
+      latestAuth?.openSignUpModal('landing')
       await latestAuth?.submitSignIn('teacher@example.com', 'Password123!')
     })
     await flushEffects()
 
     expect(mockReloadToRecoverSession).toHaveBeenCalledTimes(1)
-    expect(readIntent()).toBe('doc-5')
-    expect(assignSpy).not.toHaveBeenCalled()
+    expect(latestAuth?.nativeAuthModalOpen).toBe(true)
   })
 })
