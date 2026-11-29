@@ -176,7 +176,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
             // router.refresh() does not re-run the session check; without a reload the page
             // would keep showing "Sign in" although the user is signed in. Keep the modal
-            // open until reload so a pending catalog intent is not cleared as guest state.
+            // open until reload so the page does not flash the guest state.
             void reloadToRecoverSession()
         }
     }, [router])
