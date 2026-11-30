@@ -13,6 +13,7 @@ import { buildSlug } from '@/features/catalog/slug'
 import { hreflangAlternates } from '@/features/catalog/seo/metadata'
 import { collectionPage, breadcrumbList } from '@/features/catalog/seo/jsonld'
 import { getCatalogStrings, getCategoryLabel } from '@/features/catalog/i18n'
+import { JsonLd } from '@/common/seo/JsonLd'
 
 export const revalidate = 300
 
@@ -89,14 +90,8 @@ export default async function CategoryHubPage({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCollection) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
-            />
+            <JsonLd data={jsonLdCollection} />
+            <JsonLd data={jsonLdBreadcrumb} />
             <CatalogShell lang={lang as LanguageCode} pathSuffix={`/catalog/category/${category}`}>
                 <Suspense fallback={null}><RememberListUrl /></Suspense>
                 <nav aria-label="Breadcrumb">

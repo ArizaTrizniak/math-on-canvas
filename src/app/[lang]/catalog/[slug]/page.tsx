@@ -13,6 +13,7 @@ import { resolveDocumentCategory } from '@/features/catalog/taxonomy'
 import { pickRelated } from '@/features/catalog/docPage'
 import { CatalogShell } from '@/features/catalog/components/CatalogShell'
 import { BackToResults } from '@/features/catalog/components/BackToResults'
+import { JsonLd } from '@/common/seo/JsonLd'
 
 export const revalidate = 300
 
@@ -108,14 +109,8 @@ export default async function CatalogDocumentPage({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-            />
+            <JsonLd data={creativeWorkJsonLd} />
+            <JsonLd data={breadcrumbJsonLd} />
             <CatalogShell lang={lang as LanguageCode} pathSuffix={`/catalog/${slug}`}>
                 <div className="catalog-doc-nav">
                     <nav aria-label="Breadcrumb">
