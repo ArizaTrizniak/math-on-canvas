@@ -12,6 +12,7 @@ import { getCatalogStrings } from '@/features/catalog/i18n'
 import { CatalogShell } from '@/features/catalog/components/CatalogShell'
 import { RememberListUrl } from '@/features/catalog/components/RememberListUrl'
 import { Suspense } from 'react'
+import { JsonLd } from '@/common/seo/JsonLd'
 
 export const revalidate = 300
 
@@ -86,14 +87,8 @@ export default async function TagHubPage({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCollection) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
-            />
+            <JsonLd data={jsonLdCollection} />
+            <JsonLd data={jsonLdBreadcrumb} />
             <CatalogShell lang={lang as LanguageCode} pathSuffix={`/catalog/tag/${encodedTag}`}>
                 <Suspense fallback={null}><RememberListUrl /></Suspense>
                 <nav aria-label="Breadcrumb">

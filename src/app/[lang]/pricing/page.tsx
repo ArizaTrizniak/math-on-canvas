@@ -7,6 +7,7 @@ import pricingEN from '@/lib/i18n/locales/en/pricing.json'
 import pricingRU from '@/lib/i18n/locales/ru/pricing.json'
 import pricingES from '@/lib/i18n/locales/es/pricing.json'
 import pricingDE from '@/lib/i18n/locales/de/pricing.json'
+import { JsonLd } from '@/common/seo/JsonLd'
 
 const metaTranslations: Record<string, { title: string; description: string }> = {
     en: pricingEN.meta,
@@ -86,10 +87,7 @@ export default async function PricingRoutePage({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
-            />
+            <JsonLd data={schemaOrg} />
             <PricingPage lang={lang as LanguageCode} />
         </>
     )

@@ -3,6 +3,7 @@ import { BASE_URL } from '@/lib/site'
 import { LANGUAGES, type LanguageCode } from '@/lib/i18n/constants'
 import LandingPage from '@/app/(marketing)/landing/LandingPage'
 import { buildLandingJsonLd } from '@/features/landing/jsonld'
+import { JsonLd } from '@/common/seo/JsonLd'
 
 // Metadata (title, description, canonical, hreflang, OG, Twitter) is owned by
 // the [lang] layout — defining it here too would override the layout's
@@ -30,10 +31,7 @@ export default async function LangPage({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <LandingPage lang={langCode} />
         </>
     )

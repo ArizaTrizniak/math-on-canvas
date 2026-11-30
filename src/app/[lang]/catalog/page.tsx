@@ -16,6 +16,7 @@ import { buildCatalogHref, clearFiltersHref, hasActiveFilters, parseTags } from 
 import { CatalogShell } from '@/features/catalog/components/CatalogShell'
 import { TopRanked } from '@/features/catalog/components/TopRanked'
 import { CatalogPagination } from '@/features/catalog/components/CatalogPagination'
+import { JsonLd } from '@/common/seo/JsonLd'
 
 export const revalidate = 300
 
@@ -121,10 +122,7 @@ export default async function CatalogHubPage({
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <CatalogShell lang={lang} pathSuffix="/catalog">
                 <section className="catalog-hero">
                     <span className="catalog-hero__pill">
