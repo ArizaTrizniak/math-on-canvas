@@ -53,7 +53,10 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     if (isUnprefixedSectionPath(pathname)) {
         const url = request.nextUrl.clone()
         url.pathname = `/${getLangFromRequest(request)}${pathname}`
-        return NextResponse.redirect(url, 308)
+        const response = NextResponse.redirect(url, 308)
+        // A 308 is cacheable by default, and a cached one would ignore a later change of the lang cookie.
+        response.headers.set('Cache-Control', 'no-store')
+        return response
     }
 
     // Set x-lang header for lang-prefixed paths

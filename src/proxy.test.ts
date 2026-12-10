@@ -14,6 +14,7 @@ async function expectRedirect(path: string, location: string, headers: Record<st
     const response = await proxy(request(path, headers))
     expect(response.status).toBe(308)
     expect(response.headers.get('location')).toBe(`${ORIGIN}${location}`)
+    expect(response.headers.get('cache-control')).toBe('no-store')
 }
 
 async function expectPassThrough(path: string) {
