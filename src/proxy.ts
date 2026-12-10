@@ -10,6 +10,23 @@ const LANG_CODES = ['en', 'ru', 'es', 'de'] as const
 // first, otherwise a request could simply declare itself an admin.
 const AUTH_HEADERS = ['x-user-id', 'x-user-role', 'x-user-ent'] as const
 
+// Sections of src/app/[lang]/ that crawlers request without the language prefix.
+const SECTION_PATHS = ['/catalog', '/pricing']
+const SECTION_PREFIXES = ['/catalog/']
+
+// With STAGING_API_PROXY set, local dev calls the documents API on its own origin,
+// and next.config.ts rewrites those calls to staging only after the proxy has run.
+const DOCUMENTS_API_PATH = '/catalog/documents'
+
+function isDocumentsApiPath(pathname: string): boolean {
+    return pathname === DOCUMENTS_API_PATH || pathname.startsWith(`${DOCUMENTS_API_PATH}/`)
+}
+
+function isUnprefixedSectionPath(pathname: string): boolean {
+    if (isDocumentsApiPath(pathname)) return false
+    return SECTION_PATHS.includes(pathname) || SECTION_PREFIXES.some(prefix => pathname.startsWith(prefix))
+}
+
 function clearAccessTokenCookie(response: NextResponse): void {
     response.cookies.set('access_token', '', { maxAge: 0, path: '/' })
 }
@@ -31,6 +48,12 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
         const url = request.nextUrl.clone()
         url.pathname = `/${lang}`
         return NextResponse.redirect(url)
+    }
+
+    if (isUnprefixedSectionPath(pathname)) {
+        const url = request.nextUrl.clone()
+        url.pathname = `/${getLangFromRequest(request)}${pathname}`
+        return NextResponse.redirect(url, 308)
     }
 
     // Set x-lang header for lang-prefixed paths
