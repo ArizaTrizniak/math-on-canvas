@@ -1,6 +1,10 @@
+import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import LanguageSwitch from '@/app/(marketing)/landing/widgets/LanguageSwitch/LandingLanguageSwitch'
 import { TIERS } from '@/lib/pricing/tiers'
+import { LEGAL_SLUGS } from '@/lib/site'
+import { getLegalContent } from '@/lib/legal/content'
 import { PricingCard } from './PricingCard'
 import type { LanguageCode } from '@/lib/i18n/constants'
 import pricingEN from '@/lib/i18n/locales/en/pricing.json'
@@ -24,6 +28,7 @@ interface PricingPageProps {
 
 export function PricingPage({ lang }: PricingPageProps) {
     const t = translations[lang]
+    const legal = getLegalContent(lang)
 
     return (
         <div className="pricing">
@@ -43,6 +48,8 @@ export function PricingPage({ lang }: PricingPageProps) {
                     />
                     <span className="pricing__brand-title">Math on Canvas</span>
                 </Link>
+
+                <LanguageSwitch currentLang={lang} pathSuffix="/pricing" />
             </header>
 
             <main className="pricing__main">
@@ -56,10 +63,28 @@ export function PricingPage({ lang }: PricingPageProps) {
                         <PricingCard key={tier.id} tier={tier} t={t} lang={lang} />
                     ))}
                 </div>
+
+                <p className="pricing__billing-note">
+                    {t.billingNote}{' '}
+                    <Link href={`/${lang}/refund`} className="pricing__billing-link">
+                        {t.refundLink}
+                    </Link>
+                    .
+                </p>
             </main>
 
             <footer className="pricing__footer">
-                {t.footer}
+                <span className="pricing__footer-tagline">{t.footer}</span>
+                <nav className="pricing__footer-nav" aria-label={legal.nav.legalMenu}>
+                    {LEGAL_SLUGS.map((slug, index) => (
+                        <Fragment key={slug}>
+                            {index > 0 && <span aria-hidden="true">·</span>}
+                            <Link href={`/${lang}/${slug}`} className="pricing__footer-link">
+                                {legal.nav[slug]}
+                            </Link>
+                        </Fragment>
+                    ))}
+                </nav>
             </footer>
         </div>
     )

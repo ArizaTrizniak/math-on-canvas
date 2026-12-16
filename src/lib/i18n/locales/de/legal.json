@@ -1,0 +1,151 @@
+{
+    "nav": {
+        "legalMenu": "Rechtliche Seiten",
+        "home": "Startseite",
+        "pricing": "Preise",
+        "refund": "Rückerstattungsrichtlinie",
+        "terms": "Nutzungsbedingungen",
+        "privacy": "Datenschutzerklärung"
+    },
+    "lastUpdated": "Zuletzt aktualisiert: {{date}}",
+    "contactHeading": "Kontakt",
+    "contactBody": "Fragen zu dieser Richtlinie oder Ihrem Konto? Schreiben Sie uns an {{email}}.",
+    "pages": {
+        "refund": {
+            "meta": {
+                "title": "Rückerstattungsrichtlinie — Math on Canvas",
+                "description": "Wie Rückerstattungen für den einmaligen 30-Tage-Kreuzworträtsel-Pass von Math on Canvas funktionieren."
+            },
+            "title": "Rückerstattungsrichtlinie",
+            "lead": "Math on Canvas bietet eine kostenlose Vorschau vor dem Kauf und einmalige Pässe ohne automatische Verlängerung. Wenn bei einem Kauf etwas schiefgelaufen ist, schreiben Sie uns — wir prüfen Ihr Anliegen umgehend.",
+            "sections": [
+                {
+                    "heading": "1. Einmaliger Pass und kostenlose Vorschau",
+                    "paragraphs": [
+                        "Der 30-Tage-Kreuzworträtsel-Pass ist ein einmaliger digitaler Kauf ohne automatische Verlängerung. Vor dem Kauf können Sie das Werkzeug kostenlos öffnen, Wörter und Hinweise eingeben und die erzeugte Vorschau prüfen."
+                    ]
+                },
+                {
+                    "heading": "2. So beantragen Sie eine Rückerstattung",
+                    "paragraphs": [
+                        "Senden Sie eine E-Mail an {{email}} von der mit Ihrem Math-on-Canvas-Konto verknüpften Adresse (oder nennen Sie Ihre Konto-E-Mail und das ungefähre Kaufdatum)."
+                    ],
+                    "bullets": [
+                        "Wir prüfen Anfragen umgehend und bemühen uns um eine Antwort innerhalb von 2 Werktagen.",
+                        "Rückerstattungen werden im Einzelfall geprüft und sind keine bedingungslose Garantie.",
+                        "Bei genehmigter Rückerstattung endet der aktive Zugang des erstatteten Passes; bereits exportierte Arbeitsblätter und PDFs bleiben bei Ihnen."
+                    ]
+                },
+                {
+                    "heading": "3. Rückbuchungen und Streitfälle",
+                    "paragraphs": [
+                        "Bitte kontaktieren Sie zuerst {{email}}, bevor Sie eine Rückbuchung bei Ihrer Bank eröffnen — eine direkte Rückerstattung ist für alle schneller und einfacher. Für Zahlungen mit einem bereits laufenden Streitfall stellen wir keine zweite Rückerstattung aus."
+                    ]
+                },
+                {
+                    "heading": "4. Bearbeitungszeit",
+                    "paragraphs": [
+                        "Genehmigte Rückerstattungen werden über unseren Zahlungsanbieter auf die ursprüngliche Zahlungsmethode zurücküberwiesen. Je nach Bank dauert die Gutschrift in der Regel 5–10 Werktage."
+                    ]
+                }
+            ]
+        },
+        "terms": {
+            "meta": {
+                "title": "Nutzungsbedingungen — Math on Canvas",
+                "description": "Bedingungen für die Nutzung des Math on Canvas Web-Editors, des Vorlagenkatalogs und kostenpflichtiger Pässe."
+            },
+            "title": "Nutzungsbedingungen",
+            "lead": "Durch den Zugriff auf oder die Nutzung von Math on Canvas (www.math-on-canvas.com) stimmen Sie diesen Nutzungsbedingungen zu.",
+            "sections": [
+                {
+                    "heading": "1. Der Dienst",
+                    "paragraphs": [
+                        "Math on Canvas ist ein Online-Editor für mathematische Arbeitsblätter, Diagramme, LaTeX-Formeln und Kreuzworträtsel. Grundlegende Bearbeitungs- und Exportfunktionen stehen im Gastmodus ohne Konto zur Verfügung; mit einem kostenlosen Konto können Sie Quelldateien speichern und optionale kostenpflichtige Funktionen nutzen."
+                    ]
+                },
+                {
+                    "heading": "2. Konten und Sicherheit",
+                    "paragraphs": [
+                        "Sie sind für den Schutz Ihres Kontozugangs und alle Aktivitäten unter Ihrem Konto verantwortlich. Bitte geben Sie korrekte Registrierungsdaten an und informieren Sie {{email}} bei Verdacht auf unbefugten Zugriff."
+                    ]
+                },
+                {
+                    "heading": "3. Kostenpflichtige Pässe und Preise",
+                    "paragraphs": [
+                        "Optionale kostenpflichtige Module (wie der 30-Tage-Kreuzworträtsel-Pass) werden als einmalige Pässe in USD ohne automatische Verlängerung angeboten. Gegebenenfalls anfallende Umsatz- oder Mehrwertsteuer wird beim Checkout vom Zahlungsanbieter berechnet und angezeigt. Rückerstattungen richten sich nach unserer Rückerstattungsrichtlinie."
+                    ]
+                },
+                {
+                    "heading": "4. Ihre Inhalte und zulässige Nutzung",
+                    "paragraphs": [
+                        "Sie behalten alle Rechte an den von Ihnen in Math on Canvas erstellten Arbeitsblättern, Postern, Formeln und Kreuzworträtseln. Sie verpflichten sich, unsere APIs nicht zu missbrauchen, Zugriffskontrollen nicht zu umgehen, kein automatisiertes Massen-Scraping durchzuführen und keine rechtswidrigen oder schädlichen Inhalte hochzuladen."
+                    ]
+                },
+                {
+                    "heading": "5. Verfügbarkeit und Haftungsbeschränkung",
+                    "paragraphs": [
+                        "Math on Canvas wird „wie besehen“ und „nach Verfügbarkeit“ bereitgestellt. Da lokale Dokumente im Browser gespeichert werden, sofern Sie sie nicht exportieren, empfehlen wir Sicherungskopien wichtiger Dateien. Soweit gesetzlich zulässig, haftet Math on Canvas nicht für mittelbare Schäden oder Datenverlust durch das Löschen des Browserspeichers."
+                    ]
+                },
+                {
+                    "heading": "6. Änderungen dieser Bedingungen",
+                    "paragraphs": [
+                        "Wir können diese Bedingungen aktualisieren, wenn neue Funktionen oder Zahlungsoptionen hinzukommen. Die jeweils aktuelle Fassung wird mit Aktualisierungsdatum auf dieser Seite veröffentlicht."
+                    ]
+                }
+            ]
+        },
+        "privacy": {
+            "meta": {
+                "title": "Datenschutzerklärung — Math on Canvas",
+                "description": "Wie Math on Canvas mit Kontodaten, lokal gespeicherten Dokumenten, Analytik und Zahlungsdaten umgeht."
+            },
+            "title": "Datenschutzerklärung",
+            "lead": "Wir erheben nur die minimal notwendigen Daten für den Betrieb von Konten, die Bereitstellung gekaufter Zugänge und die Verbesserung von Math on Canvas.",
+            "sections": [
+                {
+                    "heading": "1. Welche Daten wir erheben",
+                    "paragraphs": [
+                        "Sie können den Editor als Gast ohne Konto nutzen. Bei Registrierung oder Anmeldung (per E-Mail/Passwort oder Google über AWS Cognito) speichern wir Konto-ID, E-Mail-Adresse, Anzeigenamen, Rolle und aktive Berechtigungen."
+                    ]
+                },
+                {
+                    "heading": "2. Ihre Dokumente und lokaler Speicher",
+                    "paragraphs": [
+                        "Arbeitsblätter und Kreuzworträtsel werden lokal in Ihrem Browser (localStorage und IndexedDB) gespeichert. Inhalte werden nur dann an unsere Server gesendet, wenn Sie ausdrücklich eine Serverfunktion nutzen (z. B. KI-Generierung oder Cloud-Veröffentlichung)."
+                    ]
+                },
+                {
+                    "heading": "3. Zahlungsdaten",
+                    "paragraphs": [
+                        "Zahlungen werden über unseren externen Zahlungsanbieter auf einer gehosteten Checkout-Seite abgewickelt. Math on Canvas erhält oder speichert niemals Ihre Kartennummer oder Ihren CVV-Code. Wir speichern nur technische Kauf-IDs, Produkt-SKU, Status und Ablaufdatum zur Berechtigungsprüfung."
+                    ]
+                },
+                {
+                    "heading": "4. Cookies und Analytik",
+                    "paragraphs": [
+                        "Wir verwenden notwendige Cookies für Ihre Anmeldung (HttpOnly-Authentifizierungs-Cookies) und Ihre Sprachauswahl. Auf www.math-on-canvas.com nutzen wir außerdem Google Analytics 4 für aggregierte Produktmetriken (Seitenaufrufe und Funktionsereignisse). Dokumentinhalte, Formeln, Kreuzworträtsel-Hinweise und E-Mail-Adressen werden niemals an die Analytik gesendet."
+                    ]
+                },
+                {
+                    "heading": "5. Dienstleister",
+                    "paragraphs": [
+                        "Für den Betrieb des Dienstes arbeiten wir mit bewährten Infrastrukturanbietern zusammen:"
+                    ],
+                    "bullets": [
+                        "Amazon Web Services (AWS) für Authentifizierung, Abrechnungsdaten und Backend-APIs.",
+                        "Vercel für Web-Hosting und Auslieferung.",
+                        "Google Analytics 4 für aggregierte Nutzungsanalysen ohne personenbezogene Daten."
+                    ]
+                },
+                {
+                    "heading": "6. Ihre Rechte und Datenlöschung",
+                    "paragraphs": [
+                        "Sie können jederzeit per E-Mail an {{email}} Auskunft, Berichtigung oder Löschung Ihrer Kontodaten anfordern. Wir antworten umgehend und löschen Ihre Daten, soweit keine gesetzlichen Aufbewahrungspflichten (z. B. aus Steuer- oder Buchhaltungsrecht) entgegenstehen."
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -14,6 +14,8 @@ import LanguageSwitch from '@/app/(marketing)/landing/widgets/LanguageSwitch/Lan
 import { LandingAuthSlot } from '@/app/(marketing)/landing/widgets/LandingAuthSlot/LandingAuthSlot'
 import { LandingCTALink } from '@/app/(marketing)/landing/widgets/LandingCTALink/LandingCTALink'
 import { getCatalogStrings } from '../i18n'
+import { LEGAL_SLUGS } from '@/lib/site'
+import { getLegalContent } from '@/lib/legal/content'
 import './CatalogShell.css'
 
 const landing = { en: landingEN, ru: landingRU, es: landingES, de: landingDE } as const
@@ -31,6 +33,7 @@ export function CatalogShell({ lang, pathSuffix, children }: Props) {
   const t = landing[lang]
   const tCommon = common[lang]
   const tCatalog = getCatalogStrings(lang)
+  const tLegal = getLegalContent(lang)
   const catalogHref = `/${lang}/catalog`
   const pricingHref = `/${lang}/pricing`
 
@@ -85,6 +88,9 @@ export function CatalogShell({ lang, pathSuffix, children }: Props) {
           <span className="catalog-shell__footer-links">
             <Link href={catalogHref}>{tCatalog.nav}</Link>
             <Link href={pricingHref}>{t.cta.pricing}</Link>
+            {LEGAL_SLUGS.map((slug) => (
+              <Link key={slug} href={`/${lang}/${slug}`}>{tLegal.nav[slug]}</Link>
+            ))}
           </span>
         </div>
       </footer>

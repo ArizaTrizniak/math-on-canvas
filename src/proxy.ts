@@ -11,7 +11,7 @@ const LANG_CODES = ['en', 'ru', 'es', 'de'] as const
 const AUTH_HEADERS = ['x-user-id', 'x-user-role', 'x-user-ent'] as const
 
 // Sections of src/app/[lang]/ that crawlers request without the language prefix.
-const SECTION_PATHS = ['/catalog', '/pricing']
+const SECTION_PATHS = ['/catalog', '/pricing', '/refund', '/terms', '/privacy']
 const SECTION_PREFIXES = ['/catalog/']
 
 // With STAGING_API_PROXY set, local dev calls the documents API on its own origin,

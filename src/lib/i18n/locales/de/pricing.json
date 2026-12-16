@@ -1,11 +1,12 @@
 {
     "meta": {
         "title": "Preise — Math on Canvas",
-        "description": "Math on Canvas ist kostenlos. Sehen Sie, was in den Gast- und Gratis-Plänen enthalten ist, und was im Pro-Plan kommen wird."
+        "description": "Math on Canvas ist kostenlos. Sehen Sie Gast, Gratis, den einmaligen 30-Tage-Kreuzworträtsel-Pass ($5) und den kommenden Pro-Plan."
     },
     "nav": "Preise",
     "headline": "Einfache, transparente Preise",
-    "subline": "Kostenlos starten. Upgraden, wenn Sie mehr brauchen.",
+    "subline": "Kostenlos starten. Einmaligen Pass hinzufügen, wenn Sie mehr brauchen.",
+    "badgeSoon": "BALD",
     "tiers": {
         "guest": {
             "name": "Gast",
@@ -16,8 +17,14 @@
         "free": {
             "name": "Gratis",
             "price": "Kostenlos",
-            "priceNote": "",
+            "priceNote": "Kostenloses Konto",
             "cta": "Registrieren"
+        },
+        "crosswords": {
+            "name": "Kreuzworträtsel-Pass",
+            "price": "$5",
+            "priceNote": "Einmalig · 30 Tage · Keine automatische Verlängerung",
+            "cta": "Im Editor testen"
         },
         "pro": {
             "name": "Pro",
@@ -36,9 +43,16 @@
         "export": "Export als PDF, PNG, SVG",
         "languages": "Benutzeroberfläche in 4 Sprachen",
         "sourceSave": "Quelldateien speichern — später laden und bearbeiten",
+        "crosswordPreview": "Kostenlose Kreuzworträtsel-Vorschau vor dem Kauf",
+        "crosswordPassUnlimited": "Unbegrenztes Einfügen und Bearbeiten von Kreuzworträtseln für 30 Tage",
+        "crosswordNoAutoRenew": "Einmalzahlung — keine automatische Verlängerung",
+        "crosswordAlwaysPrint": "Gespeicherte Arbeitsblätter lassen sich jederzeit mit Lösungsblatt drucken und als PDF exportieren",
+        "crosswordBuyInEditor": "Kauf direkt im Editor, sobald die Zahlung freigeschaltet ist",
         "ai": "KI-Assistent: Formen und Formeln per Text generieren",
         "cloud": "Cloud-Projektspeicher",
         "share": "Projekte per Link teilen (nur Ansicht)"
     },
+    "billingNote": "Pässe werden direkt im Editor ohne wiederkehrendes Abo gekauft. Rückerstattung gewünscht? Lesen Sie unsere",
+    "refundLink": "Rückerstattungsrichtlinie",
     "footer": "Für Mathematik- und Geometrieprojekte entwickelt"
 }

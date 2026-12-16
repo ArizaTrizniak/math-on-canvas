@@ -12,53 +12,62 @@ interface PricingCardProps {
 }
 
 export function PricingCard({ tier, t, lang }: PricingCardProps) {
-    const tt = t.tiers[tier.id as keyof typeof t.tiers]
+    const tt = t.tiers[tier.id]
+    const isMutedComingSoon = tier.comingSoon && tier.id === 'pro'
 
     const cardClass = [
         'pricing-card',
         tier.highlighted ? 'pricing-card--highlighted' : '',
-        tier.comingSoon ? 'pricing-card--coming-soon' : '',
+        tier.id === 'crosswords' ? 'pricing-card--pass' : '',
+        isMutedComingSoon ? 'pricing-card--coming-soon' : '',
     ].filter(Boolean).join(' ')
 
     return (
-        <div className={cardClass}>
-            <div className="pricing-card__header">
+        <article className={cardClass}>
+            <header className="pricing-card__header">
                 <h2 className="pricing-card__name">
-                    {tt.name}
+                    <span>{tt.name}</span>
                     {tier.comingSoon && (
-                        <span className="pricing-card__badge">SOON</span>
+                        <span className="pricing-card__badge">{t.badgeSoon}</span>
                     )}
                 </h2>
                 <p className="pricing-card__price">{tt.price}</p>
                 <p className="pricing-card__price-note">{tt.priceNote}</p>
-            </div>
+            </header>
 
             <ul className="pricing-card__features">
                 {tier.featureKeys.map((key) => (
                     <li key={key} className="pricing-card__feature">
                         <span className="pricing-card__check" aria-hidden="true">✓</span>
-                        {t.features[key as keyof typeof t.features]}
+                        <span>{t.features[key as keyof typeof t.features]}</span>
                     </li>
                 ))}
             </ul>
 
-            {tier.id === 'guest' && (
-                <Link href="/editor" className="pricing-card__cta pricing-card__cta--ghost">
-                    {tt.cta}
-                </Link>
-            )}
-            {tier.id === 'free' && (
-                <SignUpButton label={tt.cta} lang={lang} />
-            )}
-            {tier.id === 'pro' && (
-                <button
-                    type="button"
-                    className="pricing-card__cta pricing-card__cta--disabled"
-                    disabled
-                >
-                    {tt.cta}
-                </button>
-            )}
-        </div>
+            <footer className="pricing-card__footer">
+                {tier.id === 'guest' && (
+                    <Link href="/editor" className="pricing-card__cta pricing-card__cta--ghost">
+                        {tt.cta}
+                    </Link>
+                )}
+                {tier.id === 'free' && (
+                    <SignUpButton label={tt.cta} lang={lang} />
+                )}
+                {tier.id === 'crosswords' && (
+                    <Link href="/editor" className="pricing-card__cta pricing-card__cta--ghost">
+                        {tt.cta}
+                    </Link>
+                )}
+                {tier.id === 'pro' && (
+                    <button
+                        type="button"
+                        className="pricing-card__cta pricing-card__cta--disabled"
+                        disabled
+                    >
+                        {tt.cta}
+                    </button>
+                )}
+            </footer>
+        </article>
     )
 }
