@@ -248,7 +248,8 @@
 
 .catalog-shell__footer-links {
     display: flex;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 10px 18px;
 }
 
 .catalog-shell__footer a {

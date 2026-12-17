@@ -88,6 +88,10 @@ describe('sitemap', () => {
 
     expect(urls).toContain('https://www.math-on-canvas.com/en')
     expect(urls).toContain('https://www.math-on-canvas.com/en/pricing')
+    expect(urls).toContain('https://www.math-on-canvas.com/en/refund')
+    expect(urls).toContain('https://www.math-on-canvas.com/en/terms')
+    expect(urls).toContain('https://www.math-on-canvas.com/en/privacy')
+    expect(urls).toContain('https://www.math-on-canvas.com/ru/refund')
     expect(urls.some((u) => u.includes('/catalog'))).toBe(false)
   })
 })

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { BASE_URL } from '@/lib/site'
+import { BASE_URL, LEGAL_SLUGS } from '@/lib/site'
 import { listPublicDocuments } from '@/features/catalog/serverClient'
 import { catalogSitemapEntries } from '@/features/catalog/sitemap'
 import type { CatalogFacets, DocumentSummary } from '@/features/catalog/types'
@@ -59,6 +59,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const staticEntries: MetadataRoute.Sitemap = [
         ...localeEntries('', { priority: 1.0 }),
         ...localeEntries('/pricing', { priority: 0.8 }),
+        ...LEGAL_SLUGS.flatMap((slug) =>
+            localeEntries(`/${slug}`, { priority: 0.3, changeFrequency: 'monthly' }),
+        ),
     ]
 
     try {

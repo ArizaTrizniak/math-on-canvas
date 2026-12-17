@@ -11,6 +11,8 @@ import commonES from '@/lib/i18n/locales/es/common.json'
 import commonDE from '@/lib/i18n/locales/de/common.json'
 import { getCatalogStrings, getCategoryLabel } from '@/features/catalog/i18n'
 import { CATEGORIES } from '@/features/catalog/taxonomy'
+import { LEGAL_SLUGS } from '@/lib/site'
+import { getLegalContent } from '@/lib/legal/content'
 import LanguageSwitch from './widgets/LanguageSwitch/LandingLanguageSwitch'
 import { LandingFilmstrip } from './widgets/LandingFilmstrip/LandingFilmstrip'
 import { LandingCTALink } from './widgets/LandingCTALink/LandingCTALink'
@@ -56,6 +58,7 @@ export function LandingPage({ lang }: LandingPageProps) {
     const t = translations[lang]
     const tCommon = commonTranslations[lang]
     const tCatalog = getCatalogStrings(lang)
+    const tLegal = getLegalContent(lang)
     const topCategoriesWithLabels = TOP_CATEGORIES.map((category) => ({
         category,
         label: getCategoryLabel(category, lang),
@@ -253,22 +256,39 @@ export function LandingPage({ lang }: LandingPageProps) {
 
             <footer className="landing__footer">
                 {t.footer}
-                <span style={{ margin: '0 0.75em' }}>·</span>
+                {' '}
+                <span aria-hidden="true" style={{ margin: '0 0.5em' }}>·</span>
+                {' '}
                 <Link href={`/${lang}/pricing`} style={{ color: 'inherit', textDecoration: 'none' }}>
                     {t.cta.pricing}
                 </Link>
-                <span aria-hidden="true" style={{ margin: '0 0.75em' }}>·</span>
+                {' '}
+                <span aria-hidden="true" style={{ margin: '0 0.5em' }}>·</span>
+                {' '}
                 <Link href={`/${lang}/catalog`} style={{ color: 'inherit', textDecoration: 'none' }}>
                     {tCatalog.nav}
                 </Link>
                 {TOP_CATEGORIES.map((c) => (
                     <span key={c}>
-                        <span aria-hidden="true" style={{ margin: '0 0.75em' }}>·</span>
+                        {' '}
+                        <span aria-hidden="true" style={{ margin: '0 0.5em' }}>·</span>
+                        {' '}
                         <Link href={`/${lang}/catalog/category/${c}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                             {getCategoryLabel(c, lang)}
                         </Link>
                     </span>
                 ))}
+                {LEGAL_SLUGS.map((slug) => (
+                    <span key={slug}>
+                        {' '}
+                        <span aria-hidden="true" style={{ margin: '0 0.5em' }}>·</span>
+                        {' '}
+                        <Link href={`/${lang}/${slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                            {tLegal.nav[slug]}
+                        </Link>
+                    </span>
+                ))}
+                {' '}
                 <span className="landing__version" style={{ opacity: 0.5, marginLeft: '1em' }}>
                     v{process.env.NEXT_PUBLIC_APP_VERSION}
                 </span>

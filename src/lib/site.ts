@@ -6,6 +6,18 @@
 export const BASE_URL = 'https://www.math-on-canvas.com'
 
 /**
+ * Single source of truth for public support contact shown on legal and pricing pages.
+ * Swap here once a custom domain mailbox / forwarding is configured.
+ */
+export const SUPPORT_EMAIL = 'mathoncanvasinfo@gmail.com'
+
+/** Effective / last-updated date for Terms of Service, Privacy Policy, and Refund Policy. */
+export const LEGAL_UPDATED_DATE = '2026-12-16'
+
+export const LEGAL_SLUGS = ['refund', 'terms', 'privacy'] as const
+export type LegalSlug = (typeof LEGAL_SLUGS)[number]
+
+/**
  * The social card every route shares. Declared once because the width/height a
  * page advertises must match the file on disk — they used to say 1600x900 in
  * six places while the linked screenshot was really 1024x768, so scrapers

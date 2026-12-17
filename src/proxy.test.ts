@@ -30,6 +30,9 @@ describe('proxy: redirect of section paths without a language prefix', () => {
         ['/catalog/category/official-template', '/en/catalog/category/official-template'],
         ['/catalog/tag/geometry', '/en/catalog/tag/geometry'],
         ['/pricing', '/en/pricing'],
+        ['/refund', '/en/refund'],
+        ['/terms', '/en/terms'],
+        ['/privacy', '/en/privacy'],
     ])('%s -> 308 %s when there is no lang cookie', async (path, location) => {
         await expectRedirect(path, location)
     })
@@ -75,7 +78,7 @@ describe('proxy matcher', () => {
         expect(unstable_doesMiddlewareMatch({ config, url })).toBe(false)
     })
 
-    it.each(['/catalog', `/catalog/${SLUG}`, '/pricing', '/editor'])('runs the proxy for %s', (url) => {
+    it.each(['/catalog', `/catalog/${SLUG}`, '/pricing', '/refund', '/terms', '/privacy', '/editor'])('runs the proxy for %s', (url) => {
         expect(unstable_doesMiddlewareMatch({ config, url })).toBe(true)
     })
 })

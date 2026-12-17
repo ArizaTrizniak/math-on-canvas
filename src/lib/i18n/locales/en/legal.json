@@ -1,0 +1,151 @@
+{
+    "nav": {
+        "legalMenu": "Legal pages",
+        "home": "Home",
+        "pricing": "Pricing",
+        "refund": "Refund Policy",
+        "terms": "Terms of Service",
+        "privacy": "Privacy Policy"
+    },
+    "lastUpdated": "Last updated: {{date}}",
+    "contactHeading": "Contact",
+    "contactBody": "Questions about this policy or your account? Email us at {{email}}.",
+    "pages": {
+        "refund": {
+            "meta": {
+                "title": "Refund Policy — Math on Canvas",
+                "description": "How refunds work for the one-time 30-day Math on Canvas Crosswords Pass and how to contact support."
+            },
+            "title": "Refund Policy",
+            "lead": "Math on Canvas offers free previews before you pay and one-time passes with no auto-renewal. If something went wrong with a purchase, contact us and we will review your request promptly.",
+            "sections": [
+                {
+                    "heading": "1. One-time passes and free preview",
+                    "paragraphs": [
+                        "The 30-day Crosswords Pass is a one-time digital purchase that never auto-renews. Before buying, you can open the crossword tool, enter words and clues, and inspect the generated preview for free."
+                    ]
+                },
+                {
+                    "heading": "2. How to request a refund",
+                    "paragraphs": [
+                        "To request a refund, email {{email}} from the address associated with your Math on Canvas account (or include your account email and the approximate date of purchase)."
+                    ],
+                    "bullets": [
+                        "We review refund requests promptly and aim to respond within 2 business days.",
+                        "Refunds are evaluated case by case and are not an unconditional guarantee.",
+                        "If a refund is approved, active access from the refunded pass is revoked; worksheets and PDFs you already exported remain yours."
+                    ]
+                },
+                {
+                    "heading": "3. Chargebacks and bank disputes",
+                    "paragraphs": [
+                        "Please contact {{email}} before opening a dispute or chargeback with your card issuer — direct refunds are faster and simpler for everyone. We do not issue a second refund for a payment that already has an open bank dispute."
+                    ]
+                },
+                {
+                    "heading": "4. Refund processing time",
+                    "paragraphs": [
+                        "Approved refunds are returned to the original payment method through our payment provider. Depending on your bank or card issuer, funds typically appear within 5–10 business days."
+                    ]
+                }
+            ]
+        },
+        "terms": {
+            "meta": {
+                "title": "Terms of Service — Math on Canvas",
+                "description": "Terms governing use of the Math on Canvas web editor, public template catalog, and paid feature passes."
+            },
+            "title": "Terms of Service",
+            "lead": "By accessing or using Math on Canvas (www.math-on-canvas.com), you agree to these Terms of Service.",
+            "sections": [
+                {
+                    "heading": "1. The service",
+                    "paragraphs": [
+                        "Math on Canvas is an online editor for math worksheets, diagrams, LaTeX formulas, and crosswords. Core editing and export features are available without an account in Guest mode; creating a free account lets you save project source files and access optional paid features."
+                    ]
+                },
+                {
+                    "heading": "2. Accounts and security",
+                    "paragraphs": [
+                        "You are responsible for maintaining access to your account and for activity performed under it. Please provide accurate registration details and notify {{email}} if you suspect unauthorized access."
+                    ]
+                },
+                {
+                    "heading": "3. Paid passes and pricing",
+                    "paragraphs": [
+                        "Optional paid modules (such as the 30-day Crosswords Pass) are sold as one-time passes in USD with no automatic renewal. Applicable sales tax or VAT, if required, is calculated and shown at checkout by our payment provider. Refunds are governed by our Refund Policy."
+                    ]
+                },
+                {
+                    "heading": "4. Your content and acceptable use",
+                    "paragraphs": [
+                        "You keep ownership of the worksheets, posters, formulas, and crosswords you create in Math on Canvas. You agree not to abuse our APIs, attempt to bypass access controls, automate bulk scraping, or upload unlawful or harmful content."
+                    ]
+                },
+                {
+                    "heading": "5. Availability and limitation of liability",
+                    "paragraphs": [
+                        "Math on Canvas is provided on an \"as is\" and \"as available\" basis. Because local editor documents are stored in your browser unless you export them, we recommend saving backups of important files. To the maximum extent permitted by law, Math on Canvas is not liable for indirect or consequential damages or data loss resulting from browser storage clearing."
+                    ]
+                },
+                {
+                    "heading": "6. Changes to these terms",
+                    "paragraphs": [
+                        "We may update these Terms as new features or payment options launch. The latest version is always published on this page with its effective date."
+                    ]
+                }
+            ]
+        },
+        "privacy": {
+            "meta": {
+                "title": "Privacy Policy — Math on Canvas",
+                "description": "How Math on Canvas handles account information, browser-stored documents, analytics, and payment data."
+            },
+            "title": "Privacy Policy",
+            "lead": "We collect only the minimum data needed to run accounts, deliver paid access, and improve Math on Canvas.",
+            "sections": [
+                {
+                    "heading": "1. Information we collect",
+                    "paragraphs": [
+                        "You can use the editor as a guest without creating an account. When you sign up or sign in (via email/password or Google through AWS Cognito), we store your account identifier, email address, display name, role, and active feature entitlements."
+                    ]
+                },
+                {
+                    "heading": "2. Your documents and local storage",
+                    "paragraphs": [
+                        "Editor worksheets and crosswords are stored locally in your browser (localStorage and IndexedDB) so your work stays on your device. Content is only sent to our servers when you explicitly invoke a server feature (such as AI generation or cloud template publishing)."
+                    ]
+                },
+                {
+                    "heading": "3. Payment information",
+                    "paragraphs": [
+                        "Payments are processed by our external payment provider on a hosted checkout page. Math on Canvas never receives or stores your card number or CVV. We store only technical purchase identifiers, product SKU, status, and expiration date needed to grant and reconcile access."
+                    ]
+                },
+                {
+                    "heading": "4. Cookies and analytics",
+                    "paragraphs": [
+                        "We use essential cookies to keep you signed in (HttpOnly authentication cookies) and to remember your language preference. On www.math-on-canvas.com we also use Google Analytics 4 for aggregated product metrics (page views and feature funnel events). Document contents, formulas, crossword clues, and email addresses are never sent to analytics."
+                    ]
+                },
+                {
+                    "heading": "5. Service providers",
+                    "paragraphs": [
+                        "We rely on trusted infrastructure providers to operate the service:"
+                    ],
+                    "bullets": [
+                        "Amazon Web Services (AWS) for authentication, billing records, and backend APIs.",
+                        "Vercel for web hosting and content delivery.",
+                        "Google Analytics 4 for aggregated, non-PII usage analytics."
+                    ]
+                },
+                {
+                    "heading": "6. Your rights and data deletion",
+                    "paragraphs": [
+                        "You can request access to, correction of, or deletion of your account data at any time by emailing {{email}}. We will respond promptly and remove account data except records we are legally required to retain for tax or accounting purposes."
+                    ]
+                }
+            ]
+        }
+    }
+}

@@ -1,11 +1,12 @@
 {
     "meta": {
         "title": "Precios — Math on Canvas",
-        "description": "Math on Canvas es gratuito. Consulta qué incluyen los planes de Invitado y Gratuito, y qué vendrá en Pro."
+        "description": "Math on Canvas es gratuito. Consulta Invitado, Gratuito, el pase único de 30 días de Crucigramas ($5) y el próximo plan Pro."
     },
     "nav": "Precios",
     "headline": "Precios simples y transparentes",
-    "subline": "Empieza gratis. Mejora cuando necesites más.",
+    "subline": "Empieza gratis. Añade un pase único cuando necesites más.",
+    "badgeSoon": "PRONTO",
     "tiers": {
         "guest": {
             "name": "Invitado",
@@ -16,8 +17,14 @@
         "free": {
             "name": "Gratuito",
             "price": "Gratis",
-            "priceNote": "",
+            "priceNote": "Cuenta gratuita",
             "cta": "Registrarse"
+        },
+        "crosswords": {
+            "name": "Pase de Crucigramas",
+            "price": "$5",
+            "priceNote": "Pago único · 30 días · Sin renovación automática",
+            "cta": "Probar en el editor"
         },
         "pro": {
             "name": "Pro",
@@ -36,9 +43,16 @@
         "export": "Exportar a PDF, PNG, SVG",
         "languages": "Interfaz en 4 idiomas",
         "sourceSave": "Guardar archivos fuente — recargar y editar más tarde",
+        "crosswordPreview": "Vista previa gratuita de crucigramas antes de pagar",
+        "crosswordPassUnlimited": "Inserciones y ediciones ilimitadas de crucigramas durante 30 días",
+        "crosswordNoAutoRenew": "Pago único — sin renovación automática",
+        "crosswordAlwaysPrint": "Las hojas guardadas siempre se imprimen y exportan a PDF con hoja de respuestas",
+        "crosswordBuyInEditor": "Se compra directamente en el editor cuando se habilite el pago",
         "ai": "Asistente IA: genera formas y fórmulas por texto",
         "cloud": "Almacenamiento de proyectos en la nube",
         "share": "Compartir proyectos por enlace (solo lectura)"
     },
+    "billingNote": "Los pases se compran dentro del editor sin suscripción recurrente. ¿Necesitas un reembolso? Consulta nuestra",
+    "refundLink": "Política de reembolsos",
     "footer": "Creado para proyectos de matemáticas y geometría"
 }
