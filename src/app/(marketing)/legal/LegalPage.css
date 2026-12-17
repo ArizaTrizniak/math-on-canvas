@@ -117,6 +117,8 @@
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
@@ -163,6 +165,8 @@
     margin: 0;
     font-size: clamp(26px, 3.6vw, 38px);
     line-height: 1.15;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 .legal__updated {

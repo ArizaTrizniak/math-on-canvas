@@ -45,7 +45,7 @@ const LEGAL_BY_LANG: Record<LanguageCode, LegalBundle> = {
 }
 
 export function getLegalContent(lang: LanguageCode): LegalBundle {
-    return LEGAL_BY_LANG[lang] ?? LEGAL_BY_LANG.en
+    return Object.hasOwn(LEGAL_BY_LANG, lang) ? LEGAL_BY_LANG[lang] : LEGAL_BY_LANG.en
 }
 
 export function getLegalPage(lang: LanguageCode, slug: LegalSlug): LegalPageContent {
@@ -65,7 +65,7 @@ export function interpolateLegalText(text: string, lang: LanguageCode): string {
 }
 
 export function buildLegalMetadata(lang: string, slug: LegalSlug): Metadata {
-    const safeLang = (lang in LEGAL_BY_LANG ? lang : 'en') as LanguageCode
+    const safeLang = (Object.hasOwn(LEGAL_BY_LANG, lang) ? lang : 'en') as LanguageCode
     const { meta } = getLegalPage(safeLang, slug)
     const canonical = `${BASE_URL}/${safeLang}/${slug}`
 
@@ -89,6 +89,12 @@ export function buildLegalMetadata(lang: string, slug: LegalSlug): Metadata {
             siteName: 'Math on Canvas',
             type: 'website',
             images: [OG_IMAGE],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: meta.title,
+            description: meta.description,
+            images: [OG_IMAGE.url],
         },
     }
 }

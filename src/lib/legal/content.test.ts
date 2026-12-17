@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LANGUAGES, type LanguageCode } from '@/lib/i18n/constants'
-import { BASE_URL, LEGAL_SLUGS, SUPPORT_EMAIL } from '@/lib/site'
+import { BASE_URL, LEGAL_SLUGS, OG_IMAGE, SUPPORT_EMAIL } from '@/lib/site'
 import { TIERS } from '@/lib/pricing/tiers'
 import { buildLegalMetadata, getLegalContent, getLegalPage, interpolateLegalText } from './content'
 import pricingEN from '@/lib/i18n/locales/en/pricing.json'
@@ -44,8 +44,9 @@ describe('legal content & metadata', () => {
         }
     })
 
-    it('builds canonical and full hreflang cluster including x-default for each legal route', () => {
+    it('builds canonical, hreflang cluster, and own Twitter card metadata for each legal route', () => {
         const meta = buildLegalMetadata('ru', 'refund')
+        const page = getLegalPage('ru', 'refund')
         expect(meta.alternates?.canonical).toBe(`${BASE_URL}/ru/refund`)
         expect(meta.alternates?.languages).toEqual({
             en: `${BASE_URL}/en/refund`,
@@ -54,6 +55,20 @@ describe('legal content & metadata', () => {
             de: `${BASE_URL}/de/refund`,
             'x-default': `${BASE_URL}/en/refund`,
         })
+        expect(meta.twitter).toEqual({
+            card: 'summary_large_image',
+            title: page.meta.title,
+            description: page.meta.description,
+            images: [OG_IMAGE.url],
+        })
+    })
+
+    it('falls back safely to English for prototype property names such as constructor', () => {
+        const meta = buildLegalMetadata('constructor', 'refund')
+        const enPage = getLegalPage('en', 'refund')
+        expect(meta.title).toBe(enPage.meta.title)
+        expect(meta.alternates?.canonical).toBe(`${BASE_URL}/en/refund`)
+        expect(getLegalContent('constructor' as LanguageCode).nav.refund).toBe('Refund Policy')
     })
 })
 

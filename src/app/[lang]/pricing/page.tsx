@@ -81,14 +81,6 @@ export default async function PricingRoutePage({
                     priceCurrency: 'USD',
                     description: 'Everything in Guest, plus save source files locally for re-editing.',
                 },
-                {
-                    '@type': 'Offer',
-                    name: 'Crosswords Pass (30 days)',
-                    price: '5',
-                    priceCurrency: 'USD',
-                    availability: 'https://schema.org/PreOrder',
-                    description: 'One-time 30-day pass with no auto-renewal for unlimited crossword inserts and edits. Preview is free.',
-                },
             ],
         },
     }
