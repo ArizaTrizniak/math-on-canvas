@@ -1,12 +1,11 @@
 {
     "meta": {
         "title": "Pricing — Math on Canvas",
-        "description": "Math on Canvas is free to use. Explore Guest, Free, the one-time 30-day Crosswords Pass ($5), and upcoming Pro plans."
+        "description": "Math on Canvas is free: the editor, export to PDF, PNG and SVG, and the template catalog. AI help with crosswords is a one-time pack: 50 AI actions for $5."
     },
     "nav": "Pricing",
     "headline": "Simple, transparent pricing",
-    "subline": "Start for free. Add a one-time pass when you need more.",
-    "badgeSoon": "SOON",
+    "subline": "The editor is free. Pay only for AI help with crosswords.",
     "tiers": {
         "guest": {
             "name": "Guest",
@@ -20,17 +19,13 @@
             "priceNote": "Free account",
             "cta": "Sign up"
         },
-        "crosswords": {
-            "name": "Crosswords Pass",
+        "aiPack": {
+            "name": "AI pack",
             "price": "$5",
-            "priceNote": "One-time · 30 days · No auto-renewal",
-            "cta": "Try in editor"
-        },
-        "pro": {
-            "name": "Pro",
-            "price": "Coming soon",
-            "priceNote": "",
-            "cta": "Coming soon"
+            "priceNote": "One-time · No auto-renewal · Never expires",
+            "cta": "Buy in the editor",
+            "ctaSoon": "Purchase opens soon",
+            "ctaInvite": "Purchase by invitation"
         }
     },
     "features": {
@@ -41,18 +36,15 @@
         "text": "Text with font and style selection",
         "tools": "Layers, grid, undo/redo, free drawing",
         "export": "Export to PDF, PNG, SVG",
+        "catalog": "Template catalog: open any diagram in the editor",
         "languages": "Interface in 4 languages",
         "sourceSave": "Save source files — reload and edit later",
-        "crosswordPreview": "Free crossword preview before you pay",
-        "crosswordPassUnlimited": "Unlimited crossword inserts and edits for 30 days",
-        "crosswordNoAutoRenew": "One-time payment — never auto-renews",
-        "crosswordAlwaysPrint": "Saved sheets always print and export to PDF with answer keys",
-        "crosswordBuyInEditor": "Purchased directly inside the editor when live checkout opens",
-        "ai": "AI assistant: generate shapes and formulas by text",
-        "cloud": "Cloud project storage",
-        "share": "Share projects by link (read-only)"
+        "aiActions": "50 AI actions in the crossword tool",
+        "aiActionCost": "Filling a crossword or replacing one word uses 1 action",
+        "aiNoExpiry": "Actions never expire",
+        "aiRefund": "Full refund within 14 days if you used 5 actions or fewer"
     },
-    "billingNote": "Passes are purchased inside the editor with no recurring subscription. Need a refund? Read our",
+    "billingNote": "The AI pack is a one-time payment, not a subscription. Sales tax, if any, is shown at checkout. Refund terms are in our",
     "refundLink": "Refund Policy",
     "footer": "Built for math and geometry projects"
 }

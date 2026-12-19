@@ -8,6 +8,8 @@ import pricingRU from '@/lib/i18n/locales/ru/pricing.json'
 import pricingES from '@/lib/i18n/locales/es/pricing.json'
 import pricingDE from '@/lib/i18n/locales/de/pricing.json'
 import { JsonLd } from '@/common/seo/JsonLd'
+import { pricingOffers } from '@/lib/pricing/offers'
+import { getPurchaseMode } from '@/lib/pricing/purchaseMode'
 
 const metaTranslations: Record<string, { title: string; description: string }> = {
     en: pricingEN.meta,
@@ -66,22 +68,7 @@ export default async function PricingRoutePage({
         mainEntity: {
             '@type': 'SoftwareApplication',
             name: 'Math on Canvas',
-            offers: [
-                {
-                    '@type': 'Offer',
-                    name: 'Guest',
-                    price: '0',
-                    priceCurrency: 'USD',
-                    description: 'Full editor access, LaTeX formulas, 3D/2D shapes, export to PDF/PNG/SVG. No account required.',
-                },
-                {
-                    '@type': 'Offer',
-                    name: 'Free',
-                    price: '0',
-                    priceCurrency: 'USD',
-                    description: 'Everything in Guest, plus save source files locally for re-editing.',
-                },
-            ],
+            offers: pricingOffers(getPurchaseMode()),
         },
     }
 

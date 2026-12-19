@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import LanguageSwitch from '@/app/(marketing)/landing/widgets/LanguageSwitch/LandingLanguageSwitch'
 import { TIERS } from '@/lib/pricing/tiers'
+import { getPurchaseMode } from '@/lib/pricing/purchaseMode'
 import { LEGAL_SLUGS } from '@/lib/site'
 import { getLegalContent } from '@/lib/legal/content'
 import { PricingCard } from './PricingCard'
@@ -29,6 +30,7 @@ interface PricingPageProps {
 export function PricingPage({ lang }: PricingPageProps) {
     const t = translations[lang]
     const legal = getLegalContent(lang)
+    const purchaseMode = getPurchaseMode()
 
     return (
         <div className="pricing">
@@ -60,7 +62,7 @@ export function PricingPage({ lang }: PricingPageProps) {
 
                 <div className="pricing__cards">
                     {TIERS.map((tier) => (
-                        <PricingCard key={tier.id} tier={tier} t={t} lang={lang} />
+                        <PricingCard key={tier.id} tier={tier} t={t} lang={lang} purchaseMode={purchaseMode} />
                     ))}
                 </div>
 

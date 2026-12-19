@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import LanguageSwitch from '@/app/(marketing)/landing/widgets/LanguageSwitch/LandingLanguageSwitch'
 import type { LanguageCode } from '@/lib/i18n/constants'
-import { LEGAL_SLUGS, LEGAL_UPDATED_DATE, SUPPORT_EMAIL, type LegalSlug } from '@/lib/site'
+import { LEGAL_SLUGS, LEGAL_UPDATED_DATE, SUPPORT_EMAIL, SUPPORT_PHONE, type LegalSlug } from '@/lib/site'
 import { formatLegalDate, getLegalContent } from '@/lib/legal/content'
 import './LegalPage.css'
 
@@ -111,6 +111,11 @@ export function LegalPage({ lang, slug }: LegalPageProps) {
                         <p className="legal__paragraph">
                             {renderWithSupportEmail(bundle.contactBody)}
                         </p>
+                        {SUPPORT_PHONE && (
+                            <p className="legal__paragraph">
+                                {bundle.contactPhone.replaceAll('{{phone}}', SUPPORT_PHONE)}
+                            </p>
+                        )}
                     </section>
                 </article>
             </main>

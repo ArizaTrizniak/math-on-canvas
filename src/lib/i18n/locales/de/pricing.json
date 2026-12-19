@@ -1,12 +1,11 @@
 {
     "meta": {
         "title": "Preise — Math on Canvas",
-        "description": "Math on Canvas ist kostenlos. Sehen Sie Gast, Gratis, den einmaligen 30-Tage-Kreuzworträtsel-Pass ($5) und den kommenden Pro-Plan."
+        "description": "Math on Canvas ist kostenlos: der Editor, der Export als PDF, PNG und SVG und der Vorlagenkatalog. KI-Hilfe bei Kreuzworträtseln gibt es als einmaliges Paket: 50 KI-Aktionen für $5."
     },
     "nav": "Preise",
     "headline": "Einfache, transparente Preise",
-    "subline": "Kostenlos starten. Einmaligen Pass hinzufügen, wenn Sie mehr brauchen.",
-    "badgeSoon": "BALD",
+    "subline": "Der Editor ist kostenlos. Sie zahlen nur für KI-Hilfe bei Kreuzworträtseln.",
     "tiers": {
         "guest": {
             "name": "Gast",
@@ -20,17 +19,13 @@
             "priceNote": "Kostenloses Konto",
             "cta": "Registrieren"
         },
-        "crosswords": {
-            "name": "Kreuzworträtsel-Pass",
+        "aiPack": {
+            "name": "KI-Paket",
             "price": "$5",
-            "priceNote": "Einmalig · 30 Tage · Keine automatische Verlängerung",
-            "cta": "Im Editor testen"
-        },
-        "pro": {
-            "name": "Pro",
-            "price": "Demnächst",
-            "priceNote": "",
-            "cta": "Demnächst"
+            "priceNote": "Einmalig · Keine automatische Verlängerung · Verfällt nicht",
+            "cta": "Im Editor kaufen",
+            "ctaSoon": "Kauf bald möglich",
+            "ctaInvite": "Kauf nur mit Einladung"
         }
     },
     "features": {
@@ -41,18 +36,15 @@
         "text": "Text mit Schriftart- und Stilauswahl",
         "tools": "Ebenen, Raster, Rückgängig/Wiederholen, freies Zeichnen",
         "export": "Export als PDF, PNG, SVG",
+        "catalog": "Vorlagenkatalog: jedes Diagramm im Editor öffnen",
         "languages": "Benutzeroberfläche in 4 Sprachen",
         "sourceSave": "Quelldateien speichern — später laden und bearbeiten",
-        "crosswordPreview": "Kostenlose Kreuzworträtsel-Vorschau vor dem Kauf",
-        "crosswordPassUnlimited": "Unbegrenztes Einfügen und Bearbeiten von Kreuzworträtseln für 30 Tage",
-        "crosswordNoAutoRenew": "Einmalzahlung — keine automatische Verlängerung",
-        "crosswordAlwaysPrint": "Gespeicherte Arbeitsblätter lassen sich jederzeit mit Lösungsblatt drucken und als PDF exportieren",
-        "crosswordBuyInEditor": "Kauf direkt im Editor, sobald die Zahlung freigeschaltet ist",
-        "ai": "KI-Assistent: Formen und Formeln per Text generieren",
-        "cloud": "Cloud-Projektspeicher",
-        "share": "Projekte per Link teilen (nur Ansicht)"
+        "aiActions": "50 KI-Aktionen im Kreuzworträtsel-Tool",
+        "aiActionCost": "Ein Rätsel füllen oder ein Wort ersetzen kostet 1 Aktion",
+        "aiNoExpiry": "Aktionen verfallen nicht",
+        "aiRefund": "Volle Erstattung innerhalb von 14 Tagen, wenn höchstens 5 Aktionen genutzt wurden"
     },
-    "billingNote": "Pässe werden direkt im Editor ohne wiederkehrendes Abo gekauft. Rückerstattung gewünscht? Lesen Sie unsere",
+    "billingNote": "Das KI-Paket ist eine Einmalzahlung, kein Abo. Umsatzsteuer wird, falls fällig, beim Bezahlen angezeigt. Die Erstattungsbedingungen stehen in unserer",
     "refundLink": "Rückerstattungsrichtlinie",
     "footer": "Für Mathematik- und Geometrieprojekte entwickelt"
 }

@@ -11,8 +11,11 @@ export const BASE_URL = 'https://www.math-on-canvas.com'
  */
 export const SUPPORT_EMAIL = 'mathoncanvasinfo@gmail.com'
 
+/** Second support channel on the legal pages; the contact line is hidden while it is null. */
+export const SUPPORT_PHONE: string | null = null
+
 /** Effective / last-updated date for Terms of Service, Privacy Policy, and Refund Policy. */
-export const LEGAL_UPDATED_DATE = '2026-12-16'
+export const LEGAL_UPDATED_DATE = '2026-12-19'
 
 export const LEGAL_SLUGS = ['refund', 'terms', 'privacy'] as const
 export type LegalSlug = (typeof LEGAL_SLUGS)[number]

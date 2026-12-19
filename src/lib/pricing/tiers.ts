@@ -1,35 +1,27 @@
-export type TierId = 'guest' | 'free' | 'crosswords' | 'pro'
+export type TierId = 'guest' | 'free' | 'aiPack'
 
 export interface Tier {
     id: TierId
     highlighted: boolean
-    comingSoon: boolean
     featureKeys: string[]
 }
+
+const GUEST_FEATURES = ['editor', 'latex', 'shapes3d', 'shapes2d', 'text', 'tools', 'export', 'catalog', 'languages']
 
 export const TIERS: Tier[] = [
     {
         id: 'guest',
         highlighted: false,
-        comingSoon: false,
-        featureKeys: ['editor', 'latex', 'shapes3d', 'shapes2d', 'text', 'tools', 'export', 'languages', 'crosswordPreview'],
+        featureKeys: GUEST_FEATURES,
     },
     {
         id: 'free',
         highlighted: true,
-        comingSoon: false,
-        featureKeys: ['editor', 'latex', 'shapes3d', 'shapes2d', 'text', 'tools', 'export', 'languages', 'sourceSave', 'crosswordPreview'],
+        featureKeys: [...GUEST_FEATURES, 'sourceSave'],
     },
     {
-        id: 'crosswords',
+        id: 'aiPack',
         highlighted: false,
-        comingSoon: true,
-        featureKeys: ['crosswordPreview', 'crosswordPassUnlimited', 'crosswordNoAutoRenew', 'crosswordAlwaysPrint', 'crosswordBuyInEditor'],
-    },
-    {
-        id: 'pro',
-        highlighted: false,
-        comingSoon: true,
-        featureKeys: ['editor', 'latex', 'shapes3d', 'shapes2d', 'text', 'tools', 'export', 'languages', 'sourceSave', 'ai', 'cloud', 'share'],
+        featureKeys: ['aiActions', 'aiActionCost', 'aiNoExpiry', 'aiRefund'],
     },
 ]

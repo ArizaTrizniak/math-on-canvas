@@ -23,6 +23,7 @@ describe('legal content & metadata', () => {
             expect(bundle.nav.terms.length).toBeGreaterThan(0)
             expect(bundle.nav.privacy.length).toBeGreaterThan(0)
             expect(interpolateLegalText(bundle.contactBody, code)).toContain(SUPPORT_EMAIL)
+            expect(bundle.contactPhone).toContain('{{phone}}')
             expect(interpolateLegalText(bundle.lastUpdated, code)).not.toContain('{{')
 
             for (const slug of LEGAL_SLUGS) {
@@ -76,8 +77,9 @@ describe('pricing tiers & locales', () => {
     it('defines every tier and feature key across all 4 locales', () => {
         for (const { code } of LANGUAGES) {
             const t = PRICING_BY_LANG[code]
-            expect(t.badgeSoon.length).toBeGreaterThan(0)
             expect(t.billingNote.length).toBeGreaterThan(0)
+            expect(t.tiers.aiPack.ctaSoon.length).toBeGreaterThan(0)
+            expect(t.tiers.aiPack.ctaInvite.length).toBeGreaterThan(0)
             expect(t.refundLink.length).toBeGreaterThan(0)
 
             for (const tier of TIERS) {

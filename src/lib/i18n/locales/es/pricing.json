@@ -1,12 +1,11 @@
 {
     "meta": {
         "title": "Precios — Math on Canvas",
-        "description": "Math on Canvas es gratuito. Consulta Invitado, Gratuito, el pase único de 30 días de Crucigramas ($5) y el próximo plan Pro."
+        "description": "Math on Canvas es gratis: el editor, la exportación a PDF, PNG y SVG, y el catálogo de plantillas. La ayuda de IA con crucigramas es un paquete único: 50 acciones de IA por $5."
     },
     "nav": "Precios",
     "headline": "Precios simples y transparentes",
-    "subline": "Empieza gratis. Añade un pase único cuando necesites más.",
-    "badgeSoon": "PRONTO",
+    "subline": "El editor es gratis. Solo pagas por la ayuda de IA con los crucigramas.",
     "tiers": {
         "guest": {
             "name": "Invitado",
@@ -20,17 +19,13 @@
             "priceNote": "Cuenta gratuita",
             "cta": "Registrarse"
         },
-        "crosswords": {
-            "name": "Pase de Crucigramas",
+        "aiPack": {
+            "name": "Paquete de IA",
             "price": "$5",
-            "priceNote": "Pago único · 30 días · Sin renovación automática",
-            "cta": "Probar en el editor"
-        },
-        "pro": {
-            "name": "Pro",
-            "price": "Próximamente",
-            "priceNote": "",
-            "cta": "Próximamente"
+            "priceNote": "Pago único · Sin renovación automática · No caduca",
+            "cta": "Comprar en el editor",
+            "ctaSoon": "La compra se abrirá pronto",
+            "ctaInvite": "Compra solo por invitación"
         }
     },
     "features": {
@@ -41,18 +36,15 @@
         "text": "Texto con selección de fuente y estilo",
         "tools": "Capas, cuadrícula, deshacer/rehacer, dibujo libre",
         "export": "Exportar a PDF, PNG, SVG",
+        "catalog": "Catálogo de plantillas: abre cualquier diagrama en el editor",
         "languages": "Interfaz en 4 idiomas",
         "sourceSave": "Guardar archivos fuente — recargar y editar más tarde",
-        "crosswordPreview": "Vista previa gratuita de crucigramas antes de pagar",
-        "crosswordPassUnlimited": "Inserciones y ediciones ilimitadas de crucigramas durante 30 días",
-        "crosswordNoAutoRenew": "Pago único — sin renovación automática",
-        "crosswordAlwaysPrint": "Las hojas guardadas siempre se imprimen y exportan a PDF con hoja de respuestas",
-        "crosswordBuyInEditor": "Se compra directamente en el editor cuando se habilite el pago",
-        "ai": "Asistente IA: genera formas y fórmulas por texto",
-        "cloud": "Almacenamiento de proyectos en la nube",
-        "share": "Compartir proyectos por enlace (solo lectura)"
+        "aiActions": "50 acciones de IA en la herramienta de crucigramas",
+        "aiActionCost": "Rellenar un crucigrama o reemplazar una palabra usa 1 acción",
+        "aiNoExpiry": "Las acciones no caducan",
+        "aiRefund": "Reembolso completo en 14 días si usaste 5 acciones o menos"
     },
-    "billingNote": "Los pases se compran dentro del editor sin suscripción recurrente. ¿Necesitas un reembolso? Consulta nuestra",
+    "billingNote": "El paquete de IA es un pago único, no una suscripción. El impuesto sobre las ventas, si corresponde, se muestra al pagar. Las condiciones de reembolso están en nuestra",
     "refundLink": "Política de reembolsos",
     "footer": "Creado para proyectos de matemáticas y geometría"
 }

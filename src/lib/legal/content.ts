@@ -34,6 +34,7 @@ export interface LegalBundle {
     lastUpdated: string
     contactHeading: string
     contactBody: string
+    contactPhone: string
     pages: Record<LegalSlug, LegalPageContent>
 }
 
