@@ -148,7 +148,7 @@
                     "heading": "3. KI-Funktionen",
                     "paragraphs": [
                         "Wenn Sie eine KI-Funktion nutzen, werden der Text Ihrer Anfrage und die Daten, die die KI für die Antwort braucht, etwa Thema, Wörter und Hinweise eines Kreuzworträtsels, an unsere Server gesendet. Sie werden von KI-Modellen über Amazon Bedrock verarbeitet, einen Dienst von Amazon Web Services (AWS).",
-                        "Wir speichern Ihre Anfrage zusammen mit dem Datensatz des KI-Auftrags, bis Sie die Löschung Ihrer Kontodaten verlangen. KI-Ergebnisse und technische Kopien von Anfragen werden 30 Tage nach der Anfrage zur automatischen Löschung vorgemerkt, ihre Sicherungsversionen 7 Tage danach. Protokolle werden nach 14 Tagen gelöscht.",
+                        "Wir speichern Ihre Anfrage zusammen mit dem Datensatz des KI-Auftrags, bis Sie die Löschung Ihrer Kontodaten verlangen. KI-Ergebnisse und technische Kopien von Anfragen werden 30 Tage nach dem Speichern zur automatischen Löschung vorgemerkt; eine danach verbleibende Sicherungsversion wird 7 Tage später zur Löschung vorgemerkt. Protokolle werden nach 14 Tagen gelöscht.",
                         "Bitte geben Sie in KI-Anfragen keine Namen von Schülern oder andere personenbezogene Daten ein."
                     ]
                 },
