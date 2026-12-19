@@ -29,7 +29,7 @@
                 {
                     "heading": "2. Cargos duplicados y acciones no recibidas",
                     "paragraphs": [
-                        "Si se te cobró dos veces la misma compra, o pagaste y las acciones de IA no aparecieron en tu cuenta, reembolsamos ese pago completo en cuanto lo confirmemos. El plazo de 14 días no se aplica en este caso."
+                        "Si se te cobró dos veces la misma compra, o pagaste y las acciones de IA no aparecieron en tu cuenta, reembolsamos ese pago completo en cuanto lo confirmemos. El plazo de 14 días no se aplica en este caso. Si hay una disputa bancaria abierta sobre ese pago, decide el proceso de disputa: un pago en disputa no se puede reembolsar por separado."
                     ]
                 },
                 {
@@ -45,13 +45,13 @@
                 {
                     "heading": "4. Después de un reembolso",
                     "paragraphs": [
-                        "Cuando reembolsamos un paquete, las acciones de IA no usadas de ese paquete se retiran de tu cuenta. Los demás paquetes no se ven afectados. Las hojas y los PDF que ya creaste siguen siendo tuyos."
+                        "Mientras se procesa un reembolso, las acciones de IA no usadas de ese paquete quedan congeladas. Cuando el reembolso se completa, se retiran de tu cuenta. Los demás paquetes no se ven afectados. Las hojas y los PDF que ya creaste siguen siendo tuyos."
                     ]
                 },
                 {
                     "heading": "5. Contracargos y disputas bancarias",
                     "paragraphs": [
-                        "Escribe a {{email}} antes de abrir una disputa con tu banco: un reembolso nuestro es más rápido. Mientras la disputa está abierta, las acciones no usadas de esa compra quedan congeladas. Si el banco te devuelve el dinero, esas acciones se retiran."
+                        "Escribe a {{email}} antes de abrir una disputa con tu banco: un reembolso nuestro es más rápido. Mientras la disputa está abierta, las acciones no usadas de esa compra quedan congeladas y no podemos reembolsar ese pago por separado: decide el proceso de disputa. Si el banco te devuelve el dinero, esas acciones se retiran."
                     ]
                 },
                 {
@@ -94,13 +94,13 @@
                         "El paquete de IA cuesta $5 (USD) e incluye 50 acciones de IA en la herramienta de crucigramas. Es un pago único, no una suscripción, y no se renueva. El impuesto sobre las ventas, si corresponde, se añade al pagar. Los pagos los procesa Stripe.",
                         "Una acción de IA es una solicitud de IA en la herramienta de crucigramas, por ejemplo rellenar un crucigrama o reemplazar una palabra. Si una solicitud de IA falla, la acción vuelve a tu saldo.",
                         "Las acciones de IA no caducan. Solo funcionan en la herramienta de crucigramas, pertenecen a la cuenta que las compró y no se pueden pasar a otra cuenta ni cambiar por dinero. Si tienes más de un paquete, primero se usan las acciones del paquete más antiguo.",
-                        "Por ahora, la compra está disponible para clientes de Estados Unidos."
+                        "Cuando la compra esté abierta, solo estará disponible para clientes de Estados Unidos."
                     ]
                 },
                 {
                     "heading": "5. Reembolsos, disputas y cierre del servicio",
                     "paragraphs": [
-                        "Los reembolsos se rigen por nuestra Política de reembolsos. Cuando se reembolsa un pago, se retiran las acciones no usadas de ese paquete. Mientras una disputa bancaria sobre un pago está abierta, las acciones no usadas de ese paquete quedan congeladas; los demás paquetes no se ven afectados.",
+                        "Los reembolsos se rigen por nuestra Política de reembolsos. Mientras se procesa un reembolso o hay una disputa bancaria abierta sobre un pago, las acciones no usadas de ese paquete quedan congeladas; los demás paquetes no se ven afectados. Cuando el pago se reembolsa o el banco te lo devuelve, esas acciones se retiran. Un pago con una disputa abierta no se puede reembolsar por separado.",
                         "Si cerramos Math on Canvas o sus funciones de IA, reembolsamos las acciones de IA no usadas de cada paquete en proporción al precio pagado."
                     ]
                 },
@@ -148,7 +148,7 @@
                     "heading": "3. Funciones de IA",
                     "paragraphs": [
                         "Cuando usas una función de IA, el texto de tu solicitud y los datos que la IA necesita para responder, como el tema, las palabras y las pistas de un crucigrama, se envían a nuestros servidores. Los procesan modelos de IA a través de Amazon Bedrock, un servicio de Amazon Web Services (AWS).",
-                        "Guardamos tu solicitud junto con el registro de la tarea de IA hasta que nos pidas eliminar los datos de tu cuenta. Los resultados de la IA se eliminan a los 30 días, y las copias técnicas y los registros, a los 14 días.",
+                        "Guardamos tu solicitud junto con el registro de la tarea de IA hasta que nos pidas eliminar los datos de tu cuenta. Los resultados de la IA y las copias técnicas de las solicitudes se eliminan a los 30 días, y sus versiones de respaldo en un máximo de 7 días más. Los registros se eliminan a los 14 días.",
                         "No escribas nombres de alumnos ni otros datos personales en las solicitudes de IA."
                     ]
                 },

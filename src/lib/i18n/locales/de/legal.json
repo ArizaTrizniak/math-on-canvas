@@ -29,7 +29,7 @@
                 {
                     "heading": "2. Doppelte Abbuchungen und fehlende Aktionen",
                     "paragraphs": [
-                        "Wenn derselbe Kauf zweimal abgebucht wurde oder Sie bezahlt haben und die KI-Aktionen nicht in Ihrem Konto erschienen sind, erstatten wir diese Zahlung vollständig, sobald wir das bestätigt haben. Die 14-Tage-Frist gilt hier nicht."
+                        "Wenn derselbe Kauf zweimal abgebucht wurde oder Sie bezahlt haben und die KI-Aktionen nicht in Ihrem Konto erschienen sind, erstatten wir diese Zahlung vollständig, sobald wir das bestätigt haben. Die 14-Tage-Frist gilt hier nicht. Ist für diese Zahlung ein Bankstreitfall offen, entscheidet das Streitverfahren: Eine angefochtene Zahlung kann nicht separat erstattet werden."
                     ]
                 },
                 {
@@ -45,13 +45,13 @@
                 {
                     "heading": "4. Nach einer Erstattung",
                     "paragraphs": [
-                        "Wenn wir ein Paket erstatten, werden die ungenutzten KI-Aktionen dieses Pakets aus Ihrem Konto entfernt. Andere Pakete sind nicht betroffen. Arbeitsblätter und PDFs, die Sie bereits erstellt haben, gehören weiterhin Ihnen."
+                        "Während eine Erstattung bearbeitet wird, sind die ungenutzten KI-Aktionen dieses Pakets eingefroren. Nach der Erstattung werden sie aus Ihrem Konto entfernt. Andere Pakete sind nicht betroffen. Arbeitsblätter und PDFs, die Sie bereits erstellt haben, gehören weiterhin Ihnen."
                     ]
                 },
                 {
                     "heading": "5. Rückbuchungen und Streitfälle",
                     "paragraphs": [
-                        "Bitte schreiben Sie an {{email}}, bevor Sie eine Zahlung bei Ihrer Bank anfechten: Eine Erstattung von uns geht schneller. Solange ein Streitfall offen ist, sind die ungenutzten Aktionen dieses Kaufs eingefroren. Wenn die Bank Ihnen das Geld zurückgibt, werden diese Aktionen entfernt."
+                        "Bitte schreiben Sie an {{email}}, bevor Sie eine Zahlung bei Ihrer Bank anfechten: Eine Erstattung von uns geht schneller. Solange ein Streitfall offen ist, sind die ungenutzten Aktionen dieses Kaufs eingefroren, und wir können diese Zahlung nicht separat erstatten: Es entscheidet das Streitverfahren. Wenn die Bank Ihnen das Geld zurückgibt, werden diese Aktionen entfernt."
                     ]
                 },
                 {
@@ -94,13 +94,13 @@
                         "Das KI-Paket kostet $5 (USD) und enthält 50 KI-Aktionen im Kreuzworträtsel-Tool. Es ist eine Einmalzahlung, kein Abo, und verlängert sich nicht. Umsatzsteuer wird, falls fällig, beim Bezahlen hinzugefügt. Zahlungen wickelt Stripe ab.",
                         "Eine KI-Aktion ist eine KI-Anfrage im Kreuzworträtsel-Tool, zum Beispiel ein Rätsel füllen oder ein Wort ersetzen. Schlägt eine KI-Anfrage fehl, geht die Aktion an Ihr Guthaben zurück.",
                         "KI-Aktionen verfallen nicht. Sie gelten nur im Kreuzworträtsel-Tool, gehören dem Konto, das sie gekauft hat, und können weder auf ein anderes Konto übertragen noch in Geld umgetauscht werden. Wenn Sie mehrere Pakete haben, werden zuerst die Aktionen des ältesten Pakets verbraucht.",
-                        "Käufe sind derzeit nur für Kunden in den USA möglich."
+                        "Sobald Käufe möglich sind, stehen sie nur Kunden in den USA offen."
                     ]
                 },
                 {
                     "heading": "5. Erstattungen, Streitfälle und Einstellung des Dienstes",
                     "paragraphs": [
-                        "Erstattungen richten sich nach unserer Rückerstattungsrichtlinie. Wird eine Zahlung erstattet, werden die ungenutzten Aktionen dieses Pakets entfernt. Solange eine Zahlung bei der Bank angefochten wird, sind die ungenutzten Aktionen dieses Pakets eingefroren; andere Pakete sind nicht betroffen.",
+                        "Erstattungen richten sich nach unserer Rückerstattungsrichtlinie. Während eine Erstattung bearbeitet wird oder eine Zahlung bei der Bank angefochten wird, sind die ungenutzten Aktionen dieses Pakets eingefroren; andere Pakete sind nicht betroffen. Wird die Zahlung von uns erstattet oder von der Bank zurückgebucht, werden diese Aktionen entfernt. Eine angefochtene Zahlung kann nicht separat erstattet werden.",
                         "Wenn wir Math on Canvas oder seine KI-Funktionen einstellen, erstatten wir die ungenutzten KI-Aktionen jedes Pakets anteilig zum gezahlten Preis."
                     ]
                 },
@@ -148,7 +148,7 @@
                     "heading": "3. KI-Funktionen",
                     "paragraphs": [
                         "Wenn Sie eine KI-Funktion nutzen, werden der Text Ihrer Anfrage und die Daten, die die KI für die Antwort braucht, etwa Thema, Wörter und Hinweise eines Kreuzworträtsels, an unsere Server gesendet. Sie werden von KI-Modellen über Amazon Bedrock verarbeitet, einen Dienst von Amazon Web Services (AWS).",
-                        "Wir speichern Ihre Anfrage zusammen mit dem Datensatz des KI-Auftrags, bis Sie die Löschung Ihrer Kontodaten verlangen. KI-Ergebnisse werden nach 30 Tagen gelöscht, technische Kopien und Protokolle nach 14 Tagen.",
+                        "Wir speichern Ihre Anfrage zusammen mit dem Datensatz des KI-Auftrags, bis Sie die Löschung Ihrer Kontodaten verlangen. KI-Ergebnisse und technische Kopien von Anfragen werden nach 30 Tagen gelöscht, ihre Sicherungsversionen innerhalb weiterer 7 Tage. Protokolle werden nach 14 Tagen gelöscht.",
                         "Bitte geben Sie in KI-Anfragen keine Namen von Schülern oder andere personenbezogene Daten ein."
                     ]
                 },
