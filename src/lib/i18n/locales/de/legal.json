@@ -10,42 +10,54 @@
     "lastUpdated": "Zuletzt aktualisiert: {{date}}",
     "contactHeading": "Kontakt",
     "contactBody": "Fragen zu dieser Richtlinie oder Ihrem Konto? Schreiben Sie uns an {{email}}.",
+    "contactPhone": "Telefon oder SMS: {{phone}}. Hinterlassen Sie eine Sprachnachricht, wir antworten innerhalb von 2 Werktagen.",
     "pages": {
         "refund": {
             "meta": {
                 "title": "Rückerstattungsrichtlinie — Math on Canvas",
-                "description": "Wie Rückerstattungen für den einmaligen 30-Tage-Kreuzworträtsel-Pass von Math on Canvas funktionieren."
+                "description": "Wann Math on Canvas das KI-Paket erstattet und wie Sie eine Erstattung anfordern."
             },
             "title": "Rückerstattungsrichtlinie",
-            "lead": "Math on Canvas bietet eine kostenlose Vorschau vor dem Kauf und einmalige Pässe ohne automatische Verlängerung. Wenn bei einem Kauf etwas schiefgelaufen ist, schreiben Sie uns — wir prüfen Ihr Anliegen umgehend.",
+            "lead": "Editor, Export und Vorlagenkatalog sind kostenlos. Das einzige kostenpflichtige Produkt ist das KI-Paket: ein einmaliger Kauf von 50 KI-Aktionen für das Kreuzworträtsel-Tool. Diese Richtlinie erklärt, wann wir es erstatten und wie Sie danach fragen.",
             "sections": [
                 {
-                    "heading": "1. Einmaliger Pass und kostenlose Vorschau",
+                    "heading": "1. Volle Erstattung innerhalb von 14 Tagen",
                     "paragraphs": [
-                        "Der 30-Tage-Kreuzworträtsel-Pass ist ein einmaliger digitaler Kauf ohne automatische Verlängerung. Vor dem Kauf können Sie das Werkzeug kostenlos öffnen, Wörter und Hinweise eingeben und die erzeugte Vorschau prüfen."
+                        "Wir erstatten den vollen Preis eines KI-Pakets, wenn Sie innerhalb von 14 Tagen nach dem Kauf danach fragen und höchstens 5 KI-Aktionen aus diesem Paket genutzt haben."
                     ]
                 },
                 {
-                    "heading": "2. So beantragen Sie eine Rückerstattung",
+                    "heading": "2. Doppelte Abbuchungen und fehlende Aktionen",
                     "paragraphs": [
-                        "Senden Sie eine E-Mail an {{email}} von der mit Ihrem Math-on-Canvas-Konto verknüpften Adresse (oder nennen Sie Ihre Konto-E-Mail und das ungefähre Kaufdatum)."
+                        "Wenn derselbe Kauf zweimal abgebucht wurde oder Sie bezahlt haben und die KI-Aktionen nicht in Ihrem Konto erschienen sind, erstatten wir diese Zahlung vollständig, sobald wir das bestätigt haben. Die 14-Tage-Frist gilt hier nicht."
+                    ]
+                },
+                {
+                    "heading": "3. So fordern Sie eine Erstattung an",
+                    "paragraphs": [
+                        "Schreiben Sie an {{email}} von der E-Mail-Adresse Ihres Math-on-Canvas-Kontos. Wenn Sie von einer anderen Adresse schreiben, nennen Sie die E-Mail-Adresse des Kontos und das Kaufdatum."
                     ],
                     "bullets": [
-                        "Wir prüfen Anfragen umgehend und bemühen uns um eine Antwort innerhalb von 2 Werktagen.",
-                        "Rückerstattungen werden im Einzelfall geprüft und sind keine bedingungslose Garantie.",
-                        "Bei genehmigter Rückerstattung endet der aktive Zugang des erstatteten Passes; bereits exportierte Arbeitsblätter und PDFs bleiben bei Ihnen."
+                        "Wir antworten innerhalb von 2 Werktagen.",
+                        "Anfragen außerhalb dieser Bedingungen prüfen wir im Einzelfall."
                     ]
                 },
                 {
-                    "heading": "3. Rückbuchungen und Streitfälle",
+                    "heading": "4. Nach einer Erstattung",
                     "paragraphs": [
-                        "Bitte kontaktieren Sie zuerst {{email}}, bevor Sie eine Rückbuchung bei Ihrer Bank eröffnen — eine direkte Rückerstattung ist für alle schneller und einfacher. Für Zahlungen mit einem bereits laufenden Streitfall stellen wir keine zweite Rückerstattung aus."
+                        "Wenn wir ein Paket erstatten, werden die ungenutzten KI-Aktionen dieses Pakets aus Ihrem Konto entfernt. Andere Pakete sind nicht betroffen. Arbeitsblätter und PDFs, die Sie bereits erstellt haben, gehören weiterhin Ihnen."
                     ]
                 },
                 {
-                    "heading": "4. Bearbeitungszeit",
+                    "heading": "5. Rückbuchungen und Streitfälle",
                     "paragraphs": [
-                        "Genehmigte Rückerstattungen werden über unseren Zahlungsanbieter auf die ursprüngliche Zahlungsmethode zurücküberwiesen. Je nach Bank dauert die Gutschrift in der Regel 5–10 Werktage."
+                        "Bitte schreiben Sie an {{email}}, bevor Sie eine Zahlung bei Ihrer Bank anfechten: Eine Erstattung von uns geht schneller. Solange ein Streitfall offen ist, sind die ungenutzten Aktionen dieses Kaufs eingefroren. Wenn die Bank Ihnen das Geld zurückgibt, werden diese Aktionen entfernt."
+                    ]
+                },
+                {
+                    "heading": "6. Bearbeitungszeit",
+                    "paragraphs": [
+                        "Erstattungen gehen über unseren Zahlungsanbieter Stripe an die ursprüngliche Zahlungsmethode zurück. Je nach Bank ist das Geld nach 5 bis 10 Werktagen sichtbar."
                     ]
                 }
             ]
@@ -53,7 +65,7 @@
         "terms": {
             "meta": {
                 "title": "Nutzungsbedingungen — Math on Canvas",
-                "description": "Bedingungen für die Nutzung des Math on Canvas Web-Editors, des Vorlagenkatalogs und kostenpflichtiger Pässe."
+                "description": "Bedingungen für die Nutzung des Math-on-Canvas-Editors, des Vorlagenkatalogs und des kostenpflichtigen KI-Pakets für Kreuzworträtsel."
             },
             "title": "Nutzungsbedingungen",
             "lead": "Durch den Zugriff auf oder die Nutzung von Math on Canvas (www.math-on-canvas.com) stimmen Sie diesen Nutzungsbedingungen zu.",
@@ -61,37 +73,53 @@
                 {
                     "heading": "1. Der Dienst",
                     "paragraphs": [
-                        "Math on Canvas ist ein Online-Editor für mathematische Arbeitsblätter, Diagramme, LaTeX-Formeln und Kreuzworträtsel. Grundlegende Bearbeitungs- und Exportfunktionen stehen im Gastmodus ohne Konto zur Verfügung; mit einem kostenlosen Konto können Sie Quelldateien speichern und optionale kostenpflichtige Funktionen nutzen."
+                        "Math on Canvas ist ein Online-Editor für Mathe-Arbeitsblätter, Diagramme, LaTeX-Formeln und Kreuzworträtsel. Editor, Export und Vorlagenkatalog sind kostenlos und funktionieren ohne Konto. Mit einem kostenlosen Konto können Sie Quelldateien von Projekten speichern. KI-Funktionen sind kostenpflichtig: Sie verbrauchen KI-Aktionen aus einem KI-Paket."
                     ]
                 },
                 {
-                    "heading": "2. Konten und Sicherheit",
+                    "heading": "2. Wer den Dienst anbietet",
+                    "paragraphs": [
+                        "Math on Canvas wird von einem Einzelunternehmer (sole proprietor) in Illinois, USA, betrieben. „Wir“ bezeichnet in diesen Bedingungen den Betreiber von Math on Canvas. Kontakt: {{email}}."
+                    ]
+                },
+                {
+                    "heading": "3. Konten und Sicherheit",
                     "paragraphs": [
                         "Sie sind für den Schutz Ihres Kontozugangs und alle Aktivitäten unter Ihrem Konto verantwortlich. Bitte geben Sie korrekte Registrierungsdaten an und informieren Sie {{email}} bei Verdacht auf unbefugten Zugriff."
                     ]
                 },
                 {
-                    "heading": "3. Kostenpflichtige Pässe und Preise",
+                    "heading": "4. Das KI-Paket",
                     "paragraphs": [
-                        "Optionale kostenpflichtige Module (wie der 30-Tage-Kreuzworträtsel-Pass) werden als einmalige Pässe in USD ohne automatische Verlängerung angeboten. Gegebenenfalls anfallende Umsatz- oder Mehrwertsteuer wird beim Checkout vom Zahlungsanbieter berechnet und angezeigt. Rückerstattungen richten sich nach unserer Rückerstattungsrichtlinie."
+                        "Das KI-Paket kostet $5 (USD) und enthält 50 KI-Aktionen im Kreuzworträtsel-Tool. Es ist eine Einmalzahlung, kein Abo, und verlängert sich nicht. Umsatzsteuer wird, falls fällig, beim Bezahlen hinzugefügt. Zahlungen wickelt Stripe ab.",
+                        "Eine KI-Aktion ist eine KI-Anfrage im Kreuzworträtsel-Tool, zum Beispiel ein Rätsel füllen oder ein Wort ersetzen. Schlägt eine KI-Anfrage fehl, geht die Aktion an Ihr Guthaben zurück.",
+                        "KI-Aktionen verfallen nicht. Sie gelten nur im Kreuzworträtsel-Tool, gehören dem Konto, das sie gekauft hat, und können weder auf ein anderes Konto übertragen noch in Geld umgetauscht werden. Wenn Sie mehrere Pakete haben, werden zuerst die Aktionen des ältesten Pakets verbraucht.",
+                        "Käufe sind derzeit nur für Kunden in den USA möglich."
                     ]
                 },
                 {
-                    "heading": "4. Ihre Inhalte und zulässige Nutzung",
+                    "heading": "5. Erstattungen, Streitfälle und Einstellung des Dienstes",
                     "paragraphs": [
-                        "Sie behalten alle Rechte an den von Ihnen in Math on Canvas erstellten Arbeitsblättern, Postern, Formeln und Kreuzworträtseln. Sie verpflichten sich, unsere APIs nicht zu missbrauchen, Zugriffskontrollen nicht zu umgehen, kein automatisiertes Massen-Scraping durchzuführen und keine rechtswidrigen oder schädlichen Inhalte hochzuladen."
+                        "Erstattungen richten sich nach unserer Rückerstattungsrichtlinie. Wird eine Zahlung erstattet, werden die ungenutzten Aktionen dieses Pakets entfernt. Solange eine Zahlung bei der Bank angefochten wird, sind die ungenutzten Aktionen dieses Pakets eingefroren; andere Pakete sind nicht betroffen.",
+                        "Wenn wir Math on Canvas oder seine KI-Funktionen einstellen, erstatten wir die ungenutzten KI-Aktionen jedes Pakets anteilig zum gezahlten Preis."
                     ]
                 },
                 {
-                    "heading": "5. Verfügbarkeit und Haftungsbeschränkung",
+                    "heading": "6. Ihre Inhalte und zulässige Nutzung",
+                    "paragraphs": [
+                        "Sie behalten alle Rechte an den von Ihnen in Math on Canvas erstellten Arbeitsblättern, Postern, Formeln und Kreuzworträtseln. Sie verpflichten sich, unsere APIs nicht zu missbrauchen, Zugriffskontrollen nicht zu umgehen, kein automatisiertes Massen-Scraping durchzuführen und keine rechtswidrigen oder schädlichen Inhalte hochzuladen. KI-Ergebnisse können Fehler enthalten: Prüfen Sie Wörter und Hinweise, bevor Sie ein Arbeitsblatt an Schüler geben."
+                    ]
+                },
+                {
+                    "heading": "7. Verfügbarkeit und Haftungsbeschränkung",
                     "paragraphs": [
                         "Math on Canvas wird „wie besehen“ und „nach Verfügbarkeit“ bereitgestellt. Da lokale Dokumente im Browser gespeichert werden, sofern Sie sie nicht exportieren, empfehlen wir Sicherungskopien wichtiger Dateien. Soweit gesetzlich zulässig, haftet Math on Canvas nicht für mittelbare Schäden oder Datenverlust durch das Löschen des Browserspeichers."
                     ]
                 },
                 {
-                    "heading": "6. Änderungen dieser Bedingungen",
+                    "heading": "8. Änderungen dieser Bedingungen",
                     "paragraphs": [
-                        "Wir können diese Bedingungen aktualisieren, wenn neue Funktionen oder Zahlungsoptionen hinzukommen. Die jeweils aktuelle Fassung wird mit Aktualisierungsdatum auf dieser Seite veröffentlicht."
+                        "Wir können diese Bedingungen aktualisieren. Die aktuelle Fassung steht immer mit Datum auf dieser Seite. Eine Änderung nimmt Ihnen keine bereits gekauften KI-Aktionen weg."
                     ]
                 }
             ]
@@ -99,15 +127,15 @@
         "privacy": {
             "meta": {
                 "title": "Datenschutzerklärung — Math on Canvas",
-                "description": "Wie Math on Canvas mit Kontodaten, lokal gespeicherten Dokumenten, Analytik und Zahlungsdaten umgeht."
+                "description": "Wie Math on Canvas mit Kontodaten, Dokumenten im Browser, KI-Anfragen, Zahlungen und Analysedaten umgeht."
             },
             "title": "Datenschutzerklärung",
-            "lead": "Wir erheben nur die minimal notwendigen Daten für den Betrieb von Konten, die Bereitstellung gekaufter Zugänge und die Verbesserung von Math on Canvas.",
+            "lead": "Wir erheben nur die Daten, die für Konten, KI-Funktionen und Käufe nötig sind, und um Math on Canvas zu verbessern.",
             "sections": [
                 {
                     "heading": "1. Welche Daten wir erheben",
                     "paragraphs": [
-                        "Sie können den Editor als Gast ohne Konto nutzen. Bei Registrierung oder Anmeldung (per E-Mail/Passwort oder Google über AWS Cognito) speichern wir Konto-ID, E-Mail-Adresse, Anzeigenamen, Rolle und aktive Berechtigungen."
+                        "Sie können den Editor als Gast ohne Konto nutzen. Wenn Sie sich registrieren oder anmelden (mit E-Mail und Passwort oder mit Google, über AWS Cognito), speichern wir Ihre Konto-ID, E-Mail-Adresse, Ihren Anzeigenamen, Ihre Rolle, die für Ihr Konto verfügbaren Funktionen und Ihr Guthaben an KI-Aktionen."
                     ]
                 },
                 {
@@ -117,32 +145,42 @@
                     ]
                 },
                 {
-                    "heading": "3. Zahlungsdaten",
+                    "heading": "3. KI-Funktionen",
                     "paragraphs": [
-                        "Zahlungen werden über unseren externen Zahlungsanbieter auf einer gehosteten Checkout-Seite abgewickelt. Math on Canvas erhält oder speichert niemals Ihre Kartennummer oder Ihren CVV-Code. Wir speichern nur technische Kauf-IDs, Produkt-SKU, Status und Ablaufdatum zur Berechtigungsprüfung."
+                        "Wenn Sie eine KI-Funktion nutzen, werden der Text Ihrer Anfrage und die Daten, die die KI für die Antwort braucht, etwa Thema, Wörter und Hinweise eines Kreuzworträtsels, an unsere Server gesendet. Sie werden von KI-Modellen über Amazon Bedrock verarbeitet, einen Dienst von Amazon Web Services (AWS).",
+                        "Wir speichern Ihre Anfrage zusammen mit dem Datensatz des KI-Auftrags, bis Sie die Löschung Ihrer Kontodaten verlangen. KI-Ergebnisse werden nach 30 Tagen gelöscht, technische Kopien und Protokolle nach 14 Tagen.",
+                        "Bitte geben Sie in KI-Anfragen keine Namen von Schülern oder andere personenbezogene Daten ein."
                     ]
                 },
                 {
-                    "heading": "4. Cookies und Analytik",
+                    "heading": "4. Zahlungsdaten",
+                    "paragraphs": [
+                        "Zahlungen wickelt Stripe auf seiner eigenen Bezahlseite ab. Math on Canvas erhält und speichert weder Ihre Kartennummer noch den Sicherheitscode. Stripe verarbeitet Zahlungsdaten nach seiner eigenen Datenschutzerklärung.",
+                        "Zu jedem Kauf speichern wir Ihr Konto, das Produkt, den Betrag, das Datum, die Zahlungs-ID bei Stripe, den Status des Kaufs und wie Sie auf die Website gekommen sind: die Kampagnen-Parameter des Links, die verweisende Website und den Gerätetyp. Kaufdatensätze bewahren wir so lange auf, wie Steuer- und Buchhaltungsregeln es verlangen."
+                    ]
+                },
+                {
+                    "heading": "5. Cookies und Analytik",
                     "paragraphs": [
                         "Wir verwenden notwendige Cookies für Ihre Anmeldung (HttpOnly-Authentifizierungs-Cookies) und Ihre Sprachauswahl. Auf www.math-on-canvas.com nutzen wir außerdem Google Analytics 4 für aggregierte Produktmetriken (Seitenaufrufe und Funktionsereignisse). Dokumentinhalte, Formeln, Kreuzworträtsel-Hinweise und E-Mail-Adressen werden niemals an die Analytik gesendet."
                     ]
                 },
                 {
-                    "heading": "5. Dienstleister",
+                    "heading": "6. Dienstleister",
                     "paragraphs": [
                         "Für den Betrieb des Dienstes arbeiten wir mit bewährten Infrastrukturanbietern zusammen:"
                     ],
                     "bullets": [
-                        "Amazon Web Services (AWS) für Authentifizierung, Abrechnungsdaten und Backend-APIs.",
+                        "Amazon Web Services (AWS) für Anmeldung, KI-Verarbeitung (Amazon Bedrock), Kaufdatensätze und Backend-APIs.",
+                        "Stripe für Zahlungen.",
                         "Vercel für Web-Hosting und Auslieferung.",
                         "Google Analytics 4 für aggregierte Nutzungsanalysen ohne personenbezogene Daten."
                     ]
                 },
                 {
-                    "heading": "6. Ihre Rechte und Datenlöschung",
+                    "heading": "7. Ihre Rechte und Datenlöschung",
                     "paragraphs": [
-                        "Sie können jederzeit per E-Mail an {{email}} Auskunft, Berichtigung oder Löschung Ihrer Kontodaten anfordern. Wir antworten umgehend und löschen Ihre Daten, soweit keine gesetzlichen Aufbewahrungspflichten (z. B. aus Steuer- oder Buchhaltungsrecht) entgegenstehen."
+                        "Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Kontodaten verlangen, indem Sie an {{email}} schreiben. Wir antworten zeitnah und löschen die Kontodaten einschließlich gespeicherter KI-Anfragen, außer Kaufdatensätzen, die wir aus steuerlichen oder buchhalterischen Gründen aufbewahren müssen."
                     ]
                 }
             ]

@@ -93,10 +93,10 @@
 
 .pricing__cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     inline-size: 100%;
-    max-inline-size: 1180px;
+    max-inline-size: 960px;
 }
 
 /* Card */
@@ -118,12 +118,8 @@
     box-shadow: 0 14px 44px rgba(232, 146, 46, 0.15);
 }
 
-.pricing-card--pass {
+.pricing-card--paid {
     border-color: rgba(15, 23, 42, 0.2);
-}
-
-.pricing-card--coming-soon {
-    opacity: 0.65;
 }
 
 .pricing-card__header {
@@ -140,17 +136,6 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-}
-
-.pricing-card__badge {
-    background: rgba(234, 179, 8, 0.15);
-    color: #a16207;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    letter-spacing: 0.05em;
-    border: 1px solid rgba(234, 179, 8, 0.35);
 }
 
 .pricing-card__price {
@@ -306,10 +291,10 @@
     outline-offset: 2px;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 860px) {
     .pricing__cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-inline-size: 720px;
+        grid-template-columns: 1fr;
+        max-inline-size: 400px;
     }
 }
 

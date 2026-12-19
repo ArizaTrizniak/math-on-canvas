@@ -10,42 +10,54 @@
     "lastUpdated": "Última actualización: {{date}}",
     "contactHeading": "Contacto",
     "contactBody": "¿Tienes preguntas sobre esta política o tu cuenta? Escríbenos a {{email}}.",
+    "contactPhone": "Teléfono o SMS: {{phone}}. Deja un mensaje de voz y respondemos en un plazo de 2 días hábiles.",
     "pages": {
         "refund": {
             "meta": {
                 "title": "Política de reembolsos — Math on Canvas",
-                "description": "Cómo funcionan los reembolsos para el pase único de 30 días de Crucigramas en Math on Canvas y cómo contactar con soporte."
+                "description": "Cuándo Math on Canvas reembolsa el paquete de IA y cómo pedir un reembolso."
             },
             "title": "Política de reembolsos",
-            "lead": "Math on Canvas ofrece vista previa gratuita antes de pagar y pases de pago único sin renovación automática. Si hubo algún problema con tu compra, escríbenos y revisaremos tu solicitud con rapidez.",
+            "lead": "El editor, la exportación y el catálogo de plantillas son gratis. El único producto de pago es el paquete de IA: una compra única de 50 acciones de IA para la herramienta de crucigramas. Esta política explica cuándo lo reembolsamos y cómo pedirlo.",
             "sections": [
                 {
-                    "heading": "1. Pase único y vista previa gratuita",
+                    "heading": "1. Reembolso completo en 14 días",
                     "paragraphs": [
-                        "El Pase de Crucigramas de 30 días es una compra digital única que nunca se renueva automáticamente. Antes de pagar, puedes abrir la herramienta gratis, introducir palabras y pistas y revisar la vista previa generada."
+                        "Reembolsamos el precio completo de un paquete de IA si lo pides en los 14 días posteriores a la compra y no has usado más de 5 acciones de IA de ese paquete."
                     ]
                 },
                 {
-                    "heading": "2. Cómo solicitar un reembolso",
+                    "heading": "2. Cargos duplicados y acciones no recibidas",
                     "paragraphs": [
-                        "Para solicitar un reembolso, escribe a {{email}} desde el correo asociado a tu cuenta de Math on Canvas (o indica el correo de tu cuenta y la fecha aproximada de compra)."
+                        "Si se te cobró dos veces la misma compra, o pagaste y las acciones de IA no aparecieron en tu cuenta, reembolsamos ese pago completo en cuanto lo confirmemos. El plazo de 14 días no se aplica en este caso."
+                    ]
+                },
+                {
+                    "heading": "3. Cómo pedir un reembolso",
+                    "paragraphs": [
+                        "Escribe a {{email}} desde la dirección de tu cuenta de Math on Canvas. Si escribes desde otra dirección, indica el correo de tu cuenta y la fecha de la compra."
                     ],
                     "bullets": [
-                        "Revisamos las solicitudes con prontitud y procuramos responder en un plazo de 2 días laborables.",
-                        "Los reembolsos se evalúan caso por caso y no constituyen una garantía incondicional.",
-                        "Si se aprueba el reembolso, el acceso activo del pase reembolsado se revoca; las hojas y PDFs que ya hayas exportado siguen siendo tuyos."
+                        "Respondemos en un plazo de 2 días hábiles.",
+                        "Las solicitudes fuera de estas condiciones se revisan caso por caso."
                     ]
                 },
                 {
-                    "heading": "3. Disputas bancarias (contracargos)",
+                    "heading": "4. Después de un reembolso",
                     "paragraphs": [
-                        "Por favor, escríbenos a {{email}} antes de abrir una disputa con tu banco: un reembolso directo es más rápido y sencillo para todos. No emitimos un segundo reembolso para un pago que ya tiene una disputa bancaria abierta."
+                        "Cuando reembolsamos un paquete, las acciones de IA no usadas de ese paquete se retiran de tu cuenta. Los demás paquetes no se ven afectados. Las hojas y los PDF que ya creaste siguen siendo tuyos."
                     ]
                 },
                 {
-                    "heading": "4. Plazo de acreditación",
+                    "heading": "5. Contracargos y disputas bancarias",
                     "paragraphs": [
-                        "Los reembolsos aprobados se devuelven al método de pago original mediante nuestro proveedor de pagos. Según tu banco o emisor de tarjeta, los fondos suelen reflejarse en 5–10 días laborables."
+                        "Escribe a {{email}} antes de abrir una disputa con tu banco: un reembolso nuestro es más rápido. Mientras la disputa está abierta, las acciones no usadas de esa compra quedan congeladas. Si el banco te devuelve el dinero, esas acciones se retiran."
+                    ]
+                },
+                {
+                    "heading": "6. Plazo del reembolso",
+                    "paragraphs": [
+                        "Los reembolsos vuelven al método de pago original a través de nuestro proveedor de pagos, Stripe. Según tu banco, el dinero aparece en un plazo de 5 a 10 días hábiles."
                     ]
                 }
             ]
@@ -53,7 +65,7 @@
         "terms": {
             "meta": {
                 "title": "Términos de servicio — Math on Canvas",
-                "description": "Términos que rigen el uso del editor web Math on Canvas, el catálogo público y los pases de funciones de pago."
+                "description": "Términos de uso del editor de Math on Canvas, el catálogo de plantillas y el paquete de IA de pago para crucigramas."
             },
             "title": "Términos de servicio",
             "lead": "Al acceder o utilizar Math on Canvas (www.math-on-canvas.com), aceptas estos Términos de servicio.",
@@ -61,37 +73,53 @@
                 {
                     "heading": "1. El servicio",
                     "paragraphs": [
-                        "Math on Canvas es un editor en línea para hojas de matemáticas, diagramas, fórmulas LaTeX y crucigramas. Las funciones principales de edición y exportación están disponibles sin cuenta en modo Invitado; crear una cuenta gratuita permite guardar archivos fuente y acceder a funciones opcionales de pago."
+                        "Math on Canvas es un editor en línea de hojas de matemáticas, diagramas, fórmulas LaTeX y crucigramas. El editor, la exportación y el catálogo de plantillas son gratis y funcionan sin cuenta. Una cuenta gratuita permite guardar los archivos fuente de los proyectos. Las funciones de IA son de pago: usan acciones de IA de un paquete de IA."
                     ]
                 },
                 {
-                    "heading": "2. Cuentas y seguridad",
+                    "heading": "2. Quién presta el servicio",
+                    "paragraphs": [
+                        "Math on Canvas lo gestiona un empresario individual (sole proprietor) en Illinois, EE. UU. En estos Términos, \"nosotros\" significa el operador de Math on Canvas. Contacto: {{email}}."
+                    ]
+                },
+                {
+                    "heading": "3. Cuentas y seguridad",
                     "paragraphs": [
                         "Eres responsable de mantener el acceso a tu cuenta y de la actividad realizada con ella. Proporciona datos de registro precisos y avisa a {{email}} si sospechas de un acceso no autorizado."
                     ]
                 },
                 {
-                    "heading": "3. Pases de pago y precios",
+                    "heading": "4. El paquete de IA",
                     "paragraphs": [
-                        "Los módulos de pago opcionales (como el Pase de Crucigramas de 30 días) se venden como pases de pago único en USD sin renovación automática. Los impuestos aplicables (sales tax o IVA), si corresponden, se calculan y muestran durante el pago por nuestro proveedor de pagos. Los reembolsos se rigen por nuestra Política de reembolsos."
+                        "El paquete de IA cuesta $5 (USD) e incluye 50 acciones de IA en la herramienta de crucigramas. Es un pago único, no una suscripción, y no se renueva. El impuesto sobre las ventas, si corresponde, se añade al pagar. Los pagos los procesa Stripe.",
+                        "Una acción de IA es una solicitud de IA en la herramienta de crucigramas, por ejemplo rellenar un crucigrama o reemplazar una palabra. Si una solicitud de IA falla, la acción vuelve a tu saldo.",
+                        "Las acciones de IA no caducan. Solo funcionan en la herramienta de crucigramas, pertenecen a la cuenta que las compró y no se pueden pasar a otra cuenta ni cambiar por dinero. Si tienes más de un paquete, primero se usan las acciones del paquete más antiguo.",
+                        "Por ahora, la compra está disponible para clientes de Estados Unidos."
                     ]
                 },
                 {
-                    "heading": "4. Tu contenido y uso aceptable",
+                    "heading": "5. Reembolsos, disputas y cierre del servicio",
                     "paragraphs": [
-                        "Conservas la propiedad de las hojas de trabajo, pósteres, fórmulas y crucigramas que creas en Math on Canvas. Te comprometes a no abusar de nuestras API, no intentar eludir los controles de acceso, no realizar scraping masivo automatizado y no subir contenido ilegal o dañino."
+                        "Los reembolsos se rigen por nuestra Política de reembolsos. Cuando se reembolsa un pago, se retiran las acciones no usadas de ese paquete. Mientras una disputa bancaria sobre un pago está abierta, las acciones no usadas de ese paquete quedan congeladas; los demás paquetes no se ven afectados.",
+                        "Si cerramos Math on Canvas o sus funciones de IA, reembolsamos las acciones de IA no usadas de cada paquete en proporción al precio pagado."
                     ]
                 },
                 {
-                    "heading": "5. Disponibilidad y limitación de responsabilidad",
+                    "heading": "6. Tu contenido y uso aceptable",
+                    "paragraphs": [
+                        "Conservas la propiedad de las hojas de trabajo, pósteres, fórmulas y crucigramas que creas en Math on Canvas. Te comprometes a no abusar de nuestras API, no intentar eludir los controles de acceso, no realizar scraping masivo automatizado y no subir contenido ilegal o dañino. Los resultados de la IA pueden contener errores: revisa las palabras y las pistas antes de dar una hoja a los alumnos."
+                    ]
+                },
+                {
+                    "heading": "7. Disponibilidad y limitación de responsabilidad",
                     "paragraphs": [
                         "Math on Canvas se proporciona «tal cual» y «según disponibilidad». Dado que los documentos locales del editor se guardan en tu navegador salvo que los exportes, recomendamos conservar copias de seguridad de los archivos importantes. En la máxima medida permitida por la ley, Math on Canvas no es responsable de daños indirectos ni de la pérdida de datos derivada de la limpieza del almacenamiento del navegador."
                     ]
                 },
                 {
-                    "heading": "6. Cambios en estos términos",
+                    "heading": "8. Cambios en estos términos",
                     "paragraphs": [
-                        "Podemos actualizar estos Términos a medida que lancemos nuevas funciones u opciones de pago. La versión más reciente siempre estará publicada en esta página con su fecha de actualización."
+                        "Podemos actualizar estos Términos. La versión vigente siempre está en esta página con su fecha. Un cambio no retira las acciones de IA que ya compraste."
                     ]
                 }
             ]
@@ -99,15 +127,15 @@
         "privacy": {
             "meta": {
                 "title": "Política de privacidad — Math on Canvas",
-                "description": "Cómo trata Math on Canvas los datos de cuenta, los documentos locales del navegador, la analítica y los pagos."
+                "description": "Cómo Math on Canvas trata la información de la cuenta, los documentos en tu navegador, las solicitudes de IA, los pagos y la analítica."
             },
             "title": "Política de privacidad",
-            "lead": "Recopilamos únicamente los datos mínimos necesarios para gestionar cuentas, conceder accesos de pago y mejorar Math on Canvas.",
+            "lead": "Recopilamos solo los datos necesarios para que funcionen las cuentas, las funciones de IA y las compras, y para mejorar Math on Canvas.",
             "sections": [
                 {
                     "heading": "1. Información que recopilamos",
                     "paragraphs": [
-                        "Puedes usar el editor como invitado sin crear cuenta. Al registrarte o iniciar sesión (con correo/contraseña o Google a través de AWS Cognito), guardamos tu identificador de cuenta, correo electrónico, nombre visible, rol y permisos activos."
+                        "Puedes usar el editor como invitado sin crear una cuenta. Cuando te registras o inicias sesión (con correo y contraseña o con Google, a través de AWS Cognito), guardamos el identificador de tu cuenta, tu correo electrónico, tu nombre visible, tu rol, las funciones disponibles en tu cuenta y tu saldo de acciones de IA."
                     ]
                 },
                 {
@@ -117,32 +145,42 @@
                     ]
                 },
                 {
-                    "heading": "3. Información de pago",
+                    "heading": "3. Funciones de IA",
                     "paragraphs": [
-                        "Los pagos se procesan mediante nuestro proveedor de pagos externo en una página de pago alojada. Math on Canvas nunca recibe ni almacena el número de tu tarjeta ni el código CVV. Solo guardamos los identificadores técnicos de compra, el SKU del producto, el estado y la fecha de vencimiento necesarios para gestionar el acceso."
+                        "Cuando usas una función de IA, el texto de tu solicitud y los datos que la IA necesita para responder, como el tema, las palabras y las pistas de un crucigrama, se envían a nuestros servidores. Los procesan modelos de IA a través de Amazon Bedrock, un servicio de Amazon Web Services (AWS).",
+                        "Guardamos tu solicitud junto con el registro de la tarea de IA hasta que nos pidas eliminar los datos de tu cuenta. Los resultados de la IA se eliminan a los 30 días, y las copias técnicas y los registros, a los 14 días.",
+                        "No escribas nombres de alumnos ni otros datos personales en las solicitudes de IA."
                     ]
                 },
                 {
-                    "heading": "4. Cookies y analítica",
+                    "heading": "4. Información de pago",
+                    "paragraphs": [
+                        "Los pagos los procesa Stripe en su página de pago. Math on Canvas nunca recibe ni guarda el número de tu tarjeta ni su código de seguridad. Stripe trata los datos de pago según su propia política de privacidad.",
+                        "De cada compra guardamos tu cuenta, el producto, el importe, la fecha, el identificador del pago en Stripe, el estado de la compra y cómo llegaste al sitio: las etiquetas de campaña del enlace, el sitio de origen y el tipo de dispositivo. Conservamos los registros de compras el tiempo que exigen las normas fiscales y contables."
+                    ]
+                },
+                {
+                    "heading": "5. Cookies y analítica",
                     "paragraphs": [
                         "Usamos cookies esenciales para mantener tu sesión iniciada (cookies HttpOnly de autenticación) y recordar tu idioma. En www.math-on-canvas.com también usamos Google Analytics 4 para métricas agregadas de producto (vistas de página y eventos del embudo). Nunca enviamos a analítica el contenido de documentos, fórmulas, pistas de crucigramas ni direcciones de correo."
                     ]
                 },
                 {
-                    "heading": "5. Proveedores de infraestructura",
+                    "heading": "6. Proveedores de infraestructura",
                     "paragraphs": [
                         "Trabajamos con proveedores de infraestructura confiables para operar el servicio:"
                     ],
                     "bullets": [
-                        "Amazon Web Services (AWS) para autenticación, registros de facturación y API de backend.",
+                        "Amazon Web Services (AWS) para la autenticación, el procesamiento de IA (Amazon Bedrock), los registros de compras y las API del backend.",
+                        "Stripe para los pagos.",
                         "Vercel para alojamiento web y entrega de contenido.",
                         "Google Analytics 4 para analítica de uso agregada sin datos personales."
                     ]
                 },
                 {
-                    "heading": "6. Tus derechos y eliminación de datos",
+                    "heading": "7. Tus derechos y eliminación de datos",
                     "paragraphs": [
-                        "Puedes solicitar acceso, corrección o eliminación de los datos de tu cuenta en cualquier momento escribiendo a {{email}}. Responderemos con prontitud y eliminaremos los datos salvo los registros que debamos conservar por obligaciones fiscales o contables."
+                        "Puedes pedir acceso, corrección o eliminación de los datos de tu cuenta en cualquier momento escribiendo a {{email}}. Responderemos pronto y eliminaremos los datos de la cuenta, incluidas las solicitudes de IA guardadas, salvo los registros de compras que debemos conservar por motivos fiscales o contables."
                     ]
                 }
             ]

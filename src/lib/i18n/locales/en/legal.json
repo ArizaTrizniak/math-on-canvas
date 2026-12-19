@@ -10,42 +10,54 @@
     "lastUpdated": "Last updated: {{date}}",
     "contactHeading": "Contact",
     "contactBody": "Questions about this policy or your account? Email us at {{email}}.",
+    "contactPhone": "Phone or text: {{phone}}. Leave a voicemail and we reply within 2 business days.",
     "pages": {
         "refund": {
             "meta": {
                 "title": "Refund Policy — Math on Canvas",
-                "description": "How refunds work for the one-time 30-day Math on Canvas Crosswords Pass and how to contact support."
+                "description": "When Math on Canvas refunds the AI pack and how to ask for a refund."
             },
             "title": "Refund Policy",
-            "lead": "Math on Canvas offers free previews before you pay and one-time passes with no auto-renewal. If something went wrong with a purchase, contact us and we will review your request promptly.",
+            "lead": "The editor, export, and the template catalog are free. The only paid product is the AI pack: a one-time purchase of 50 AI actions for the crossword tool. This policy explains when we refund it and how to ask.",
             "sections": [
                 {
-                    "heading": "1. One-time passes and free preview",
+                    "heading": "1. Full refund within 14 days",
                     "paragraphs": [
-                        "The 30-day Crosswords Pass is a one-time digital purchase that never auto-renews. Before buying, you can open the crossword tool, enter words and clues, and inspect the generated preview for free."
+                        "We refund the full price of an AI pack if you ask within 14 days of the purchase and have used no more than 5 AI actions from that pack."
                     ]
                 },
                 {
-                    "heading": "2. How to request a refund",
+                    "heading": "2. Duplicate charges and missing actions",
                     "paragraphs": [
-                        "To request a refund, email {{email}} from the address associated with your Math on Canvas account (or include your account email and the approximate date of purchase)."
+                        "If you were charged twice for the same purchase, or you paid and the AI actions did not appear on your account, we refund that payment in full as soon as we confirm it. The 14-day limit does not apply here."
+                    ]
+                },
+                {
+                    "heading": "3. How to request a refund",
+                    "paragraphs": [
+                        "Email {{email}} from the address of your Math on Canvas account. If you write from another address, include your account email and the date of the purchase."
                     ],
                     "bullets": [
-                        "We review refund requests promptly and aim to respond within 2 business days.",
-                        "Refunds are evaluated case by case and are not an unconditional guarantee.",
-                        "If a refund is approved, active access from the refunded pass is revoked; worksheets and PDFs you already exported remain yours."
+                        "We reply within 2 business days.",
+                        "Requests outside the conditions above are reviewed case by case."
                     ]
                 },
                 {
-                    "heading": "3. Chargebacks and bank disputes",
+                    "heading": "4. After a refund",
                     "paragraphs": [
-                        "Please contact {{email}} before opening a dispute or chargeback with your card issuer — direct refunds are faster and simpler for everyone. We do not issue a second refund for a payment that already has an open bank dispute."
+                        "When we refund a pack, the unused AI actions of that pack are removed from your account. Other packs are not affected. Worksheets and PDFs you already made stay yours."
                     ]
                 },
                 {
-                    "heading": "4. Refund processing time",
+                    "heading": "5. Chargebacks and bank disputes",
                     "paragraphs": [
-                        "Approved refunds are returned to the original payment method through our payment provider. Depending on your bank or card issuer, funds typically appear within 5–10 business days."
+                        "Please write to {{email}} before you open a dispute with your bank: a refund from us is faster. While a dispute is open, the unused AI actions of that purchase are frozen. If the bank returns the money to you, those actions are removed."
+                    ]
+                },
+                {
+                    "heading": "6. Refund processing time",
+                    "paragraphs": [
+                        "Refunds go back to the original payment method through our payment provider, Stripe. Depending on your bank, the money appears within 5 to 10 business days."
                     ]
                 }
             ]
@@ -53,7 +65,7 @@
         "terms": {
             "meta": {
                 "title": "Terms of Service — Math on Canvas",
-                "description": "Terms governing use of the Math on Canvas web editor, public template catalog, and paid feature passes."
+                "description": "Terms for using the Math on Canvas editor, the template catalog, and the paid AI pack for crosswords."
             },
             "title": "Terms of Service",
             "lead": "By accessing or using Math on Canvas (www.math-on-canvas.com), you agree to these Terms of Service.",
@@ -61,37 +73,53 @@
                 {
                     "heading": "1. The service",
                     "paragraphs": [
-                        "Math on Canvas is an online editor for math worksheets, diagrams, LaTeX formulas, and crosswords. Core editing and export features are available without an account in Guest mode; creating a free account lets you save project source files and access optional paid features."
+                        "Math on Canvas is an online editor for math worksheets, diagrams, LaTeX formulas, and crosswords. The editor, export, and the template catalog are free and work without an account. A free account lets you save project source files. AI features are paid: they use AI actions from an AI pack."
                     ]
                 },
                 {
-                    "heading": "2. Accounts and security",
+                    "heading": "2. Who provides the service",
+                    "paragraphs": [
+                        "Math on Canvas is run by a sole proprietor in Illinois, USA. In these Terms, \"we\" and \"us\" mean the operator of Math on Canvas. Contact: {{email}}."
+                    ]
+                },
+                {
+                    "heading": "3. Accounts and security",
                     "paragraphs": [
                         "You are responsible for maintaining access to your account and for activity performed under it. Please provide accurate registration details and notify {{email}} if you suspect unauthorized access."
                     ]
                 },
                 {
-                    "heading": "3. Paid passes and pricing",
+                    "heading": "4. The AI pack",
                     "paragraphs": [
-                        "Optional paid modules (such as the 30-day Crosswords Pass) are sold as one-time passes in USD with no automatic renewal. Applicable sales tax or VAT, if required, is calculated and shown at checkout by our payment provider. Refunds are governed by our Refund Policy."
+                        "The AI pack costs $5 (USD) and gives 50 AI actions in the crossword tool. It is a one-time payment, not a subscription, and it never renews. Sales tax, if it applies, is added at checkout. Payments are processed by Stripe.",
+                        "One AI action is one AI request in the crossword tool, such as filling a crossword or replacing one word. If an AI request fails, the action goes back to your balance.",
+                        "AI actions do not expire. They work only in the crossword tool, belong to the account that bought them, cannot be moved to another account, and cannot be exchanged for money. If you have more than one pack, actions from the oldest pack are used first.",
+                        "Purchases are currently available to customers in the United States."
                     ]
                 },
                 {
-                    "heading": "4. Your content and acceptable use",
+                    "heading": "5. Refunds, disputes, and shutdown",
                     "paragraphs": [
-                        "You keep ownership of the worksheets, posters, formulas, and crosswords you create in Math on Canvas. You agree not to abuse our APIs, attempt to bypass access controls, automate bulk scraping, or upload unlawful or harmful content."
+                        "Refunds follow our Refund Policy. When a payment is refunded, the unused actions of that pack are removed. While a bank dispute on a payment is open, the unused actions of that pack are frozen; other packs are not affected.",
+                        "If we shut down Math on Canvas or its AI features, we refund the unused AI actions of each pack in proportion to the price paid."
                     ]
                 },
                 {
-                    "heading": "5. Availability and limitation of liability",
+                    "heading": "6. Your content and acceptable use",
+                    "paragraphs": [
+                        "You keep ownership of the worksheets, posters, formulas, and crosswords you create in Math on Canvas. You agree not to abuse our APIs, attempt to bypass access controls, automate bulk scraping, or upload unlawful or harmful content. AI results can contain mistakes: check the words and clues before you give a worksheet to students."
+                    ]
+                },
+                {
+                    "heading": "7. Availability and limitation of liability",
                     "paragraphs": [
                         "Math on Canvas is provided on an \"as is\" and \"as available\" basis. Because local editor documents are stored in your browser unless you export them, we recommend saving backups of important files. To the maximum extent permitted by law, Math on Canvas is not liable for indirect or consequential damages or data loss resulting from browser storage clearing."
                     ]
                 },
                 {
-                    "heading": "6. Changes to these terms",
+                    "heading": "8. Changes to these terms",
                     "paragraphs": [
-                        "We may update these Terms as new features or payment options launch. The latest version is always published on this page with its effective date."
+                        "We may update these Terms. The latest version is always on this page with its date. A change does not take away AI actions you have already bought."
                     ]
                 }
             ]
@@ -99,15 +127,15 @@
         "privacy": {
             "meta": {
                 "title": "Privacy Policy — Math on Canvas",
-                "description": "How Math on Canvas handles account information, browser-stored documents, analytics, and payment data."
+                "description": "How Math on Canvas handles account information, documents in your browser, AI requests, payments, and analytics."
             },
             "title": "Privacy Policy",
-            "lead": "We collect only the minimum data needed to run accounts, deliver paid access, and improve Math on Canvas.",
+            "lead": "We collect only the data needed to run accounts, AI features, and purchases, and to improve Math on Canvas.",
             "sections": [
                 {
                     "heading": "1. Information we collect",
                     "paragraphs": [
-                        "You can use the editor as a guest without creating an account. When you sign up or sign in (via email/password or Google through AWS Cognito), we store your account identifier, email address, display name, role, and active feature entitlements."
+                        "You can use the editor as a guest without creating an account. When you sign up or sign in (with email and password or with Google, through AWS Cognito), we store your account identifier, email address, display name, role, the features available to your account, and your balance of AI actions."
                     ]
                 },
                 {
@@ -117,32 +145,42 @@
                     ]
                 },
                 {
-                    "heading": "3. Payment information",
+                    "heading": "3. AI features",
                     "paragraphs": [
-                        "Payments are processed by our external payment provider on a hosted checkout page. Math on Canvas never receives or stores your card number or CVV. We store only technical purchase identifiers, product SKU, status, and expiration date needed to grant and reconcile access."
+                        "When you run an AI feature, the text of your request and the data the AI needs to answer, such as the topic, words, and clues of a crossword, are sent to our servers. They are processed by AI models through Amazon Bedrock, a service of Amazon Web Services (AWS).",
+                        "We keep your request with the record of the AI job until you ask us to delete your account data. AI results are deleted after 30 days, and technical copies and logs after 14 days.",
+                        "Please do not enter students' names or other personal information in AI requests."
                     ]
                 },
                 {
-                    "heading": "4. Cookies and analytics",
+                    "heading": "4. Payment information",
+                    "paragraphs": [
+                        "Payments are processed by Stripe on its checkout page. Math on Canvas never receives or stores your card number or security code. Stripe handles payment data under its own privacy policy.",
+                        "For each purchase we store your account, the product, the amount, the date, the Stripe payment identifier, the status of the purchase, and how you came to the site: the campaign tags of the link, the referring website, and the type of device. We keep purchase records as long as tax and accounting rules require."
+                    ]
+                },
+                {
+                    "heading": "5. Cookies and analytics",
                     "paragraphs": [
                         "We use essential cookies to keep you signed in (HttpOnly authentication cookies) and to remember your language preference. On www.math-on-canvas.com we also use Google Analytics 4 for aggregated product metrics (page views and feature funnel events). Document contents, formulas, crossword clues, and email addresses are never sent to analytics."
                     ]
                 },
                 {
-                    "heading": "5. Service providers",
+                    "heading": "6. Service providers",
                     "paragraphs": [
                         "We rely on trusted infrastructure providers to operate the service:"
                     ],
                     "bullets": [
-                        "Amazon Web Services (AWS) for authentication, billing records, and backend APIs.",
+                        "Amazon Web Services (AWS) for authentication, AI processing (Amazon Bedrock), purchase records, and backend APIs.",
+                        "Stripe for payments.",
                         "Vercel for web hosting and content delivery.",
                         "Google Analytics 4 for aggregated, non-PII usage analytics."
                     ]
                 },
                 {
-                    "heading": "6. Your rights and data deletion",
+                    "heading": "7. Your rights and data deletion",
                     "paragraphs": [
-                        "You can request access to, correction of, or deletion of your account data at any time by emailing {{email}}. We will respond promptly and remove account data except records we are legally required to retain for tax or accounting purposes."
+                        "You can ask for access to, correction of, or deletion of your account data at any time by emailing {{email}}. We will respond promptly and delete account data, including stored AI requests, except purchase records we must keep for tax or accounting."
                     ]
                 }
             ]

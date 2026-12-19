@@ -81,6 +81,13 @@ export default async function PricingRoutePage({
                     priceCurrency: 'USD',
                     description: 'Everything in Guest, plus save source files locally for re-editing.',
                 },
+                {
+                    '@type': 'Offer',
+                    name: 'AI pack',
+                    price: '5',
+                    priceCurrency: 'USD',
+                    description: '50 AI actions in the crossword tool. One-time payment, no auto-renewal, never expires.',
+                },
             ],
         },
     }
