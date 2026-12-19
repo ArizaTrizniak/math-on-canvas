@@ -169,16 +169,6 @@
             }
         }
     },
-    "coming": {
-        "title": "Was mit Pro kommt",
-        "description": "Diese Funktionen stecken bereits im Editor und werden mit dem Pro-Tarif freigeschaltet.",
-        "items": {
-            "ai": "KI-Assistent — beschreiben Sie eine Formel oder ein ganzes Dokument in Worten und lassen Sie es erzeugen.",
-            "cloud": "Cloud-Speicher — Ihre Dokumente auf jedem Gerät verfügbar.",
-            "share": "Teilen per Link — schicken Sie Kolleginnen, Kollegen oder Lernenden eine Nur-Lese-Ansicht."
-        },
-        "cta": "Preise ansehen"
-    },
     "faq": {
         "title": "Häufige Fragen",
         "items": {
@@ -200,7 +190,7 @@
             },
             "price": {
                 "q": "Ist es kostenlos?",
-                "a": "Ja. Der vollständige Editor, alle Figuren- und Formelwerkzeuge sowie der Export als PDF, SVG und PNG sind kostenlos. Ein Pro-Tarif mit KI-Generierung, Cloud und Teilen folgt."
+                "a": "Ja. Der vollständige Editor, alle Figuren- und Formelwerkzeuge sowie der Export als PDF, SVG und PNG sind kostenlos. Kostenpflichtig sind nur KI-Funktionen, als einmaliges Paket: siehe Preise."
             },
             "license": {
                 "q": "Darf ich die Diagramme in eigenen Materialien verwenden?",

@@ -22,7 +22,6 @@ import {
     highlightKeys,
     stepKeys,
     audienceKeys,
-    comingKeys,
     faqKeys,
     screenshotKeys,
     screenshotDimensions,
@@ -219,23 +218,6 @@ export function LandingPage({ lang }: LandingPageProps) {
                                 <p>{t.audience.items[key].description}</p>
                             </article>
                         ))}
-                    </div>
-                </section>
-
-                <section className="landing__coming">
-                    <div className="landing__section-header">
-                        <h2>{t.coming.title}</h2>
-                        <p>{t.coming.description}</p>
-                    </div>
-                    <div className="landing__coming-card">
-                        <ul className="landing__coming-list">
-                            {comingKeys.map((key) => (
-                                <li key={key}>{t.coming.items[key]}</li>
-                            ))}
-                        </ul>
-                        <Link href={`/${lang}/pricing`} className="landing__coming-cta">
-                            {t.coming.cta}
-                        </Link>
                     </div>
                 </section>
 
