@@ -6,6 +6,13 @@ import { PricingPage } from './PricingPage'
 vi.mock('@/app/(marketing)/landing/widgets/LanguageSwitch/LandingLanguageSwitch', () => ({ default: () => null }))
 vi.mock('./SignUpButton', () => ({ SignUpButton: () => null }))
 
+function renderAiPackCard(): string {
+    const html = renderToStaticMarkup(<PricingPage lang="en" />)
+    const start = html.indexOf('pricing-card--paid')
+    expect(start, 'AI pack card is missing').toBeGreaterThan(-1)
+    return html.slice(start, html.indexOf('</article>', start))
+}
+
 describe('PricingPage AI pack footer', () => {
     afterEach(() => {
         vi.unstubAllEnvs()
@@ -14,17 +21,15 @@ describe('PricingPage AI pack footer', () => {
     it.each([
         ['off', 'Purchase opens soon'],
         ['invite', 'Purchase by invitation'],
-    ])('shows a notice without a purchase link when PURCHASES=%s', (mode, notice) => {
+    ])('shows a notice and no link when PURCHASES=%s', (mode, notice) => {
         vi.stubEnv('PURCHASES', mode)
-        const html = renderToStaticMarkup(<PricingPage lang="en" />)
-        expect(html).toContain(notice)
-        expect(html).not.toContain('Buy in the editor')
+        const card = renderAiPackCard()
+        expect(card).toContain(notice)
+        expect(card).not.toContain('<a')
     })
 
     it('links to the editor when PURCHASES=all', () => {
         vi.stubEnv('PURCHASES', 'all')
-        const html = renderToStaticMarkup(<PricingPage lang="en" />)
-        expect(html).toContain('Buy in the editor')
-        expect(html).not.toContain('Purchase opens soon')
+        expect(renderAiPackCard()).toMatch(/<a [^>]*href="\/editor"[^>]*>Buy in the editor<\/a>/)
     })
 })

@@ -148,7 +148,7 @@
                     "heading": "3. Funciones de IA",
                     "paragraphs": [
                         "Cuando usas una función de IA, el texto de tu solicitud y los datos que la IA necesita para responder, como el tema, las palabras y las pistas de un crucigrama, se envían a nuestros servidores. Los procesan modelos de IA a través de Amazon Bedrock, un servicio de Amazon Web Services (AWS).",
-                        "Guardamos tu solicitud junto con el registro de la tarea de IA hasta que nos pidas eliminar los datos de tu cuenta. Los resultados de la IA y las copias técnicas de las solicitudes se eliminan a los 30 días, y sus versiones de respaldo en un máximo de 7 días más. Los registros se eliminan a los 14 días.",
+                        "Guardamos tu solicitud junto con el registro de la tarea de IA hasta que nos pidas eliminar los datos de tu cuenta. Los resultados de la IA y las copias técnicas de las solicitudes quedan programados para eliminarse automáticamente 30 días después de la solicitud, y sus versiones de respaldo 7 días después. Los registros se eliminan a los 14 días.",
                         "No escribas nombres de alumnos ni otros datos personales en las solicitudes de IA."
                     ]
                 },

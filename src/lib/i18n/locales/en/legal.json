@@ -148,7 +148,7 @@
                     "heading": "3. AI features",
                     "paragraphs": [
                         "When you run an AI feature, the text of your request and the data the AI needs to answer, such as the topic, words, and clues of a crossword, are sent to our servers. They are processed by AI models through Amazon Bedrock, a service of Amazon Web Services (AWS).",
-                        "We keep your request with the record of the AI job until you ask us to delete your account data. AI results and technical copies of requests are deleted after 30 days, and their backup versions within 7 more days. Logs are deleted after 14 days.",
+                        "We keep your request with the record of the AI job until you ask us to delete your account data. AI results and technical copies of requests are scheduled for automatic deletion 30 days after the request, and their backup versions 7 days after that. Logs are deleted after 14 days.",
                         "Please do not enter students' names or other personal information in AI requests."
                     ]
                 },
