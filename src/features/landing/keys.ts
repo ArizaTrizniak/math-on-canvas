@@ -21,7 +21,6 @@ export const stepKeys = ['open', 'place', 'adjust', 'export'] as const
 
 export const audienceKeys = ['teachers', 'tutors', 'students'] as const
 
-export const comingKeys = ['ai', 'cloud', 'share'] as const
 
 export const faqKeys = ['account', 'latex', 'poster', 'edit', 'price', 'license'] as const
 

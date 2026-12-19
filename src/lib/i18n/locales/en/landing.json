@@ -169,16 +169,6 @@
             }
         }
     },
-    "coming": {
-        "title": "What's coming in Pro",
-        "description": "These features already live in the editor and unlock with the Pro plan.",
-        "items": {
-            "ai": "AI assistant — describe a formula or a whole document in plain words and have it generated.",
-            "cloud": "Cloud storage — your documents available on every device.",
-            "share": "Share by link — send a read-only view to colleagues or students."
-        },
-        "cta": "See pricing"
-    },
     "faq": {
         "title": "Frequently asked questions",
         "items": {
@@ -200,7 +190,7 @@
             },
             "price": {
                 "q": "Is it free?",
-                "a": "Yes. The full editor, every shape and formula tool, and export to PDF, SVG and PNG are free to use. A Pro plan with AI generation, cloud storage and sharing is coming."
+                "a": "Yes. The full editor, every shape and formula tool, and export to PDF, SVG and PNG are free to use. Only AI features are paid, as a one-time pack: see Pricing."
             },
             "license": {
                 "q": "Can I use the diagrams in my own materials?",

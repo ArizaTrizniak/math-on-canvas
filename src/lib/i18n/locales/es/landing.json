@@ -169,16 +169,6 @@
             }
         }
     },
-    "coming": {
-        "title": "Lo que llega con Pro",
-        "description": "Estas funciones ya viven en el editor y se activan con el plan Pro.",
-        "items": {
-            "ai": "Asistente de IA: describe una fórmula o un documento entero con tus palabras y se genera solo.",
-            "cloud": "Almacenamiento en la nube: tus documentos disponibles en cualquier dispositivo.",
-            "share": "Compartir por enlace: envía una vista de solo lectura a colegas o estudiantes."
-        },
-        "cta": "Ver precios"
-    },
     "faq": {
         "title": "Preguntas frecuentes",
         "items": {
@@ -200,7 +190,7 @@
             },
             "price": {
                 "q": "¿Es gratis?",
-                "a": "Sí. El editor completo, todas las herramientas de figuras y fórmulas y la exportación a PDF, SVG y PNG son gratuitos. El plan Pro con generación por IA, nube y compartición está en camino."
+                "a": "Sí. El editor completo, todas las herramientas de figuras y fórmulas y la exportación a PDF, SVG y PNG son gratuitos. Solo las funciones de IA son de pago, como paquete único: consulta Precios."
             },
             "license": {
                 "q": "¿Puedo usar los diagramas en mis propios materiales?",
