@@ -67,5 +67,5 @@ function AiPackFooter({ t, purchaseMode }: { t: PricingT; purchaseMode: Purchase
             </Link>
         )
     }
-    return <p className="pricing-card__cta pricing-card__cta--disabled">{label}</p>
+    return <p className="pricing-card__cta pricing-card__status">{label}</p>
 }
