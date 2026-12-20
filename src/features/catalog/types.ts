@@ -7,6 +7,7 @@ export interface DocumentSummary {
   documentId: string
   userId: string
   title: string
+  titleI18n?: Record<string, string> | null
   tags: string[]
   category: string | null
   subjects?: string[]

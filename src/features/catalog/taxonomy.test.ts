@@ -14,6 +14,11 @@ describe('resolveDocumentCategory', () => {
     })).toBe('algebra')
   })
 
+  it('shows a crossword as a crossword whatever order its subjects come in', () => {
+    expect(resolveDocumentCategory({ subjects: ['geometry', 'crosswords-puzzles'] })).toBe('crosswords-puzzles')
+    expect(resolveDocumentCategory({ subjects: ['crosswords-puzzles', 'geometry'] })).toBe('crosswords-puzzles')
+  })
+
   it('returns null when subjects are missing or contain only unknown values', () => {
     expect(resolveDocumentCategory({ subjects: ['math'] })).toBeNull()
     expect(resolveDocumentCategory({ subjects: [] })).toBeNull()

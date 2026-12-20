@@ -1,13 +1,13 @@
 'use client'
 
 import '@/lib/i18n'
-import { useOptimistic, useState, useTransition, type KeyboardEvent, type ReactNode } from 'react'
+import { useOptimistic, useTransition, type ReactNode } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { LANGUAGES } from '@/lib/i18n/constants'
 import { ALL_GLYPH, CATEGORIES, categoryGlyph } from '../taxonomy'
 import { getCategoryLabel } from '../i18n'
-import { buildCatalogHref, clearFiltersHref, hasActiveFilters, parseTags, readFilterState, type FilterKey } from '../filterParams'
+import { buildCatalogHref, clearFiltersHref, hasActiveFilters, readFilterState, type FilterKey } from '../filterParams'
 import { RememberListUrl } from './RememberListUrl'
 import './CatalogFilters.css'
 
@@ -89,14 +89,6 @@ export function CatalogFilters({ lang, children }: Props) {
         </div>
 
         <div className="catalog-filters__row">
-          <TagInput
-            tags={tags}
-            label={t('filters.tags')}
-            placeholder={tags.length ? t('filters.tagsAdd') : t('filters.tagsPlaceholder')}
-            removeLabel={removeLabel}
-            onChange={setTags}
-          />
-
           <div className="catalog-filters__controls">
             <label className="catalog-filters__sr-only" htmlFor="cf-language">{t('filters.language')}</label>
             <select
@@ -151,62 +143,5 @@ export function CatalogFilters({ lang, children }: Props) {
         {children}
       </div>
     </>
-  )
-}
-
-interface TagInputProps {
-  tags: string[]
-  label: string
-  placeholder: string
-  removeLabel: (label: string) => string
-  onChange: (tags: string[]) => void
-}
-
-/** Tags as removable tokens. Enter or comma commits the draft; Backspace on an empty draft drops the last tag. */
-function TagInput({ tags, label, placeholder, removeLabel, onChange }: TagInputProps) {
-  const [draft, setDraft] = useState('')
-
-  function commit() {
-    const added = parseTags(draft)
-    setDraft('')
-    const next = parseTags([...tags, ...added])
-    if (next.length !== tags.length) onChange(next)
-  }
-
-  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Enter' || e.key === ',') {
-      e.preventDefault()
-      commit()
-    } else if (e.key === 'Backspace' && !draft && tags.length) {
-      onChange(tags.slice(0, -1))
-    }
-  }
-
-  return (
-    <div className="catalog-filters__tags">
-      <label className="catalog-filters__sr-only" htmlFor="cf-tags">{label}</label>
-      {tags.map((tag) => (
-        <button
-          key={tag}
-          type="button"
-          className="catalog-filters__token"
-          aria-label={removeLabel(`#${tag}`)}
-          onClick={() => onChange(tags.filter((x) => x !== tag))}
-        >
-          #{tag}
-          <span aria-hidden="true">×</span>
-        </button>
-      ))}
-      <input
-        id="cf-tags"
-        type="text"
-        className="catalog-filters__tag-input"
-        value={draft}
-        placeholder={placeholder}
-        onChange={(e) => setDraft(e.target.value)}
-        onKeyDown={onKeyDown}
-        onBlur={() => { if (draft.trim()) commit() }}
-      />
-    </div>
   )
 }

@@ -7,7 +7,7 @@
   "hubHeadline": "Mathe-Vorlagen & Beispiele",
   "hubIntro": "Fertige Mathe-Diagramme und Formel-Poster. Öffnen Sie beliebige im Editor und passen Sie sie für Ihre Unterrichtsstunde an.",
   "popular": "Beliebt",
-  "filters": { "category": "Kategorie", "tags": "Tags", "tagsPlaceholder": "z. B. Dreieck, Fläche", "language": "Sprache", "sort": "Sortieren", "allCategories": "Alle Kategorien", "allLanguages": "Alle Sprachen", "newest": "Neueste", "mostLiked": "Beliebteste", "mostViewed": "Meistgesehen", "reset": "Filter zurücksetzen", "all": "Alle", "removeFilter": "Filter {label} entfernen", "tagsAdd": "Tag hinzufügen…", "resetAll": "Alle zurücksetzen", "sortGroup": "Sortierung" },
+  "filters": { "category": "Kategorie", "language": "Sprache", "sort": "Sortieren", "allCategories": "Alle Kategorien", "allLanguages": "Alle Sprachen", "newest": "Neueste", "mostLiked": "Beliebteste", "mostViewed": "Meistgesehen", "reset": "Filter zurücksetzen", "all": "Alle", "removeFilter": "Filter {label} entfernen", "resetAll": "Alle zurücksetzen", "sortGroup": "Sortierung" },
   "empty": "Keine Dokumente entsprechen diesen Filtern.",
   "error": "Der Katalog konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
   "retry": "Erneut versuchen",
@@ -54,6 +54,7 @@
   "shareCopied": "Link kopiert",
   "breadcrumbs": { "home": "Startseite", "catalog": "Katalog" },
   "categories": {
+    "crosswords-puzzles": "Kreuzworträtsel",
     "algebra": "Algebra",
     "geometry": "Geometrie",
     "calculus": "Analysis",

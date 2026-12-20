@@ -7,7 +7,7 @@
   "hubHeadline": "Math templates & examples",
   "hubIntro": "Ready-made math diagrams and formula posters. Open any one in the editor and adapt it to your lesson.",
   "popular": "Popular",
-  "filters": { "category": "Category", "tags": "Tags", "tagsPlaceholder": "e.g. triangle, area", "language": "Language", "sort": "Sort", "allCategories": "All categories", "allLanguages": "All languages", "newest": "Newest", "mostLiked": "Most liked", "mostViewed": "Most viewed", "reset": "Reset filters", "all": "All", "removeFilter": "Remove filter {label}", "tagsAdd": "Add a tag…", "resetAll": "Clear all", "sortGroup": "Sorting" },
+  "filters": { "category": "Category", "language": "Language", "sort": "Sort", "allCategories": "All categories", "allLanguages": "All languages", "newest": "Newest", "mostLiked": "Most liked", "mostViewed": "Most viewed", "reset": "Reset filters", "all": "All", "removeFilter": "Remove filter {label}", "resetAll": "Clear all", "sortGroup": "Sorting" },
   "empty": "No documents match these filters.",
   "error": "Could not load the catalog. Please try again.",
   "retry": "Retry",
@@ -54,6 +54,7 @@
   "shareCopied": "Link copied",
   "breadcrumbs": { "home": "Home", "catalog": "Catalog" },
   "categories": {
+    "crosswords-puzzles": "Crosswords",
     "algebra": "Algebra",
     "geometry": "Geometry",
     "calculus": "Calculus",
