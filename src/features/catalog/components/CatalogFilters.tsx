@@ -94,7 +94,7 @@ export function CatalogFilters({ lang, children }: Props) {
         </div>
 
         <div className="catalog-filters__row">
-          <CatalogSearchForm key={q} q={q} labels={getCatalogStrings(lang).search} onSearch={(next) => update({ q: next })} />
+          <CatalogSearchForm q={q} labels={getCatalogStrings(lang).search} onSearch={(next) => update({ q: next })} />
           <div className="catalog-filters__controls">
             <label className="catalog-filters__sr-only" htmlFor="cf-language">{t('filters.language')}</label>
             <select
@@ -134,7 +134,7 @@ export function CatalogFilters({ lang, children }: Props) {
                 aria-label={removeLabel(filter.label)}
                 onClick={filter.remove}
               >
-                {filter.label}
+                <span className="catalog-filters__active-label">{filter.label}</span>
                 <span aria-hidden="true">×</span>
               </button>
             ))}

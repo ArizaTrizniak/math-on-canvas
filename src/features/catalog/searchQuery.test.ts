@@ -13,6 +13,8 @@ describe('checkSearchQuery', () => {
     expect(checkSearchQuery('  ')).toEqual({ error: 'tooShort' })
     expect(checkSearchQuery('⚡⚡')).toEqual({ error: 'tooShort' })
     expect(checkSearchQuery('ß')).toEqual({ error: 'tooShort' })
+    // Halfwidth voiced marks are letters here but only marks after NFKD, where the API finds no word.
+    expect(checkSearchQuery('\uFF9E\uFF9E')).toEqual({ error: 'tooShort' })
   })
 
   it('rejects more than 100 characters, counting letters outside the Basic Multilingual Plane once', () => {

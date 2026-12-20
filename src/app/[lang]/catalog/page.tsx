@@ -17,7 +17,7 @@ import { CatalogShell } from '@/features/catalog/components/CatalogShell'
 import { TopRanked } from '@/features/catalog/components/TopRanked'
 import { CatalogPagination } from '@/features/catalog/components/CatalogPagination'
 import { JsonLd } from '@/common/seo/JsonLd'
-import { readHubSearch, searchTexts } from '@/features/catalog/hubSearch'
+import { readHubSearch, searchEventKey, searchTexts } from '@/features/catalog/hubSearch'
 import { CatalogEmptyState } from '@/features/catalog/components/CatalogEmptyState'
 import { SearchResultsBeacon } from '@/features/catalog/components/SearchResultsBeacon'
 
@@ -43,7 +43,8 @@ export async function generateMetadata({
             languages: hreflangAlternates('/catalog'),
         },
         // Search results are one page per typed text: keep them out of the index, follow the cards.
-        ...(isSearch ? { robots: { index: false, follow: true } } : {}),
+        // strict-origin: a link from here (the editor, a card) gets no ?q= in its referrer.
+        ...(isSearch ? { robots: { index: false, follow: true }, referrer: 'strict-origin' as const } : {}),
         openGraph: {
             title: strings.meta.hubTitle,
             description: strings.meta.hubDescription,
@@ -127,7 +128,7 @@ export default async function CatalogHubPage({
         <>
             {searchText?.found && <p className="catalog-found" role="status">{searchText.found}</p>}
             {search.q && !cursor && mainResult?.total !== undefined && (
-                <SearchResultsBeacon searchKey={buildCatalogHref('', current, {})} total={mainResult.total} />
+                <SearchResultsBeacon searchKey={searchEventKey(current)} total={mainResult.total} />
             )}
             <CatalogGrid
                 documents={main}

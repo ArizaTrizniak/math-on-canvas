@@ -177,6 +177,17 @@
     cursor: pointer;
 }
 
+.catalog-filters__active-chip {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.catalog-filters__active-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .catalog-filters__active-chip:hover {
     background: #d3eaec;
 }

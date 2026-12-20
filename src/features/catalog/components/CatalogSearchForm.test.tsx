@@ -57,6 +57,35 @@ describe('CatalogSearchForm', () => {
     expect(container.querySelector('[role="alert"]')!.textContent).toBe(labels.tooShort)
   })
 
+  it('has no input limit of its own: the check counts letters, not UTF-16 units', () => {
+    render('')
+    expect(container.querySelector('input')!.hasAttribute('maxlength')).toBe(false)
+    type('𠮷'.repeat(51))
+    submit()
+    expect(onSearch).toHaveBeenCalledWith('𠮷'.repeat(51))
+  })
+
+  it('says a query over 100 characters is too long', () => {
+    render('')
+    type('a'.repeat(101))
+    submit()
+    expect(onSearch).not.toHaveBeenCalled()
+    expect(container.querySelector('[role="alert"]')!.textContent).toBe(labels.tooLong)
+  })
+
+  it('keeps the same field, and its focus, when the query in the URL changes', () => {
+    render('')
+    const input = container.querySelector('input')!
+    input.focus()
+    type('circle')
+    submit()
+    render('circle')
+    expect(container.querySelector('input')).toBe(input)
+    expect(document.activeElement).toBe(input)
+    render('triangle')
+    expect(input.value).toBe('triangle')
+  })
+
   it('clears the search', () => {
     render('круг')
     act(() => container.querySelector<HTMLButtonElement>(`button[aria-label="${labels.clear}"]`)!.click())

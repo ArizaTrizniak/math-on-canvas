@@ -8,6 +8,8 @@ export function checkSearchQuery(raw: string): { q: string } | { error: SearchQu
   const q = raw.trim()
   if ([...q].length > MAX_CHARACTERS) return { error: 'tooLong' }
   if ((q.match(/[\p{L}\p{N}]/gu) ?? []).length < MIN_LETTERS_OR_DIGITS) return { error: 'tooShort' }
+  // The API splits words after NFKD; some letters (halfwidth voiced marks) become marks there.
+  if (!/[\p{L}\p{N}]/u.test(q.normalize('NFKD'))) return { error: 'tooShort' }
   return { q }
 }
 

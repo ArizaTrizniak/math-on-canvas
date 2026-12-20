@@ -5,7 +5,7 @@ import type { CatalogStrings } from '../i18n'
 import { checkSearchQuery } from '../searchQuery'
 
 interface Props {
-  /** The query in the URL. Remount the form with `key={q}` so a new URL resets the field. */
+  /** The query in the URL; the field follows it when it changes. */
   q: string
   labels: CatalogStrings['search']
   /** A checked query, or null to remove the search. */
@@ -15,6 +15,13 @@ interface Props {
 export function CatalogSearchForm({ q, labels, onSearch }: Props) {
   const [text, setText] = useState(q)
   const [error, setError] = useState<string | null>(null)
+  // Follow the URL without remounting, so the focused field keeps its focus after a search.
+  const [shownQ, setShownQ] = useState(q)
+  if (q !== shownQ) {
+    setShownQ(q)
+    setText(q)
+    setError(null)
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -47,7 +54,6 @@ export function CatalogSearchForm({ q, labels, onSearch }: Props) {
           name="q"
           className="catalog-filters__search-input"
           value={text}
-          maxLength={100}
           placeholder={labels.placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'cf-search-error' : undefined}
