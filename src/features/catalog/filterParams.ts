@@ -1,8 +1,8 @@
-export const FILTER_KEYS = ['category', 'tags', 'language', 'sort'] as const
+export const FILTER_KEYS = ['q', 'category', 'tags', 'language', 'sort'] as const
 export type FilterKey = typeof FILTER_KEYS[number]
 
 /** Filters that narrow the result set. Sorting only reorders it. */
-const NARROWING_KEYS: readonly FilterKey[] = ['category', 'tags', 'language']
+const NARROWING_KEYS: readonly FilterKey[] = ['q', 'category', 'tags', 'language']
 
 /** Normalize a `tags` query value: comma-split, trimmed, lower-cased, no empties, no duplicates. */
 export function parseTags(raw: string | string[] | null | undefined): string[] {
@@ -48,6 +48,7 @@ export function hasActiveFilters(current: URLSearchParams): boolean {
 }
 
 export interface FilterState {
+  q: string
   category: string
   language: string
   sort: string
@@ -56,10 +57,18 @@ export interface FilterState {
 
 /** Current filter values as the filter panel shows them. Reads repeated `tags` like the server does. */
 export function readFilterState(params: URLSearchParams): FilterState {
+  const q = params.get('q') ?? ''
   return {
+    q,
     category: params.get('category') ?? '',
     language: params.get('language') ?? '',
-    sort: params.get('sort') ?? 'updatedAt',
+    sort: params.get('sort') ?? (q ? 'relevance' : 'updatedAt'),
     tags: parseTags(params.getAll('tags')),
   }
+}
+
+/** Each order's default is left out of the URL: relevance with `q`, newest without it. */
+export function sortPatch(sort: string, q: string): { sort: string | null } {
+  const defaultSort = q ? 'relevance' : 'updatedAt'
+  return { sort: sort === defaultSort ? null : sort }
 }

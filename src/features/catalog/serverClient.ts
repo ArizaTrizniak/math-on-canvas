@@ -5,6 +5,7 @@ function buildQuery(params: CatalogListParams): string {
   const q = new URLSearchParams()
   if (params.limit) q.set('limit', String(params.limit))
   if (params.cursor) q.set('cursor', params.cursor)
+  if (params.q) q.set('q', params.q)
   if (params.category) q.set('category', params.category)
   if (params.subjects && params.subjects.length) q.set('subjects', params.subjects.join(','))
   if (params.tags && params.tags.length) q.set('tags', params.tags.join(','))
@@ -17,9 +18,10 @@ function buildQuery(params: CatalogListParams): string {
 export async function listPublicDocuments(params: CatalogListParams): Promise<CatalogListResult> {
   try {
     const qs = buildQuery(params)
-    const res = await fetch(`${documentsApiBaseUrl()}/catalog/documents${qs ? `?${qs}` : ''}`, {
-      next: { revalidate: 300, tags: ['catalog'] },
-    })
+    const res = await fetch(
+      `${documentsApiBaseUrl()}/catalog/documents${qs ? `?${qs}` : ''}`,
+      params.q ? { cache: 'no-store' } : { next: { revalidate: 300, tags: ['catalog'] } },
+    )
     if (!res.ok) return { documents: [], nextCursor: null, degraded: true }
     return (await res.json()) as CatalogListResult
   } catch {

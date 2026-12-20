@@ -51,12 +51,16 @@ export interface CatalogFacets {
 export interface CatalogListResult {
   documents: DocumentSummary[]
   nextCursor: string | null
+  /** Documents matching the request across all pages. */
+  total?: number
   facets?: CatalogFacets | null
   /** True when the documents API could not be reached or returned a non-2xx status. */
   degraded?: boolean
 }
 
 export interface CatalogListParams {
+  /** Text search, already checked with `checkSearchQuery`. */
+  q?: string
   limit?: number
   cursor?: string
   category?: string

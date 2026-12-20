@@ -29,6 +29,14 @@ describe('serverClient.listPublicDocuments', () => {
     expect(fetchMock.mock.calls[0]![1]).toEqual({ next: { revalidate: 300, tags: ['catalog'] } })
   })
 
+  it('sends q without caching the answer: search text is per request', async () => {
+    fetchMock.mockReturnValue(ok({ documents: [], nextCursor: null, total: 0 }))
+    await listPublicDocuments({ q: 'кроссворд по геометрии', limit: 24 })
+    const url = fetchMock.mock.calls[0]![0] as string
+    expect(new URL(url).searchParams.get('q')).toBe('кроссворд по геометрии')
+    expect(fetchMock.mock.calls[0]![1]).toEqual({ cache: 'no-store' })
+  })
+
   it('returns a degraded empty result on a non-ok response (degrade, never throw)', async () => {
     fetchMock.mockReturnValue(Promise.resolve({ ok: false, status: 500 } as Response))
     const res = await listPublicDocuments({})

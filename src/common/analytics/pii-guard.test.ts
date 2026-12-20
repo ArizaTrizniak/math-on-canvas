@@ -22,6 +22,7 @@ const SAMPLES = {
     cta_click: { name: 'cta_click', location: 'catalog-header' },
     language_switch: { name: 'language_switch', lang: 'ru' },
     sign_out: { name: 'sign_out' },
+    catalog_search: { name: 'catalog_search', results_bucket: '6+' },
 } as const satisfies { [K in AnalyticsEventName]: Extract<AnalyticsEvent, { name: K }> }
 
 const params = (event: AnalyticsEvent): Array<[string, unknown]> =>

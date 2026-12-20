@@ -17,15 +17,21 @@ import { CatalogShell } from '@/features/catalog/components/CatalogShell'
 import { TopRanked } from '@/features/catalog/components/TopRanked'
 import { CatalogPagination } from '@/features/catalog/components/CatalogPagination'
 import { JsonLd } from '@/common/seo/JsonLd'
+import { readHubSearch, searchEventKey, searchTexts } from '@/features/catalog/hubSearch'
+import { CatalogEmptyState } from '@/features/catalog/components/CatalogEmptyState'
+import { SearchResultsBeacon } from '@/features/catalog/components/SearchResultsBeacon'
 
 export const revalidate = 300
 
 export async function generateMetadata({
     params,
+    searchParams,
 }: {
     params: Promise<{ lang: string }>
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }): Promise<Metadata> {
     const { lang } = await params
+    const isSearch = Boolean((await searchParams).q)
     const strings = getCatalogStrings(lang)
     const canonical = `${BASE_URL}/${lang}/catalog`
 
@@ -36,6 +42,9 @@ export async function generateMetadata({
             canonical,
             languages: hreflangAlternates('/catalog'),
         },
+        // Search results are one page per typed text: keep them out of the index, follow the cards.
+        // strict-origin: a link from here (the editor, a card) gets no ?q= in its referrer.
+        ...(isSearch ? { robots: { index: false, follow: true }, referrer: 'strict-origin' as const } : {}),
         openGraph: {
             title: strings.meta.hubTitle,
             description: strings.meta.hubDescription,
@@ -79,16 +88,20 @@ export default async function CatalogHubPage({
     const sortRaw = current.get('sort')
     const sort = SORTS.find((s) => s === sortRaw) as CatalogListParams['sort']
     const cursor = current.get('cursor') || undefined
+    const search = readHubSearch(current)
     const filtered = hasActiveFilters(current)
     const showTop = !filtered && !cursor
 
     const [mainResult, topResult] = await Promise.all([
-        listPublicDocuments({ subjects: category ? [category] : undefined, tags: tags.length ? tags : undefined, language, sort, cursor, limit: 24 }),
+        search.error
+            ? Promise.resolve(null)
+            : listPublicDocuments({ q: search.q, subjects: category ? [category] : undefined, tags: tags.length ? tags : undefined, language, sort, cursor, limit: 24 }),
         showTop ? listPublicDocuments({ sort: 'likesCount', limit: 3 }) : Promise.resolve(null),
     ])
-    const main = mainResult.documents
+    const main = mainResult?.documents ?? []
 
     const strings = getCatalogStrings(lang)
+    const searchText = search.q ? searchTexts(strings, search.q, mainResult?.total) : null
 
     const pageUrl = `${BASE_URL}${pathname}`
     const jsonLd = collectionPage({
@@ -97,21 +110,40 @@ export default async function CatalogHubPage({
         itemUrls: main.map(doc => `${BASE_URL}/${lang}/catalog/${buildSlug(doc.title, doc.documentId)}`),
     })
 
-    const results = (
+    const results = search.error ? (
+        <CatalogEmptyState
+            title={strings.search[search.error]}
+            resetHref={clearFiltersHref(pathname, current)}
+            resetLabel={strings.filters.reset}
+            createLabel={strings.emptyState.create}
+        />
+    ) : mainResult?.degraded ? (
+        <CatalogEmptyState
+            title={strings.error}
+            resetHref={buildCatalogHref(pathname, current, { cursor: cursor ?? null })}
+            resetLabel={strings.retry}
+            createLabel={strings.emptyState.create}
+        />
+    ) : (
         <>
+            {searchText?.found && <p className="catalog-found" role="status">{searchText.found}</p>}
+            {/* Rendered on every page of the results, so paging keeps it mounted and sends nothing new. */}
+            {search.q && mainResult?.total !== undefined && (
+                <SearchResultsBeacon searchKey={searchEventKey(current)} total={mainResult.total} />
+            )}
             <CatalogGrid
                 documents={main}
                 lang={lang}
                 empty={{
-                    title: strings.emptyState.title,
-                    body: strings.emptyState.body,
+                    title: searchText?.emptyTitle ?? strings.emptyState.title,
+                    body: searchText?.emptyBody ?? strings.emptyState.body,
                     resetHref: filtered ? clearFiltersHref(pathname, current) : undefined,
                     resetLabel: strings.filters.reset,
                     createLabel: strings.emptyState.create,
                 }}
             />
             <CatalogPagination
-                nextHref={mainResult.nextCursor ? buildCatalogHref(pathname, current, { cursor: mainResult.nextCursor }) : null}
+                nextHref={mainResult?.nextCursor ? buildCatalogHref(pathname, current, { cursor: mainResult.nextCursor }) : null}
                 firstHref={cursor ? buildCatalogHref(pathname, current, { cursor: null }) : null}
                 nextLabel={strings.pagination.next}
                 firstLabel={strings.pagination.first}
