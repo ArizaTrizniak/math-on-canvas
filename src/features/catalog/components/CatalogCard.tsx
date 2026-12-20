@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { buildSlug } from '../slug'
+import { localizedTitle } from '../seo/metadata'
 import { buildThumbnailUrl } from '../thumbnail'
 import { getCatalogStrings, getCategoryLabel } from '../i18n'
 import { categoryGlyph, resolveDocumentCategory } from '../taxonomy'
@@ -66,7 +67,7 @@ export function CatalogCard({ doc, lang }: Props) {
 
       <div className="catalog-card__body">
         <Link href={href} className="catalog-card__link">
-          {doc.title}
+          {localizedTitle(doc, lang)}
         </Link>
 
         {tags.length > 0 && (

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { documentLocalizedMeta, hreflangAlternates } from './metadata'
+import { documentLocalizedMeta, hreflangAlternates, localizedTitle } from './metadata'
 import type { CatalogDocumentMeta } from '../types'
 
 const base: CatalogDocumentMeta = {
@@ -21,6 +21,16 @@ describe('documentLocalizedMeta', () => {
     const m = documentLocalizedMeta(base, 'de')
     expect(m.title).toBe('Triangle Poster')
     expect(m.description).toBe('A geometry poster')
+  })
+})
+
+describe('localizedTitle', () => {
+  it('uses the translation for the page language and the base title otherwise', () => {
+    const doc = { title: 'Кроссворд', titleI18n: { en: 'Crossword' } }
+    expect(localizedTitle(doc, 'en')).toBe('Crossword')
+    expect(localizedTitle(doc, 'ru')).toBe('Кроссворд')
+    expect(localizedTitle({ title: 'Кроссворд' }, 'en')).toBe('Кроссворд')
+    expect(localizedTitle({ title: 'Кроссворд', titleI18n: null }, 'en')).toBe('Кроссворд')
   })
 })
 

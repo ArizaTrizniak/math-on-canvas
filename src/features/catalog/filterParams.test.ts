@@ -71,6 +71,10 @@ describe('hasActiveFilters', () => {
   it('ignores empty values', () => {
     expect(hasActiveFilters(new URLSearchParams('tags=&category='))).toBe(false)
   })
+
+  it('reads every tags value, like the server does', () => {
+    expect(hasActiveFilters(new URLSearchParams('tags=&tags=triangle'))).toBe(true)
+  })
 })
 
 describe('readFilterState', () => {

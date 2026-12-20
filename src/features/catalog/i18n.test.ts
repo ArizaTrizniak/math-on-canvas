@@ -45,6 +45,7 @@ describe('getCategoryLabel', () => {
     expect(getCategoryLabel('number-theory', 'ru')).toBe('Теория чисел')
     expect(getCategoryLabel('calculus', 'de')).toBe('Analysis')
     expect(getCategoryLabel('geometry', 'es')).toBe('Geometría')
+    expect(getCategoryLabel('crosswords-puzzles', 'ru')).toBe('Кроссворды')
   })
 
   it('falls back to English for an unknown locale', () => {

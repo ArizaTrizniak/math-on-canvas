@@ -44,7 +44,7 @@ export function clearFiltersHref(pathname: string, current: URLSearchParams): st
 }
 
 export function hasActiveFilters(current: URLSearchParams): boolean {
-  return NARROWING_KEYS.some((key) => Boolean(current.get(key)))
+  return NARROWING_KEYS.some((key) => key === 'tags' ? parseTags(current.getAll(key)).length > 0 : Boolean(current.get(key)))
 }
 
 export interface FilterState {

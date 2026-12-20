@@ -1,5 +1,5 @@
 export const CATEGORIES = [
-  'algebra', 'geometry', 'calculus', 'statistics', 'trigonometry', 'number-theory', 'other',
+  'crosswords-puzzles', 'algebra', 'geometry', 'calculus', 'statistics', 'trigonometry', 'number-theory', 'other',
 ] as const
 
 export type Category = typeof CATEGORIES[number]
@@ -10,6 +10,7 @@ export function isCategory(value: string): value is Category {
 
 /** Short math glyph shown next to a category label. */
 export const CATEGORY_GLYPHS: Record<Category, string> = {
+  'crosswords-puzzles': '▦',
   algebra: 'x²',
   geometry: '△',
   calculus: '∫',
@@ -32,17 +33,16 @@ export function humanizeSlug(slug: string): string {
 }
 
 /**
- * Resolve the primary catalog category to display/link for a document.
+ * Resolve the primary catalog category to display/link for a document: the first
+ * of its subjects in `CATEGORIES` order, so a geometry crossword is shown as a crossword.
  * Reads only Stage-1 `subjects` so badges, breadcrumbs, and related links stay
  * consistent with `?subjects=` API filtering.
  */
 export function resolveDocumentCategory(
   doc: { subjects?: string[] | null },
 ): Category | null {
-  for (const subject of doc.subjects ?? []) {
-    if (isCategory(subject)) return subject
-  }
-  return null
+  const subjects = doc.subjects ?? []
+  return CATEGORIES.find((category) => subjects.includes(category)) ?? null
 }
 
 /**
