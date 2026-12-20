@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseTags, buildCatalogHref, clearFiltersHref, hasActiveFilters, readFilterState } from './filterParams'
+import { parseTags, buildCatalogHref, clearFiltersHref, hasActiveFilters, readFilterState, sortPatch } from './filterParams'
 
 describe('parseTags', () => {
   it('trims, lower-cases, drops empties and duplicates', () => {
@@ -83,6 +83,32 @@ describe('readFilterState', () => {
   })
 
   it('defaults sort to updatedAt and empty filters to empty strings', () => {
-    expect(readFilterState(new URLSearchParams())).toEqual({ category: '', language: '', sort: 'updatedAt', tags: [] })
+    expect(readFilterState(new URLSearchParams())).toEqual({ q: '', category: '', language: '', sort: 'updatedAt', tags: [] })
+  })
+})
+
+describe('search query in the URL', () => {
+  it('counts q as a filter and clears it with the others', () => {
+    const current = new URLSearchParams('q=circle&sort=likesCount&utm_source=x')
+    expect(hasActiveFilters(current)).toBe(true)
+    expect(clearFiltersHref('/en/catalog', current)).toBe('/en/catalog?utm_source=x')
+  })
+
+  it('sets a new q and drops the cursor', () => {
+    const current = new URLSearchParams('q=circle&cursor=abc')
+    expect(buildCatalogHref('/en/catalog', current, { q: 'triangle' })).toBe('/en/catalog?q=triangle')
+  })
+
+  it('reads q, and with q and no sort the order is relevance', () => {
+    expect(readFilterState(new URLSearchParams('q=circle'))).toMatchObject({ q: 'circle', sort: 'relevance' })
+    expect(readFilterState(new URLSearchParams('q=circle&sort=updatedAt'))).toMatchObject({ q: 'circle', sort: 'updatedAt' })
+    expect(readFilterState(new URLSearchParams(''))).toMatchObject({ q: '', sort: 'updatedAt' })
+  })
+
+  it('sends newest as sort=updatedAt only when q is set, because without sort q orders by relevance', () => {
+    expect(sortPatch('updatedAt', '')).toEqual({ sort: null })
+    expect(sortPatch('updatedAt', 'circle')).toEqual({ sort: 'updatedAt' })
+    expect(sortPatch('relevance', 'circle')).toEqual({ sort: null })
+    expect(sortPatch('likesCount', 'circle')).toEqual({ sort: 'likesCount' })
   })
 })

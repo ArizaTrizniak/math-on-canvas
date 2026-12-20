@@ -53,6 +53,17 @@ const canTrack = () => initialized && isProduction()
 
 const pageLocation = (pathname: string) => window.location.origin + pathname
 
+/** The referrer can be a catalog search URL with the query text in `?q=`. */
+const referrerWithoutQuery = (): string | undefined => {
+    if (typeof document === 'undefined' || !document.referrer) return undefined
+    try {
+        const url = new URL(document.referrer)
+        return url.origin + url.pathname
+    } catch {
+        return undefined
+    }
+}
+
 export const syncInternalFromRole = (role: string | undefined): void => {
     if (role !== 'admin') return
     markInternal()
@@ -77,6 +88,7 @@ export const initAnalytics = () => {
     }
 
     const internal = isInternal()
+    const referrer = referrerWithoutQuery()
     // gtag `config` sends its own page_view unless told not to; the first page_view comes from
     // AnalyticsInit instead. page_location never carries the query, so one-shot markers like
     // ?auth_result / ?auth_error never reach GA4 (BL-0009).
@@ -84,7 +96,8 @@ export const initAnalytics = () => {
         gtagOptions: {
             ...(internal ? { traffic_type: 'internal' } : {}),
             send_page_view: false,
-            page_location: pageLocation(window.location.pathname)
+            page_location: pageLocation(window.location.pathname),
+            ...(referrer ? { page_referrer: referrer } : {}),
         }
     })
     ReactGA.gtag('set', 'user_properties', { internal })

@@ -85,6 +85,82 @@
     gap: 10px 16px;
 }
 
+/* Search */
+
+.catalog-filters__search {
+    flex: 1 1 280px;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.catalog-filters__search-field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 40px;
+    padding: 0 4px 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(18, 33, 44, 0.12);
+    background: var(--c-surface);
+    box-sizing: border-box;
+}
+
+.catalog-filters__search-field:focus-within {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 4px rgba(10, 108, 120, 0.12);
+}
+
+.catalog-filters__search-input {
+    flex: 1;
+    min-width: 0;
+    height: 30px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--c-ink);
+    font: inherit;
+    font-size: 14px;
+}
+
+.catalog-filters__search-input::-webkit-search-cancel-button {
+    appearance: none;
+}
+
+.catalog-filters__search-clear,
+.catalog-filters__search-submit {
+    height: 30px;
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.catalog-filters__search-clear {
+    width: 30px;
+    background: transparent;
+    color: var(--c-muted, #4c5c67);
+}
+
+.catalog-filters__search-clear:hover {
+    background: #eef2f5;
+}
+
+.catalog-filters__search-submit {
+    padding: 0 12px;
+    background: var(--c-accent);
+    color: #fff;
+}
+
+.catalog-filters__search-error {
+    margin: 0;
+    font-size: 13px;
+    color: #b42318;
+}
+
 .catalog-filters__active-chip {
     display: inline-flex;
     align-items: center;
@@ -220,13 +296,25 @@
         scroll-snap-align: start;
     }
 
+    .catalog-filters__search {
+        max-width: none;
+    }
+
+    .catalog-filters__search-field {
+        height: 44px;
+    }
+
     .catalog-filters__controls,
     .catalog-filters__segmented {
         width: 100%;
     }
 
+    .catalog-filters__segmented {
+        flex-wrap: wrap;
+    }
+
     .catalog-filters__segmented button {
-        flex: 1;
+        flex: 1 1 auto;
         height: 40px;
     }
 

@@ -165,6 +165,21 @@ describe('analytics', () => {
             expect(gtag).not.toHaveBeenCalledWith('event', 'page_view', expect.anything())
         })
 
+        it('initAnalytics passes the referrer without its query, so a search text in it never reaches GA4', async () => {
+            vi.stubGlobal('document', { referrer: 'https://www.math-on-canvas.com/ru/catalog?q=%D0%BA%D1%80%D1%83%D0%B3' })
+            const { initAnalytics } = await import('./analytics')
+
+            initAnalytics()
+
+            expect(initialize).toHaveBeenCalledWith('G-TEST123', {
+                gtagOptions: {
+                    send_page_view: false,
+                    page_location: 'https://www.math-on-canvas.com/en',
+                    page_referrer: 'https://www.math-on-canvas.com/ru/catalog',
+                }
+            })
+        })
+
         it('trackPageView sets page_location before sending page_view with the pathname only', async () => {
             const { initAnalytics, trackPageView } = await import('./analytics')
             initAnalytics()

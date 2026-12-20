@@ -35,3 +35,9 @@
 .catalog-pagination__link:hover {
     border-color: #94a3b8;
 }
+
+.catalog-found {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--c-muted, #4c5c67);
+}

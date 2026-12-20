@@ -2,7 +2,7 @@
  * Typed analytics events of the site. A copy of the editor's `src/analytics/events.ts`
  * (math_poster_editor): the site and the editor write to the same GA4 property from the
  * same origin, so event names, params and allowed values must match (BL-0009).
- * Only the trigger list differs between the two apps.
+ * The trigger list and the site-only `catalog_search` event differ between the two apps.
  */
 import type { LanguageCode } from '@/lib/i18n/constants'
 
@@ -30,6 +30,8 @@ export type AnalyticsEvent =
     | { name: 'cta_click'; location: CtaLocation }
     | { name: 'language_switch'; lang: LanguageCode }
     | { name: 'sign_out' }
+    // Catalog search: only the size of the result. The query text is never sent (BL-0062).
+    | { name: 'catalog_search'; results_bucket: '0' | '1-5' | '6+' }
 
 export type AnalyticsEventName = AnalyticsEvent['name']
 
@@ -43,4 +45,5 @@ export const EVENT_PROP_VALUES: Record<string, readonly string[]> = {
     step: ['submit', 'confirm'],
     location: ['landing', 'header', 'hero', 'catalog-header'],
     lang: ['en', 'es', 'de', 'ru'],
+    results_bucket: ['0', '1-5', '6+'],
 }

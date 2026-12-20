@@ -6,10 +6,13 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { LANGUAGES } from '@/lib/i18n/constants'
 import { ALL_GLYPH, CATEGORIES, categoryGlyph } from '../taxonomy'
-import { getCategoryLabel } from '../i18n'
-import { buildCatalogHref, clearFiltersHref, hasActiveFilters, readFilterState, type FilterKey } from '../filterParams'
+import { getCatalogStrings, getCategoryLabel } from '../i18n'
+import { buildCatalogHref, clearFiltersHref, hasActiveFilters, readFilterState, sortPatch, type FilterKey } from '../filterParams'
 import { RememberListUrl } from './RememberListUrl'
+import { CatalogSearchForm } from './CatalogSearchForm'
 import './CatalogFilters.css'
+
+const RELEVANCE = { value: 'relevance', labelKey: 'filters.relevance' } as const
 
 const SORTS = [
   { value: 'updatedAt', labelKey: 'filters.newest' },
@@ -35,7 +38,8 @@ export function CatalogFilters({ lang, children }: Props) {
   const [optimisticQuery, setOptimisticQuery] = useOptimistic(searchParams.toString())
   const params = new URLSearchParams(optimisticQuery)
 
-  const { category, language, sort, tags } = readFilterState(params)
+  const { q, category, language, sort, tags } = readFilterState(params)
+  const sorts = q ? [RELEVANCE, ...SORTS] : SORTS
 
   function go(href: string) {
     startTransition(() => {
@@ -56,6 +60,7 @@ export function CatalogFilters({ lang, children }: Props) {
   const languageLabel = LANGUAGES.find((l) => l.code === language)?.label ?? language
 
   const active: { key: string, label: string, remove: () => void }[] = []
+  if (q) active.push({ key: 'q', label: `«${q}»`, remove: () => update({ q: null }) })
   if (category) active.push({ key: 'category', label: getCategoryLabel(category, lang), remove: () => update({ category: null }) })
   for (const tag of tags) active.push({ key: `tag:${tag}`, label: `#${tag}`, remove: () => setTags(tags.filter((x) => x !== tag)) })
   if (language) active.push({ key: 'language', label: languageLabel, remove: () => update({ language: null }) })
@@ -89,6 +94,7 @@ export function CatalogFilters({ lang, children }: Props) {
         </div>
 
         <div className="catalog-filters__row">
+          <CatalogSearchForm key={q} q={q} labels={getCatalogStrings(lang).search} onSearch={(next) => update({ q: next })} />
           <div className="catalog-filters__controls">
             <label className="catalog-filters__sr-only" htmlFor="cf-language">{t('filters.language')}</label>
             <select
@@ -104,12 +110,12 @@ export function CatalogFilters({ lang, children }: Props) {
             </select>
 
             <div className="catalog-filters__segmented" role="group" aria-label={t('filters.sortGroup')}>
-              {SORTS.map((option) => (
+              {sorts.map((option) => (
                 <button
                   key={option.value}
                   type="button"
                   aria-pressed={sort === option.value}
-                  onClick={() => update({ sort: option.value === 'updatedAt' ? null : option.value })}
+                  onClick={() => update(sortPatch(option.value, q))}
                 >
                   {t(option.labelKey)}
                 </button>
