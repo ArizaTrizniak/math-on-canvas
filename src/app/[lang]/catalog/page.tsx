@@ -127,7 +127,8 @@ export default async function CatalogHubPage({
     ) : (
         <>
             {searchText?.found && <p className="catalog-found" role="status">{searchText.found}</p>}
-            {search.q && !cursor && mainResult?.total !== undefined && (
+            {/* Rendered on every page of the results, so paging keeps it mounted and sends nothing new. */}
+            {search.q && mainResult?.total !== undefined && (
                 <SearchResultsBeacon searchKey={searchEventKey(current)} total={mainResult.total} />
             )}
             <CatalogGrid

@@ -19,6 +19,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
+    // The browser default, stated so that leaving a search page (strict-origin) restores it:
+    // removing a referrer meta tag does not reset the policy, a new tag does.
+    referrer: 'strict-origin-when-cross-origin',
     verification: {
         google: 'V9aBAqm7iwSfHdstdu5wLhcsneSwHEDUufFC4VnBIgk',
     },
