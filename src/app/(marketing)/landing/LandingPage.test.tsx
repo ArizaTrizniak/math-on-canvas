@@ -8,11 +8,18 @@ import pricingES from '@/lib/i18n/locales/es/pricing.json'
 import pricingDE from '@/lib/i18n/locales/de/pricing.json'
 import { generateMetadata } from '@/app/[lang]/layout'
 import { LandingPage } from './LandingPage'
+import type { LandingCTALink } from './widgets/LandingCTALink/LandingCTALink'
 
 // Client widgets need the app router or the auth context, which a static render does not mount.
 vi.mock('./widgets/LanguageSwitch/LandingLanguageSwitch', () => ({ default: () => null }))
 vi.mock('./widgets/LandingAuthSlot/LandingAuthSlot', () => ({ LandingAuthSlot: () => null }))
 vi.mock('./widgets/LandingFilmstrip/LandingFilmstrip', () => ({ LandingFilmstrip: () => null }))
+// The click handler is not in static markup, so the links that send cta_click get an attribute.
+vi.mock('./widgets/LandingCTALink/LandingCTALink', () => ({
+    LandingCTALink: ({ href, testId, children }: Parameters<typeof LandingCTALink>[0]) => (
+        <a href={href} data-testid={testId} data-sends-cta-click="">{children}</a>
+    ),
+}))
 
 const pricing = { en: pricingEN, ru: pricingRU, es: pricingES, de: pricingDE }
 const CROSSWORD_WORD = { en: /crossword/i, ru: /кроссворд/i, es: /crucigrama/i, de: /kreuzworträtsel/i }
@@ -61,6 +68,11 @@ describe('LandingPage crosswords', () => {
     it.each(LANGUAGE_CODES)('%s: the examples link opens the catalog crosswords', (lang) => {
         const link = select(render(lang), '[data-testid="landing-crossword-examples"]')
         expect(link.getAttribute('href')).toBe(`/${lang}/catalog/category/crosswords-puzzles`)
+    })
+
+    it.each(LANGUAGE_CODES)('%s: only links to the editor send cta_click', (lang) => {
+        const links = [...render(lang).querySelectorAll('[data-sends-cta-click]')]
+        expect(new Set(links.map((link) => link.getAttribute('href')))).toEqual(new Set(['/editor']))
     })
 
     it.each(LANGUAGE_CODES)('%s: the crossword FAQ answer, and only it, links to pricing', (lang) => {

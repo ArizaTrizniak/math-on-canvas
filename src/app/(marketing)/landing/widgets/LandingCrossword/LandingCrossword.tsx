@@ -56,14 +56,13 @@ export function LandingCrossword({ lang, t, pricingLabel }: LandingCrosswordProp
                         >
                             {t.cta}
                         </LandingCTALink>
-                        <LandingCTALink
+                        <Link
                             href={`/${lang}/catalog/category/crosswords-puzzles`}
                             className="landing__crossword-examples"
-                            testId="landing-crossword-examples"
-                            location="crossword-examples"
+                            data-testid="landing-crossword-examples"
                         >
                             {t.examples}
-                        </LandingCTALink>
+                        </Link>
                     </div>
                 </div>
 
