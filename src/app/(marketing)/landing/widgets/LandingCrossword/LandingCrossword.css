@@ -91,3 +91,11 @@
     border: 1px solid #e5e7eb;
     border-radius: 12px;
 }
+
+@media (max-width: 720px) {
+    .landing__crossword {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+    }
+}

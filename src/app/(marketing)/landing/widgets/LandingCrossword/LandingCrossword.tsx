@@ -61,7 +61,7 @@ export function LandingCrossword({ lang, t, pricingLabel }: LandingCrosswordProp
                 alt={t.imageAlt}
                 width={crosswordScreenshot.width}
                 height={crosswordScreenshot.height}
-                sizes="(max-width: 1880px) 58vw, 1090px"
+                sizes="(max-width: 720px) 100vw, (max-width: 1880px) 58vw, 1090px"
             />
         </section>
     )
