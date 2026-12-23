@@ -58,6 +58,11 @@ describe('LandingPage crosswords', () => {
         expect(button.getAttribute('href')).toBe('/editor')
     })
 
+    it.each(LANGUAGE_CODES)('%s: the examples link opens the catalog crosswords', (lang) => {
+        const link = select(render(lang), '[data-testid="landing-crossword-examples"]')
+        expect(link.getAttribute('href')).toBe(`/${lang}/catalog/category/crosswords-puzzles`)
+    })
+
     it.each(LANGUAGE_CODES)('%s: the crossword FAQ answer, and only it, links to pricing', (lang) => {
         const page = render(lang)
         const [answer] = matching(page, '.landing__faq-item', CROSSWORD_WORD[lang])

@@ -88,16 +88,39 @@
         }
     },
     "crossword": {
-        "title": "Make a math crossword for your class",
+        "badge": "New",
+        "aiBadge": "With an AI helper",
+        "kicker": "Tired of hunting for the right crossword?",
+        "title": "Make ",
+        "titleAccent": "your own!",
+        "subtitle": "And not just for math!",
         "description": "Type your words and clues, and the editor builds the grid. Change the layout, the colors and the clue size, then print the sheet or download it as a PDF.",
         "points": [
             "Up to 20 words in one grid",
-            "Answer key on a separate page",
-            "Free, no account needed"
+            "Answer key on a separate page"
         ],
         "cta": "Make a crossword",
-        "hint": "In the editor, click “Crossword” in the left toolbar.",
-        "ai": "AI can suggest words and clues for your topic: 50 AI actions for $5.",
+        "examples": "See examples",
+        "tool": "Crossword",
+        "free": "Free",
+        "perks": [
+            "No sign-up!",
+            "No watermarks"
+        ],
+        "ai": {
+            "label": "AI helper",
+            "title": "No time to write clues? Name a topic, and AI suggests the words and clues for you",
+            "topic": "Topic:",
+            "topicExample": "Fractions, grade 6",
+            "words": [
+                "NUMERATOR",
+                "DENOMINATOR",
+                "FRACTION",
+                "PERCENT"
+            ],
+            "more": "+ clues",
+            "actions": "50 AI actions"
+        },
         "imageAlt": "A math vocabulary crossword in the Math on Canvas editor: an empty grid with 12 numbered words, and the clues under it"
     },
     "catalogTeaser": {

@@ -88,16 +88,39 @@
         }
     },
     "crossword": {
-        "title": "Erstellen Sie ein Mathe-Kreuzworträtsel für Ihre Klasse",
+        "badge": "Neu",
+        "aiBadge": "Mit KI-Assistent",
+        "kicker": "Keine Lust mehr, das passende Kreuzworträtsel zu suchen?",
+        "title": "Erstellen Sie ",
+        "titleAccent": "Ihr eigenes!",
+        "subtitle": "Und nicht nur für Mathe!",
         "description": "Geben Sie Wörter und Fragen ein, der Editor baut daraus das Gitter. Ändern Sie Anordnung, Farben und Schriftgröße der Fragen und drucken Sie das Blatt oder laden Sie es als PDF herunter.",
         "points": [
             "Bis zu 20 Wörter in einem Gitter",
-            "Lösungen auf einer eigenen Seite",
-            "Kostenlos und ohne Konto"
+            "Lösungen auf einer eigenen Seite"
         ],
         "cta": "Kreuzworträtsel erstellen",
-        "hint": "Klicken Sie im Editor links in der Werkzeugleiste auf „Kreuzworträtsel“.",
-        "ai": "Die KI kann Wörter und Fragen zu Ihrem Thema vorschlagen: 50 KI-Aktionen für $5.",
+        "examples": "Beispiele ansehen",
+        "tool": "Kreuzworträtsel",
+        "free": "Kostenlos",
+        "perks": [
+            "Ohne Anmeldung!",
+            "Ohne Wasserzeichen"
+        ],
+        "ai": {
+            "label": "KI-Assistent",
+            "title": "Keine Zeit für Fragen? Nennen Sie ein Thema, und die KI schlägt Wörter und Fragen für Sie vor",
+            "topic": "Thema:",
+            "topicExample": "Brüche, Klasse 6",
+            "words": [
+                "ZÄHLER",
+                "NENNER",
+                "BRUCH",
+                "PROZENT"
+            ],
+            "more": "+ Fragen",
+            "actions": "50 KI-Aktionen"
+        },
         "imageAlt": "Ein Kreuzworträtsel mit englischen Mathe-Begriffen im Editor von Math on Canvas: ein leeres Gitter mit 12 nummerierten Wörtern, darunter die Fragen"
     },
     "catalogTeaser": {

@@ -88,16 +88,39 @@
         }
     },
     "crossword": {
-        "title": "Crea un crucigrama de matemáticas para tu clase",
+        "badge": "Novedad",
+        "aiBadge": "Con asistente de IA",
+        "kicker": "¿Cansado de buscar el crucigrama adecuado?",
+        "title": "¡Crea el ",
+        "titleAccent": "tuyo!",
+        "subtitle": "¡Y no solo de matemáticas!",
         "description": "Escribe las palabras y las pistas, y el editor construye la cuadrícula. Cambia la disposición, los colores y el tamaño de las pistas, y después imprime la hoja o descárgala en PDF.",
         "points": [
             "Hasta 20 palabras en una cuadrícula",
-            "Respuestas en una página aparte",
-            "Gratis y sin cuenta"
+            "Respuestas en una página aparte"
         ],
         "cta": "Crear un crucigrama",
-        "hint": "En el editor, haz clic en «Crucigrama» en la barra de la izquierda.",
-        "ai": "La IA puede proponer palabras y pistas para tu tema: 50 acciones de IA por $5.",
+        "examples": "Ver ejemplos",
+        "tool": "Crucigrama",
+        "free": "Gratis",
+        "perks": [
+            "¡Sin registro!",
+            "Sin marcas de agua"
+        ],
+        "ai": {
+            "label": "Asistente de IA",
+            "title": "¿Sin tiempo para escribir pistas? Indica un tema y la IA propone las palabras y las pistas por ti",
+            "topic": "Tema:",
+            "topicExample": "Fracciones, 6.º grado",
+            "words": [
+                "NUMERADOR",
+                "DENOMINADOR",
+                "FRACCIÓN",
+                "PORCENTAJE"
+            ],
+            "more": "+ pistas",
+            "actions": "50 acciones de IA"
+        },
         "imageAlt": "Un crucigrama con términos matemáticos en inglés en el editor de Math on Canvas: una cuadrícula vacía con 12 palabras numeradas y las pistas debajo"
     },
     "catalogTeaser": {
