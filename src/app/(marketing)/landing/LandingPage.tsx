@@ -16,6 +16,7 @@ import { getLegalContent } from '@/lib/legal/content'
 import LanguageSwitch from './widgets/LanguageSwitch/LandingLanguageSwitch'
 import { LandingFilmstrip } from './widgets/LandingFilmstrip/LandingFilmstrip'
 import { LandingCTALink } from './widgets/LandingCTALink/LandingCTALink'
+import { LandingCrossword } from './widgets/LandingCrossword/LandingCrossword'
 import { LandingAuthSlot } from './widgets/LandingAuthSlot/LandingAuthSlot'
 import {
     featureKeys,
@@ -23,6 +24,7 @@ import {
     stepKeys,
     audienceKeys,
     faqKeys,
+    pricedFaqKeys,
     screenshotKeys,
     screenshotDimensions,
     outputHighlightKeys,
@@ -146,6 +148,8 @@ export function LandingPage({ lang }: LandingPageProps) {
 
                 <LandingFilmstrip images={filmstripImages} label={t.preview.caption} />
 
+                <LandingCrossword lang={lang} t={t.crossword} pricingLabel={t.cta.pricing} />
+
                 <section className="landing__catalog">
                     <div className="landing__catalog-copy">
                         <h2>{t.catalogTeaser.title}</h2>
@@ -229,7 +233,17 @@ export function LandingPage({ lang }: LandingPageProps) {
                         {faqKeys.map((key) => (
                             <article className="landing__faq-item" key={key}>
                                 <h3>{t.faq.items[key].q}</h3>
-                                <p>{t.faq.items[key].a}</p>
+                                <p>
+                                    {t.faq.items[key].a}
+                                    {pricedFaqKeys.has(key) && (
+                                        <>
+                                            {' '}
+                                            <Link href={`/${lang}/pricing`} className="landing__faq-link">
+                                                {t.cta.pricing}
+                                            </Link>
+                                        </>
+                                    )}
+                                </p>
                             </article>
                         ))}
                     </div>

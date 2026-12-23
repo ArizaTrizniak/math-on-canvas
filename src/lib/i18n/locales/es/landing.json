@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Editor de diagramas y fórmulas matemáticas — Math on Canvas",
-        "description": "Dibuja figuras geométricas, cuerpos 3D y fórmulas LaTeX en un mismo lienzo y exporta un PDF, SVG o PNG listo para imprimir. Gratis, en el navegador y sin registro."
+        "title": "Diagramas, fórmulas y crucigramas matemáticos — Math on Canvas",
+        "description": "Dibuja figuras, cuerpos 3D y fórmulas LaTeX, crea crucigramas de matemáticas y exporta PDF, SVG o PNG para imprimir. Gratis, en el navegador y sin registro."
     },
     "brand": "Math on Canvas",
     "language": "Idioma",
@@ -9,7 +9,7 @@
         "tag": "Para quienes enseñan y aprenden matemáticas",
         "title": "Editor online de diagramas y fórmulas matemáticas",
         "subtitle": "Tus diagramas matemáticos: más simples, rápidos y claros.",
-        "narrative": "Construye figuras geométricas, cuerpos 3D y fórmulas LaTeX en un mismo lienzo y exporta un PDF listo para imprimir. Parte de un diagrama del catálogo y adáptalo a tu clase, o dibuja el tuyo desde cero. Todo funciona en el navegador: nada que instalar y sin necesidad de cuenta."
+        "narrative": "Construye figuras geométricas, cuerpos 3D y fórmulas LaTeX en un mismo lienzo y exporta un PDF listo para imprimir. Parte de un diagrama del catálogo y adáptalo a tu clase, o dibuja el tuyo desde cero. También puedes crear un crucigrama de matemáticas con tus propias palabras y pistas. Todo funciona en el navegador: nada que instalar y sin necesidad de cuenta."
     },
     "cta": {
         "loading": "Preparando editor...",
@@ -32,6 +32,7 @@
         "shapes3d": "Cuerpos 3D: cubo, prisma, pirámide, esfera, cono y cilindro, que giras con el ratón.",
         "shapes": "13 figuras planas: polígonos, círculos, sectores, marcadores de ángulo y polilíneas.",
         "symbols": "Paleta de símbolos matemáticos: nueve categorías, de letras griegas a cálculo.",
+        "crossword": "Crucigramas de matemáticas: escribe palabras y pistas y obtén una cuadrícula para imprimir. Gratis y sin cuenta.",
         "pages": "Documentos multipágina en A4, US Letter o póster de 11×17.",
         "export": "Exporta a PDF, SVG o PNG: una página, un rango o el documento completo.",
         "draw": "Dibujo a mano alzada con lápiz y marcador sobre cualquier diagrama.",
@@ -85,6 +86,42 @@
                 "caption": "Un proyecto creado con Math on Canvas se puede imprimir como póster."
             }
         }
+    },
+    "crossword": {
+        "badge": "Novedad",
+        "aiBadge": "Con asistente de IA",
+        "kicker": "¿Cansado de buscar el crucigrama adecuado?",
+        "title": "¡Crea el ",
+        "titleAccent": "tuyo!",
+        "subtitle": "¡Y no solo de matemáticas!",
+        "description": "Escribe las palabras y las pistas, y el editor construye la cuadrícula. Cambia la disposición, los colores y el tamaño de las pistas, y después imprime la hoja o descárgala en PDF.",
+        "points": [
+            "Hasta 20 palabras en una cuadrícula",
+            "Respuestas en una página aparte"
+        ],
+        "cta": "Crear un crucigrama",
+        "examples": "Ver ejemplos",
+        "tool": "Crucigrama",
+        "free": "Gratis",
+        "perks": [
+            "¡Sin registro!",
+            "Sin marcas de agua"
+        ],
+        "ai": {
+            "label": "Asistente de IA",
+            "title": "¿Sin tiempo para escribir pistas? Indica un tema y la IA propone las palabras y las pistas por ti",
+            "topic": "Tema:",
+            "topicExample": "Fracciones, 6.º grado",
+            "words": [
+                "NUMERADOR",
+                "DENOMINADOR",
+                "FRACCIÓN",
+                "PORCENTAJE"
+            ],
+            "more": "+ pistas",
+            "actions": "50 acciones de IA"
+        },
+        "imageAlt": "Un crucigrama con términos matemáticos en inglés en el editor de Math on Canvas: una cuadrícula vacía con 12 palabras numeradas y las pistas debajo"
     },
     "catalogTeaser": {
         "title": "Empieza con un diagrama ya hecho",
@@ -191,6 +228,10 @@
             "price": {
                 "q": "¿Es gratis?",
                 "a": "Sí. El editor completo, todas las herramientas de figuras y fórmulas y la exportación a PDF, SVG y PNG son gratuitos. Solo las funciones de IA son de pago, como paquete único: consulta Precios."
+            },
+            "crossword": {
+                "q": "¿Los crucigramas son gratis?",
+                "a": "Sí. Puedes crear, editar e imprimir crucigramas gratis y sin cuenta. Solo es de pago rellenarlos con IA: 50 acciones de IA por $5, en un pago único."
             },
             "license": {
                 "q": "¿Puedo usar los diagramas en mis propios materiales?",

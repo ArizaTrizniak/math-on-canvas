@@ -918,6 +918,11 @@
     line-height: 1.5;
 }
 
+.landing__faq-link {
+    color: #ffbe7a;
+    font-weight: 600;
+}
+
 @media (max-width: 1720px) {
     .landing__steps-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -938,6 +943,10 @@
     outline: 2px solid var(--accent-cool);
     outline-offset: 3px;
     border-radius: 8px;
+}
+
+.landing .landing__faq-link:focus-visible {
+    outline-color: #ffbe7a;
 }
 
 @media (prefers-reduced-motion: reduce) {

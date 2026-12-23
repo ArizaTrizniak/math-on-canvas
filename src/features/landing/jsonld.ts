@@ -3,7 +3,7 @@ import landingEN from '@/lib/i18n/locales/en/landing.json'
 import landingRU from '@/lib/i18n/locales/ru/landing.json'
 import landingES from '@/lib/i18n/locales/es/landing.json'
 import landingDE from '@/lib/i18n/locales/de/landing.json'
-import { featureKeys, faqKeys, screenshotKeys } from './keys'
+import { crosswordScreenshot, featureKeys, faqKeys, screenshotKeys } from './keys'
 
 const translations = {
     en: landingEN,
@@ -31,11 +31,14 @@ export function buildLandingJsonLd(lang: LanguageCode, baseUrl: string) {
                 description: t.meta.description,
                 inLanguage: lang,
                 applicationCategory: 'EducationalApplication',
-                applicationSubCategory: 'Math diagram and formula editor',
+                applicationSubCategory: 'Math diagram, formula and crossword editor',
                 operatingSystem: 'Web browser',
                 browserRequirements: 'Requires JavaScript',
                 featureList: featureKeys.map((key) => t.features[key]),
-                screenshot: screenshotKeys.map((_, index) => `${baseUrl}/images/screen${index + 1}.webp`),
+                screenshot: [
+                    ...screenshotKeys.map((_, index) => `${baseUrl}/images/screen${index + 1}.webp`),
+                    `${baseUrl}${crosswordScreenshot.src}`,
+                ],
                 offers: {
                     '@type': 'Offer',
                     price: '0',
