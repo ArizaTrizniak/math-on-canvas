@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { LANGUAGES, type LanguageCode } from '@/lib/i18n/constants'
@@ -5,7 +6,7 @@ import pricingEN from '@/lib/i18n/locales/en/pricing.json'
 import pricingRU from '@/lib/i18n/locales/ru/pricing.json'
 import pricingES from '@/lib/i18n/locales/es/pricing.json'
 import pricingDE from '@/lib/i18n/locales/de/pricing.json'
-import { buildLandingJsonLd } from '@/features/landing/jsonld'
+import { generateMetadata } from '@/app/[lang]/layout'
 import { LandingPage } from './LandingPage'
 
 // Client widgets need the app router or the auth context, which a static render does not mount.
@@ -15,13 +16,23 @@ vi.mock('./widgets/LandingFilmstrip/LandingFilmstrip', () => ({ LandingFilmstrip
 
 const pricing = { en: pricingEN, ru: pricingRU, es: pricingES, de: pricingDE }
 const CROSSWORD_WORD = { en: /crossword/i, ru: /кроссворд/i, es: /crucigrama/i, de: /kreuzworträtsel/i }
+const CTA_LABEL = { en: 'Make a crossword', ru: 'Составить кроссворд', es: 'Crear un crucigrama', de: 'Kreuzworträtsel erstellen' }
 const LANGUAGE_CODES = LANGUAGES.map(({ code }) => code)
 
-function renderBlock(lang: LanguageCode, blockClass: string): string {
-    const html = renderToStaticMarkup(<LandingPage lang={lang} />)
-    const start = html.indexOf(`class="${blockClass}"`)
-    expect(start, `${blockClass} is missing`).toBeGreaterThan(-1)
-    return html.slice(start, html.indexOf('</section>', start))
+function render(lang: LanguageCode): Element {
+    const root = document.createElement('div')
+    root.innerHTML = renderToStaticMarkup(<LandingPage lang={lang} />)
+    return root
+}
+
+function select(root: Element, selector: string): Element {
+    const element = root.querySelector(selector)
+    if (!element) throw new Error(`${selector} is missing`)
+    return element
+}
+
+function matching(root: Element, selector: string, pattern: RegExp): Element[] {
+    return [...root.querySelectorAll(selector)].filter((element) => pattern.test(element.textContent ?? ''))
 }
 
 describe('LandingPage crosswords', () => {
@@ -29,29 +40,45 @@ describe('LandingPage crosswords', () => {
         vi.unstubAllEnvs()
     })
 
-    it.each(LANGUAGE_CODES)('%s: names crosswords in the description, the features, the block and the FAQ', (lang) => {
-        const word = CROSSWORD_WORD[lang]
-        expect(buildLandingJsonLd(lang, '')['@graph'][0].description).toMatch(word)
-        expect(renderBlock(lang, 'landing__hero')).toMatch(word)
-        expect(renderBlock(lang, 'landing__crossword')).toMatch(word)
-        expect(renderBlock(lang, 'landing__faq')).toMatch(word)
+    it.each(LANGUAGE_CODES)('%s: the page title and description name crosswords', async (lang) => {
+        const metadata = await generateMetadata({ params: Promise.resolve({ lang }) })
+        expect(metadata.title).toMatch(CROSSWORD_WORD[lang])
+        expect(metadata.description).toMatch(CROSSWORD_WORD[lang])
     })
 
-    it.each(LANGUAGE_CODES)('%s: the block leads to the editor and to pricing', (lang) => {
-        const block = renderBlock(lang, 'landing__crossword')
-        expect(block).toContain('href="/editor"')
-        expect(block).toContain(`href="/${lang}/pricing"`)
+    it.each(LANGUAGE_CODES)('%s: the narrative and one feature name crosswords', (lang) => {
+        const page = render(lang)
+        expect(select(page, '.landing__narrative').textContent).toMatch(CROSSWORD_WORD[lang])
+        expect(matching(page, '.landing__features li', CROSSWORD_WORD[lang])).toHaveLength(1)
     })
 
-    it.each(LANGUAGE_CODES)('%s: the FAQ answer links to pricing', (lang) => {
-        expect(renderBlock(lang, 'landing__faq')).toContain(`href="/${lang}/pricing"`)
+    it.each(LANGUAGE_CODES)('%s: the block button opens the editor', (lang) => {
+        const button = select(render(lang), '[data-testid="landing-crossword"]')
+        expect(button.textContent).toBe(CTA_LABEL[lang])
+        expect(button.getAttribute('href')).toBe('/editor')
     })
 
-    it.each(LANGUAGE_CODES)('%s: the purchase status is the one from the pricing page', (lang) => {
-        const { ctaSoon, ctaInvite, cta } = pricing[lang].tiers.aiPack
-        for (const [mode, label] of [['off', ctaSoon], ['invite', ctaInvite], ['all', cta]]) {
+    it.each(LANGUAGE_CODES)('%s: the crossword FAQ answer, and only it, links to pricing', (lang) => {
+        const page = render(lang)
+        const [answer] = matching(page, '.landing__faq-item', CROSSWORD_WORD[lang])
+        expect([...page.querySelectorAll('.landing__faq-item a')]).toEqual([...answer.querySelectorAll('a')])
+        expect(select(answer, 'a').getAttribute('href')).toBe(`/${lang}/pricing`)
+    })
+
+    it.each(LANGUAGE_CODES)('%s: a closed purchase is a notice next to the pricing link', (lang) => {
+        const { ctaSoon, ctaInvite } = pricing[lang].tiers.aiPack
+        for (const [mode, label] of [['off', ctaSoon], ['invite', ctaInvite]]) {
             vi.stubEnv('PURCHASES', mode)
-            expect(renderBlock(lang, 'landing__crossword'), mode).toContain(label)
+            const actions = select(render(lang), '.landing__crossword-ai-actions')
+            expect(select(actions, 'span').textContent).toBe(label)
+            expect([...actions.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([`/${lang}/pricing`])
         }
+    })
+
+    it.each(LANGUAGE_CODES)('%s: an open purchase is a link to the editor', (lang) => {
+        vi.stubEnv('PURCHASES', 'all')
+        const [buy] = select(render(lang), '.landing__crossword-ai-actions').querySelectorAll('a')
+        expect(buy.textContent).toBe(pricing[lang].tiers.aiPack.cta)
+        expect(buy.getAttribute('href')).toBe('/editor')
     })
 })

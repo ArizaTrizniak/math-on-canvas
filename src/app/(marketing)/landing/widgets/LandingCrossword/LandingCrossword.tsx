@@ -43,7 +43,10 @@ export function LandingCrossword({ lang, t, pricingLabel }: LandingCrosswordProp
                 >
                     {t.cta}
                 </LandingCTALink>
-                <p className="landing__crossword-hint">{t.hint}</p>
+                <p className="landing__crossword-hint">
+                    <EditorCrosswordIcon />
+                    {t.hint}
+                </p>
                 <div className="landing__crossword-ai">
                     <p>{t.ai}</p>
                     <div className="landing__crossword-ai-actions">
@@ -61,6 +64,26 @@ export function LandingCrossword({ lang, t, pricingLabel }: LandingCrosswordProp
                 sizes="(max-width: 1880px) 58vw, 1090px"
             />
         </section>
+    )
+}
+
+/**
+ * The icon of the editor's crossword button. That button has no text, and its tooltip follows
+ * the editor's own language setting, so the name in the hint may not match it.
+ */
+function EditorCrosswordIcon() {
+    return (
+        <svg
+            className="landing__crossword-hint-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M2 9h6v6H2zM8 9h6v6H8zM14 9h6v6h-6zM8 3h6v6H8zM8 15h6v6H8z" />
+        </svg>
     )
 }
 

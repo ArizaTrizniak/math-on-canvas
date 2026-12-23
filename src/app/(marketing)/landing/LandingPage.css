@@ -945,6 +945,10 @@
     border-radius: 8px;
 }
 
+.landing .landing__faq-link:focus-visible {
+    outline-color: #ffbe7a;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .landing *,
     .landing *::before,
