@@ -5,7 +5,7 @@
  */
 
 export const featureKeys = [
-    'formulas', 'shapes3d', 'shapes', 'symbols', 'pages',
+    'formulas', 'shapes3d', 'shapes', 'symbols', 'crossword', 'pages',
     'export', 'draw', 'tools', 'source', 'languages',
 ] as const
 
@@ -22,7 +22,12 @@ export const stepKeys = ['open', 'place', 'adjust', 'export'] as const
 export const audienceKeys = ['teachers', 'tutors', 'students'] as const
 
 
-export const faqKeys = ['account', 'latex', 'poster', 'edit', 'price', 'license'] as const
+export const faqKeys = ['account', 'latex', 'poster', 'edit', 'price', 'crossword', 'license'] as const
+
+/** FAQ answers that name a price and so end with a link to the pricing page. */
+export const pricedFaqKeys: ReadonlySet<string> = new Set(['crossword'])
+
+export const crosswordScreenshot = { src: '/images/crossword.webp', width: 1600, height: 1200 } as const
 
 export const screenshotKeys = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'] as const
 

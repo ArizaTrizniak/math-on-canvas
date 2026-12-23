@@ -15,7 +15,7 @@ export type AuthModalViewProp = 'sign_in' | 'sign_up'
 export type LoginFailureReason = 'invalid_credentials' | 'not_confirmed' | 'rate_limited' | 'network' | 'other'
 export type SignUpStep = 'submit' | 'confirm'
 export type SignUpFailureReason = 'email_exists' | 'weak_password' | 'invalid_code' | 'rate_limited' | 'network' | 'other'
-export type CtaLocation = 'landing' | 'header' | 'hero' | 'catalog-header'
+export type CtaLocation = 'landing' | 'header' | 'hero' | 'crossword' | 'catalog-header'
 
 export type AnalyticsEvent =
     // Sign-in / sign-up funnel. `login` and `sign_up` are GA4 recommended event names;
@@ -43,7 +43,7 @@ export const EVENT_PROP_VALUES: Record<string, readonly string[]> = {
     // login_failed and sign_up_failed share the GA4 `reason` dimension
     reason: ['invalid_credentials', 'not_confirmed', 'email_exists', 'weak_password', 'invalid_code', 'rate_limited', 'network', 'other'],
     step: ['submit', 'confirm'],
-    location: ['landing', 'header', 'hero', 'catalog-header'],
+    location: ['landing', 'header', 'hero', 'crossword', 'catalog-header'],
     lang: ['en', 'es', 'de', 'ru'],
     results_bucket: ['0', '1-5', '6+'],
 }

@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Mathe-Diagramme und Formeln online erstellen — Math on Canvas",
-        "description": "Zeichnen Sie Geometrie-Figuren, 3D-Körper und LaTeX-Formeln auf einer Fläche und exportieren Sie druckfertige PDF-, SVG- oder PNG-Dateien. Kostenlos im Browser, ohne Konto."
+        "title": "Mathe-Diagramme, Formeln und Kreuzworträtsel online — Math on Canvas",
+        "description": "Zeichnen Sie Figuren, 3D-Körper und LaTeX-Formeln, erstellen Sie Mathe-Kreuzworträtsel und exportieren Sie PDF, SVG oder PNG. Kostenlos im Browser, ohne Konto."
     },
     "brand": "Math on Canvas",
     "language": "Sprache",
@@ -9,7 +9,7 @@
         "tag": "Für alle, die Mathe lehren und lernen",
         "title": "Online-Editor für Mathe-Diagramme und Formeln",
         "subtitle": "Ihre Mathe-Diagramme: einfacher, schneller, klarer.",
-        "narrative": "Bauen Sie Geometrie-Figuren, 3D-Körper und LaTeX-Formeln auf einer Fläche und exportieren Sie ein druckfertiges PDF. Starten Sie mit einem fertigen Diagramm aus dem Katalog und passen Sie es an Ihre Stunde an — oder zeichnen Sie Ihres von Grund auf. Alles läuft im Browser: nichts zu installieren, kein Konto nötig."
+        "narrative": "Bauen Sie Geometrie-Figuren, 3D-Körper und LaTeX-Formeln auf einer Fläche und exportieren Sie ein druckfertiges PDF. Starten Sie mit einem fertigen Diagramm aus dem Katalog und passen Sie es an Ihre Stunde an — oder zeichnen Sie Ihres von Grund auf. Aus eigenen Wörtern und Fragen erstellen Sie außerdem ein Mathe-Kreuzworträtsel. Alles läuft im Browser: nichts zu installieren, kein Konto nötig."
     },
     "cta": {
         "loading": "Editor wird vorbereitet...",
@@ -32,6 +32,7 @@
         "shapes3d": "3D-Körper: Würfel, Prisma, Pyramide, Kugel, Kegel, Zylinder — mit der Maus drehbar.",
         "shapes": "13 ebene Figuren: Polygone, Kreise, Sektoren, Winkelmarkierungen, Polylinien.",
         "symbols": "Palette mathematischer Symbole: neun Kategorien, von griechischen Buchstaben bis Analysis.",
+        "crossword": "Mathe-Kreuzworträtsel: Wörter und Fragen eingeben, druckfertiges Gitter erhalten. Kostenlos und ohne Konto.",
         "pages": "Mehrseitige Dokumente in A4, US Letter oder Posterformat 11×17.",
         "export": "Export als PDF, SVG oder PNG — eine Seite, ein Bereich oder das ganze Dokument.",
         "draw": "Freihandzeichnen mit Stift und Marker über jedem Diagramm.",
@@ -85,6 +86,19 @@
                 "caption": "Ein mit Math on Canvas erstelltes Projekt lässt sich als Poster ausdrucken."
             }
         }
+    },
+    "crossword": {
+        "title": "Erstellen Sie ein Mathe-Kreuzworträtsel für Ihre Klasse",
+        "description": "Geben Sie Wörter und Fragen ein, der Editor baut daraus das Gitter. Ändern Sie Anordnung, Farben und Schriftgröße der Fragen und drucken Sie das Blatt oder laden Sie es als PDF herunter.",
+        "points": [
+            "Bis zu 20 Wörter in einem Gitter",
+            "Lösungen auf einer eigenen Seite",
+            "Kostenlos und ohne Konto"
+        ],
+        "cta": "Kreuzworträtsel erstellen",
+        "hint": "Klicken Sie im Editor links in der Werkzeugleiste auf „Kreuzworträtsel“.",
+        "ai": "Die KI kann Wörter und Fragen zu Ihrem Thema vorschlagen: 50 KI-Aktionen für $5.",
+        "imageAlt": "Ein Kreuzworträtsel mit englischen Mathe-Begriffen im Editor von Math on Canvas: ein leeres Gitter mit 12 nummerierten Wörtern, darunter die Fragen"
     },
     "catalogTeaser": {
         "title": "Mit einem fertigen Diagramm starten",
@@ -191,6 +205,10 @@
             "price": {
                 "q": "Ist es kostenlos?",
                 "a": "Ja. Der vollständige Editor, alle Figuren- und Formelwerkzeuge sowie der Export als PDF, SVG und PNG sind kostenlos. Kostenpflichtig sind nur KI-Funktionen, als einmaliges Paket: siehe Preise."
+            },
+            "crossword": {
+                "q": "Sind Kreuzworträtsel kostenlos?",
+                "a": "Ja. Sie können Kreuzworträtsel kostenlos und ohne Konto erstellen, bearbeiten und drucken. Kostenpflichtig ist nur das Ausfüllen mit KI: 50 KI-Aktionen für $5, einmalige Zahlung."
             },
             "license": {
                 "q": "Darf ich die Diagramme in eigenen Materialien verwenden?",

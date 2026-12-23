@@ -1,7 +1,7 @@
 {
     "meta": {
-        "title": "Online Math Diagram & Formula Editor — Math on Canvas",
-        "description": "Draw geometry figures, 3D solids and LaTeX formulas on one canvas, then export a print-ready PDF, SVG or PNG. Free, in your browser, no account needed."
+        "title": "Online Math Diagram, Formula & Crossword Editor — Math on Canvas",
+        "description": "Draw geometry figures, 3D solids and LaTeX formulas, make math crosswords, then export a print-ready PDF, SVG or PNG. Free, in your browser, no account needed."
     },
     "brand": "Math on Canvas",
     "language": "Language",
@@ -9,7 +9,7 @@
         "tag": "For those who teach and learn math",
         "title": "Online math diagram and formula editor",
         "subtitle": "Your math diagrams: simpler, faster, clearer.",
-        "narrative": "Build geometry figures, 3D solids and LaTeX formulas on one canvas, then export a print-ready PDF. Start from a ready-made diagram in the catalog and adapt it to your lesson, or draw your own from scratch. Everything runs in the browser: nothing to install, no account required."
+        "narrative": "Build geometry figures, 3D solids and LaTeX formulas on one canvas, then export a print-ready PDF. Start from a ready-made diagram in the catalog and adapt it to your lesson, or draw your own from scratch. You can also make a math crossword from your own words and clues. Everything runs in the browser: nothing to install, no account required."
     },
     "cta": {
         "loading": "Preparing editor...",
@@ -32,6 +32,7 @@
         "shapes3d": "3D solids: cube, prism, pyramid, sphere, cone, cylinder — rotate them with the mouse.",
         "shapes": "13 plane shapes: polygons, circles, sectors, angle markers, polylines.",
         "symbols": "Math symbol palette: nine categories, from Greek letters to calculus.",
+        "crossword": "Math crosswords: type words and clues, get a grid to print. Free, no account needed.",
         "pages": "Multi-page documents in A4, US Letter or 11×17 poster format.",
         "export": "Export to PDF, SVG or PNG — one page, a range, or the whole document.",
         "draw": "Freehand pencil and marker on top of any diagram.",
@@ -85,6 +86,19 @@
                 "caption": "A project created with Math on Canvas can be printed as a poster."
             }
         }
+    },
+    "crossword": {
+        "title": "Make a math crossword for your class",
+        "description": "Type your words and clues, and the editor builds the grid. Change the layout, the colors and the clue size, then print the sheet or download it as a PDF.",
+        "points": [
+            "Up to 20 words in one grid",
+            "Answer key on a separate page",
+            "Free, no account needed"
+        ],
+        "cta": "Make a crossword",
+        "hint": "In the editor, click “Crossword” in the left toolbar.",
+        "ai": "AI can suggest words and clues for your topic: 50 AI actions for $5.",
+        "imageAlt": "A math vocabulary crossword in the Math on Canvas editor: an empty grid with 12 numbered words, and the clues under it"
     },
     "catalogTeaser": {
         "title": "Start from a ready-made diagram",
@@ -191,6 +205,10 @@
             "price": {
                 "q": "Is it free?",
                 "a": "Yes. The full editor, every shape and formula tool, and export to PDF, SVG and PNG are free to use. Only AI features are paid, as a one-time pack: see Pricing."
+            },
+            "crossword": {
+                "q": "Is the crossword maker free?",
+                "a": "Yes. You can make, edit and print crosswords for free, without an account. Only filling a crossword with AI is paid: 50 AI actions for $5, a one-time payment."
             },
             "license": {
                 "q": "Can I use the diagrams in my own materials?",
