@@ -1,11 +1,9 @@
 'use client'
 
 import { useEffect } from 'react'
-import { shouldRecordView, sendViewBeacon } from '../viewBeacon'
+import { recordView } from '../viewBeacon'
 
 export function ViewBeacon({ documentId }: { documentId: string }) {
-  useEffect(() => {
-    if (shouldRecordView(documentId)) sendViewBeacon(documentId)
-  }, [documentId])
+  useEffect(() => { recordView(documentId) }, [documentId])
   return null
 }

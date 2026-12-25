@@ -1,4 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+
+vi.mock('@/lib/consent/consentManager', () => import('@/lib/consent/consentManager.test-utils'))
+
 import { buildGoogleSignInUrl, startGoogleSignIn } from './googleSignIn'
 
 describe('buildGoogleSignInUrl', () => {

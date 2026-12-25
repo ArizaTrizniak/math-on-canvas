@@ -9,12 +9,12 @@ import type {
     LoginFailureReason,
     SignUpFailureReason,
 } from '@/common/analytics/events'
-import { track } from '@/common/analytics/track'
+import { track, trackWhenSent } from '@/common/analytics/track'
 import { syncInternalFromRole } from '@/common/utils/analytics'
 import type { AuthErrorMarker } from './authErrorMarker'
 import type { AuthResultMarker } from './authResultMarker'
 import { AuthNativeError, type UserProfile } from './authTypes'
-import { clearPendingAuthSession, consumeLastAuthTrigger, writePendingAuthSession } from './pendingAuthAction'
+import { clearPendingAuthSession, consumeLastAuthTrigger, dropLastAuthTrigger, writePendingAuthSession } from './pendingAuthAction'
 
 export function loginFailureReason(err: unknown): LoginFailureReason {
     if (!(err instanceof AuthNativeError)) return 'network'
@@ -51,17 +51,25 @@ export function recordAuthTrigger(trigger: AuthModalTrigger): void {
  * Sends `login` / `sign_up` after a successful sign-in. The trigger is used up even when
  * no event is sent (password reset), and the admin flag is set first so the events of an
  * admin's first sign-in on a clean browser already count as internal traffic.
+ * The trigger is read when the first event is sent, not here: after a return from Google the
+ * sign-in often finishes before it is known whether GA4 may run.
  */
 export function trackAuthSuccess(
     events: readonly ('sign_up' | 'login')[],
     method: AuthMethod,
     user: UserProfile | null,
 ): void {
-    const trigger = consumeLastAuthTrigger() ?? undefined
     syncInternalFromRole(user?.role)
+    if (!events.length) dropLastAuthTrigger()
+    const readTrigger = once(() => consumeLastAuthTrigger() ?? undefined)
     for (const name of events) {
-        track({ name, method, trigger })
+        trackWhenSent(name, () => ({ method, trigger: readTrigger() }))
     }
+}
+
+function once<T>(read: () => T): () => T {
+    let result: { value: T } | undefined
+    return () => (result ??= { value: read() }).value
 }
 
 /** Settles the OAuth markers read on page load once the session check is done. */

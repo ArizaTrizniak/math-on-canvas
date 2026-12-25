@@ -32,7 +32,8 @@ const stubBrowser = (locationOverrides: Partial<Location> = {}) => {
         search: '',
         ...locationOverrides
     }
-    vi.stubGlobal('window', { location })
+    vi.stubGlobal('window', Object.assign(new EventTarget(), { location }))
+    vi.stubGlobal('document', Object.assign(new EventTarget(), { cookie: '' }))
     vi.stubGlobal('location', location)
 }
 
@@ -48,6 +49,10 @@ describe('analytics', () => {
             NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-TEST123'
         }
         vi.stubGlobal('localStorage', createMemoryStorage())
+        // GA4 may run here: these tests are about what is sent, analyticsConsent.test.ts is about when.
+        localStorage.setItem('moc_cookie_consent', JSON.stringify({
+            status: 'accepted', updatedAt: new Date().toISOString(), version: 1
+        }))
         stubBrowser()
     })
 
@@ -115,6 +120,17 @@ describe('analytics', () => {
             initAnalytics()
 
             expect(initialize).not.toHaveBeenCalled()
+        })
+
+        it('does not initialize when the rollback switch is on, even with a stored acceptance', async () => {
+            process.env.NEXT_PUBLIC_ANALYTICS_DISABLED = '1'
+            const { initAnalytics, trackPageView } = await import('./analytics')
+
+            initAnalytics()
+            trackPageView('/en')
+
+            expect(initialize).not.toHaveBeenCalled()
+            expect(gtag).not.toHaveBeenCalled()
         })
 
         it('initializes on www.math-on-canvas.com and forwards events and pageviews', async () => {
@@ -289,6 +305,7 @@ describe('analytics', () => {
                 getItem: () => { throw new Error('SecurityError') },
                 setItem: () => { throw new Error('SecurityError') }
             })
+            vi.stubGlobal('fetch', async () => { throw new Error('offline') })
             stubBrowser({ search: '?internal=1' })
             const { initAnalytics, isInternal, markInternal } = await import('./analytics')
 

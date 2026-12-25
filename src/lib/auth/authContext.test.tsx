@@ -37,6 +37,7 @@ vi.mock('@/common/utils/analytics', () => ({
 
 vi.mock('@/common/analytics/track', () => ({
   track: vi.fn(),
+  trackWhenSent: vi.fn(),
 }))
 
 vi.mock('./recoverSession', () => ({

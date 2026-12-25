@@ -1,4 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { setConsent } from '@/lib/consent/consentManager.test-utils'
+
+vi.mock('@/lib/consent/consentManager', () => import('@/lib/consent/consentManager.test-utils'))
+
 import { clearPendingAuthSession, consumeLastAuthTrigger, writePendingAuthSession } from './pendingAuthAction'
 
 const createMemoryStorage = (): Storage => {
@@ -16,6 +20,7 @@ const createMemoryStorage = (): Storage => {
 describe('pending auth session (shared with the editor on the same origin)', () => {
     beforeEach(() => {
         vi.stubGlobal('sessionStorage', createMemoryStorage())
+        setConsent('granted')
     })
 
     afterEach(() => {
@@ -36,6 +41,40 @@ describe('pending auth session (shared with the editor on the same origin)', () 
         writePendingAuthSession('landing')
 
         expect(sessionStorage.getItem('moc_pending_auth_action')).toBeNull()
+    })
+
+    it.each(['awaiting', 'denied', 'rechecking', 'unavailable'] as const)('stores no trigger while the state is %s', (state) => {
+        sessionStorage.setItem('moc_pending_auth_action', 'save_project')
+        setConsent(state)
+
+        writePendingAuthSession('pricing')
+
+        expect(sessionStorage.getItem('moc_last_auth_trigger')).toBeNull()
+        expect(sessionStorage.getItem('moc_pending_auth_action')).toBeNull()
+        setConsent('granted')
+        expect(consumeLastAuthTrigger()).toBeNull()
+    })
+
+    it('a trigger from before the region answer is stored once GA4 may run', () => {
+        setConsent('resolving')
+        writePendingAuthSession('pricing')
+        expect(sessionStorage.getItem('moc_last_auth_trigger')).toBeNull()
+
+        setConsent('granted')
+
+        expect(sessionStorage.getItem('moc_last_auth_trigger')).toBe('pricing')
+        expect(consumeLastAuthTrigger()).toBe('pricing')
+        expect(consumeLastAuthTrigger()).toBeNull()
+    })
+
+    it('a trigger from before the region answer is forgotten when consent is required', () => {
+        setConsent('resolving')
+        writePendingAuthSession('pricing')
+
+        setConsent('awaiting')
+        setConsent('granted')
+
+        expect(consumeLastAuthTrigger()).toBeNull()
     })
 
     it('ignores an editor trigger the site does not know', () => {

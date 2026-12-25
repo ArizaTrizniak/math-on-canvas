@@ -2,7 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 const track = vi.fn()
 const syncInternalFromRole = vi.fn()
-vi.mock('@/common/analytics/track', () => ({ track: (...args: unknown[]) => track(...args) }))
+vi.mock('@/common/analytics/track', () => ({
+    track: (...args: unknown[]) => track(...args),
+    trackWhenSent: (name: string, readParams: () => object) => track({ name, ...readParams() }),
+}))
+vi.mock('@/lib/consent/consentManager', () => import('@/lib/consent/consentManager.test-utils'))
 vi.mock('@/common/utils/analytics', () => ({
     syncInternalFromRole: (...args: unknown[]) => syncInternalFromRole(...args),
 }))
