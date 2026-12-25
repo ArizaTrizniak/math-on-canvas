@@ -31,6 +31,8 @@ export function createConsentManager() {
 
     /** The answer of this page that storage did not take. */
     let unsavedAnswer: StoredConsent | null = null
+    /** The last answer read from storage: it stays in force while the storage cannot be read. */
+    let storedAnswer: StoredConsent | null = null
     /** What the current region lookup (running or answered) is about; null while a stored answer decides. */
     let lookupReason: string | null = null
     let lookupNumber = 0
@@ -50,8 +52,9 @@ export function createConsentManager() {
 
     /** The answer in force. An acceptance that has run out is dropped here and counts as no answer. */
     function currentAnswer(): StoredConsent | null {
-        const stored = readConsent()
-        const answer = latestConsent(unsavedAnswer, stored)
+        const read = readConsent()
+        if (read !== undefined) storedAnswer = read
+        const answer = latestConsent(unsavedAnswer, storedAnswer)
         if (answer !== unsavedAnswer) unsavedAnswer = null
         if (answer?.status !== 'accepted' || acceptedTimeLeft(answer) > 0) return answer
         unsavedAnswer = null
@@ -72,6 +75,8 @@ export function createConsentManager() {
         const number = lookupNumber += 1
         enter(meanwhile)
         void isConsentRequiredHere().then((required) => {
+            // Another tab may have stored an answer whose storage event has not arrived yet.
+            if (number === lookupNumber) evaluate()
             if (number === lookupNumber) enter(required ? 'awaiting' : whenNotRequired)
         })
     }
@@ -94,6 +99,12 @@ export function createConsentManager() {
         } else {
             answerDecides('denied')
         }
+    }
+
+    /** The state after re-reading the stored answer and its term: ask here before touching GA4 or analytics records. */
+    function check(): ConsentState {
+        if (started && state !== 'unavailable') evaluate()
+        return state
     }
 
     function listenToOtherTabs(): void {
@@ -134,18 +145,14 @@ export function createConsentManager() {
             document.addEventListener('visibilitychange', evaluate)
             evaluate()
         },
-        /** The state after re-reading the stored answer and its term. */
-        check(): ConsentState {
-            if (started && state !== 'unavailable') evaluate()
-            return state
-        },
+        check,
         getState: (): ConsentState => state,
         accept: () => answer('accepted'),
         reject: () => answer('rejected'),
         subscribe,
         /** Runs `callback` as soon as it is known whether GA4 may run (at once when it already is). */
         whenResolved(callback: () => void): void {
-            if (state !== 'resolving') return callback()
+            if (check() !== 'resolving') return callback()
             const unsubscribe = subscribe(() => {
                 if (state === 'resolving') return
                 unsubscribe()

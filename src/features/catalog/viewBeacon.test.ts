@@ -7,7 +7,7 @@ let consent: typeof import('@/lib/consent/consentManager')
 async function openPage(state: string) {
   vi.resetModules()
   consent = await import('@/lib/consent/consentManager')
-  vi.spyOn(consent.consentManager, 'getState').mockReturnValue(state as never)
+  vi.spyOn(consent.consentManager, 'check').mockReturnValue(state as never)
   viewBeacon = await import('./viewBeacon')
 }
 

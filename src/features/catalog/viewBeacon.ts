@@ -10,7 +10,7 @@ const viewedOnThisPage = new Set<string>()
 export function shouldRecordView(documentId: string): boolean {
   if (viewedOnThisPage.has(documentId)) return false
   viewedOnThisPage.add(documentId)
-  if (consentManager.getState() !== 'granted') return true
+  if (consentManager.check() !== 'granted') return true
   const key = `catalog:viewed:${documentId}`
   try {
     if (sessionStorage.getItem(key)) return false

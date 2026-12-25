@@ -259,6 +259,36 @@ describe('withdrawal', () => {
         expect(flag()).toBe(true)
     })
 
+    it('nothing else uses GA4 or analytics records between a refusal in another tab and its storage event', async () => {
+        const actions = {
+            trigger: (page: Awaited<ReturnType<typeof openPage>>) => page.recordAuthTrigger('pricing'),
+            view: (page: Awaited<ReturnType<typeof openPage>>) => page.recordView('doc-1'),
+            admin: (page: Awaited<ReturnType<typeof openPage>>) => page.syncInternalFromRole('admin'),
+            flush: (page: Awaited<ReturnType<typeof openPage>>) => page.flushAnalytics(),
+        }
+        for (const [name, act] of Object.entries(actions)) {
+            storeAnswer('accepted', 1)
+            const page = await openPage()
+            page.initAnalytics()
+            ga.gtag.mockClear()
+            storeAnswer('rejected')
+            await act(page)
+            expect(ga.gtag, name).not.toHaveBeenCalled()
+            expect(sessionStorage.length, name).toBe(0)
+        }
+    })
+
+    it('a catalog view waits when the consent has just run out', async () => {
+        storeAnswer('accepted', 364)
+        sessionStorage.setItem('catalog:viewed:doc-1', '1')
+        const page = await openPage()
+        page.initAnalytics()
+        vi.setSystemTime(NOW.getTime() + DAY_MS)
+        page.recordView('doc-1')
+        await answerRegion('US')
+        expect(viewRequests()).toBe(0)
+    })
+
     it.each(['here', 'other tab'])('accepting again (%s) lifts the flag before a new config with the current page', async (where) => {
         storeAnswer('accepted', 1)
         const page = await openPage()

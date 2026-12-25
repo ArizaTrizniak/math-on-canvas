@@ -49,7 +49,7 @@ consentManager.subscribe((state) => {
 })
 
 export function writePendingAuthSession(trigger: AuthModalTrigger): void {
-    const state = consentManager.getState()
+    const state = consentManager.check()
     heldTrigger = state === 'resolving' ? trigger : null
     if (state === 'granted') writeStorage(TRIGGER_KEY, trigger)
     removeStorage(ACTION_KEY)

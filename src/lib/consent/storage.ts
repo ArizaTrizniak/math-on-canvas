@@ -37,11 +37,12 @@ function parseConsent(raw: string | null): StoredConsent | null {
     }
 }
 
-export function readConsent(): StoredConsent | null {
+/** `null` means there is no answer; `undefined` means the storage could not be read. */
+export function readConsent(): StoredConsent | null | undefined {
     try {
         return parseConsent(localStorage.getItem(CONSENT_STORAGE_KEY))
     } catch {
-        return null
+        return undefined
     }
 }
 

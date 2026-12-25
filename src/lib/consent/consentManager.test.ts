@@ -224,6 +224,14 @@ describe('answers', () => {
         }
     })
 
+    it('a refusal already stored by another tab wins over the region answer that comes before its storage event', async () => {
+        const region = holdRegion()
+        const { states } = openPage()
+        store('rejected', new Date().toISOString())
+        await region.give(answerUS())
+        expect(states).toEqual(['denied'])
+    })
+
     it('a US visitor refuses: no region lookup follows, GA4 stays off', async () => {
         const { manager } = openPage()
         await settle()
@@ -314,6 +322,22 @@ describe('the storage does not take the answer', () => {
         vi.setSystemTime(NOW.getTime() + 1000)
         store('accepted', new Date().toISOString())
         tellOtherTabs()
+        expect(manager.getState()).toBe('granted')
+    })
+
+    it('a known refusal holds while the storage cannot be read, and ends when the record is really gone', async () => {
+        store('rejected', daysAgo(1))
+        const { manager } = openPage()
+        const blocked = vi.spyOn(MemoryStorage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
+        document.dispatchEvent(new Event('visibilitychange'))
+        await settle()
+        expect(manager.getState()).toBe('denied')
+        expect(fetchMock).not.toHaveBeenCalled()
+
+        blocked.mockRestore()
+        localStorage.clear()
+        document.dispatchEvent(new Event('visibilitychange'))
+        await settle()
         expect(manager.getState()).toBe('granted')
     })
 

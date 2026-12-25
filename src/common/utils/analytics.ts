@@ -73,7 +73,7 @@ const pageLocation = (pathname: string) => window.location.origin + pathname
 export const syncInternalFromRole = (role: string | undefined): void => {
     if (role !== 'admin') return
     markInternal()
-    if (consentManager.getState() === 'granted') {
+    if (consentManager.check() === 'granted') {
         ReactGA.gtag('set', { traffic_type: 'internal' })
         ReactGA.gtag('set', 'user_properties', { internal: true })
     }
@@ -178,7 +178,7 @@ export const trackPageView = (pathname: string) => {
 
 const drainGtag = (timeoutMs: number): Promise<void> => {
     const measurementId = getMeasurementId()
-    if (consentManager.getState() !== 'granted' || !measurementId) return Promise.resolve()
+    if (consentManager.check() !== 'granted' || !measurementId) return Promise.resolve()
     return new Promise((resolve) => {
         const timer = setTimeout(resolve, timeoutMs)
         ReactGA.gtag('get', measurementId, 'client_id', () => {
@@ -195,7 +195,7 @@ const drainGtag = (timeoutMs: number): Promise<void> => {
  * within the same `timeoutMs`.
  */
 export const flushAnalytics = (timeoutMs = 1000): Promise<void> => {
-    if (consentManager.getState() !== 'resolving') return drainGtag(timeoutMs)
+    if (consentManager.check() !== 'resolving') return drainGtag(timeoutMs)
     const deadline = Date.now() + timeoutMs
     return new Promise((resolve) => {
         const timer = setTimeout(resolve, timeoutMs)
