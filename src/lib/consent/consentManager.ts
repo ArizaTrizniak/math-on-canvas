@@ -6,6 +6,7 @@ import {
     acceptedTimeLeft,
     latestConsent,
     mayAskAgain,
+    parseConsent,
     readConsent,
     removeConsent,
     saveConsent,
@@ -31,7 +32,7 @@ export function createConsentManager() {
 
     /** The answer of this page that storage did not take. */
     let unsavedAnswer: StoredConsent | null = null
-    /** The last answer read from storage: it stays in force while the storage cannot be read. */
+    /** The last stored answer this page knows of: it stays in force while the storage cannot be read. */
     let storedAnswer: StoredConsent | null = null
     /** What the current region lookup (running or answered) is about; null while a stored answer decides. */
     let lookupReason: string | null = null
@@ -58,7 +59,7 @@ export function createConsentManager() {
         if (answer !== unsavedAnswer) unsavedAnswer = null
         if (answer?.status !== 'accepted' || acceptedTimeLeft(answer) > 0) return answer
         unsavedAnswer = null
-        removeConsent()
+        if (read !== undefined) removeConsent() // unread, the record may already be a newer refusal
         return null
     }
 
@@ -108,8 +109,10 @@ export function createConsentManager() {
     }
 
     function listenToOtherTabs(): void {
-        window.addEventListener('storage', ({ key }) => {
-            if (key === CONSENT_STORAGE_KEY || key === null) evaluate()
+        window.addEventListener('storage', ({ key, newValue }) => {
+            if (key !== CONSENT_STORAGE_KEY && key !== null) return
+            storedAnswer = parseConsent(newValue)
+            evaluate()
         })
         try {
             refusals = new BroadcastChannel(REFUSAL_CHANNEL)
@@ -127,6 +130,7 @@ export function createConsentManager() {
         const consent = { status, updatedAt: new Date().toISOString(), version: CONSENT_POLICY_VERSION }
         if (status === 'rejected') answerDecides('denied') // GA4 stops before anything that can fail
         const saved = saveConsent(consent)
+        if (saved) storedAnswer = consent
         unsavedAnswer = saved ? null : consent
         if (!saved && status === 'rejected') refusals?.postMessage(consent)
         evaluate()

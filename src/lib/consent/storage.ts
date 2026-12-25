@@ -21,7 +21,7 @@ export interface StoredConsent {
 
 const answeredAt = (consent: StoredConsent): number => Date.parse(consent.updatedAt)
 
-function parseConsent(raw: string | null): StoredConsent | null {
+export function parseConsent(raw: string | null): StoredConsent | null {
     if (!raw) return null
     try {
         const { status, updatedAt, version } = (JSON.parse(raw) ?? {}) as Partial<StoredConsent>

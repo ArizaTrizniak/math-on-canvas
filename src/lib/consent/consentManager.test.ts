@@ -15,7 +15,9 @@ const store = (status: 'accepted' | 'rejected', updatedAt: string, version = CON
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify({ status, updatedAt, version }))
 const stored = () => JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY) ?? 'null')
 const tellOtherTabs = (key: string | null = CONSENT_STORAGE_KEY) =>
-    window.dispatchEvent(Object.assign(new Event('storage'), { key }))
+    window.dispatchEvent(Object.assign(new Event('storage'), {
+        key, newValue: key === null ? null : localStorage.getItem(key),
+    }))
 const settle = () => vi.advanceTimersByTimeAsync(0)
 
 const browserZone = (timeZone: string | undefined) =>
@@ -339,6 +341,33 @@ describe('the storage does not take the answer', () => {
         document.dispatchEvent(new Event('visibilitychange'))
         await settle()
         expect(manager.getState()).toBe('granted')
+    })
+
+    it.each(['here', 'other tab'])('a refusal (%s) replaces a known acceptance although the storage cannot be read, and is not deleted', async (where) => {
+        store('accepted', daysAgo(364))
+        const { manager } = openPage()
+        const refusal = JSON.stringify({ status: 'rejected', updatedAt: new Date().toISOString(), version: CONSENT_POLICY_VERSION })
+        const blocked = vi.spyOn(MemoryStorage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
+        if (where === 'here') {
+            manager.reject()
+        } else {
+            localStorage.setItem(CONSENT_STORAGE_KEY, refusal)
+            window.dispatchEvent(Object.assign(new Event('storage'), { key: CONSENT_STORAGE_KEY, newValue: refusal }))
+        }
+        await vi.advanceTimersByTimeAsync(2 * DAY_MS)
+        expect(manager.check()).toBe('denied')
+        blocked.mockRestore()
+        expect(stored().status).toBe('rejected')
+    })
+
+    it('an acceptance that runs out while the storage cannot be read does not delete a newer refusal', async () => {
+        store('accepted', daysAgo(364))
+        const { manager } = openPage()
+        const blocked = vi.spyOn(MemoryStorage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
+        store('rejected', new Date().toISOString())
+        await vi.advanceTimersByTimeAsync(DAY_MS)
+        blocked.mockRestore()
+        expect(manager.check()).toBe('denied')
     })
 
     it('blocked storage: the choice lives in this page', async () => {
