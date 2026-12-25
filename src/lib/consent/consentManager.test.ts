@@ -149,7 +149,6 @@ describe('stored answers', () => {
         fetchMock.mockImplementation(async () => answerEU())
         const { manager, states } = openPage()
         expect(manager.getState()).toBe('resolving')
-        expect(stored()).toBeNull()
         await settle()
         expect(states).toEqual(['awaiting'])
     })
@@ -393,6 +392,17 @@ describe('the storage does not take the answer', () => {
         expect(manager.check()).toBe('denied')
     })
 
+    it.each([2, 60])('a refusal holds in both tabs when the clock was set back %i minutes after the acceptance', async (minutes) => {
+        store('accepted', NOW.toISOString())
+        const [here, there] = [openPage(), openPage()]
+        fillStorage()
+        vi.spyOn(MemoryStorage.prototype, 'removeItem').mockImplementation(() => { throw new Error('blocked') })
+        vi.setSystemTime(NOW.getTime() - minutes * 60_000)
+        expect(here.manager.reject()).toEqual({ saved: false })
+        await settle()
+        expect([here.manager.check(), there.manager.check()]).toEqual(['denied', 'denied'])
+    })
+
     it('blocked storage: the choice lives in this page', async () => {
         vi.stubGlobal('localStorage', undefined)
         fetchMock.mockImplementation(async () => answerEU())
@@ -422,14 +432,26 @@ describe('the end of an acceptance on an open page', () => {
         expect(manager.getState()).toBe('granted')
     })
 
-    it('does so once even when the old record cannot be removed', async () => {
-        vi.spyOn(MemoryStorage.prototype, 'removeItem').mockImplementation(() => { throw new Error('blocked') })
+    it('does so once although the old record stays', async () => {
         store('accepted', daysAgo(366))
         const { manager } = openPage()
         await settle()
         await vi.advanceTimersByTimeAsync(2 * DAY_MS)
         expect(manager.check()).toBe('granted')
         expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
+    it('a refusal that another tab stores while this one handles the old acceptance is kept', async () => {
+        store('accepted', daysAgo(366))
+        const old = localStorage.getItem(CONSENT_STORAGE_KEY)
+        vi.spyOn(MemoryStorage.prototype, 'getItem').mockImplementationOnce(() => {
+            store('rejected', new Date().toISOString())
+            return old
+        })
+        const { manager } = openPage()
+        await settle()
+        expect(manager.getState()).toBe('denied')
+        expect(stored().status).toBe('rejected')
     })
 
     it('an acceptance renewed in another tab moves the end', async () => {

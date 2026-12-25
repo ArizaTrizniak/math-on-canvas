@@ -1,14 +1,13 @@
 import { isConsentRequiredHere } from './regionCheck'
 import {
-    CONSENT_POLICY_VERSION,
     CONSENT_STORAGE_KEY,
     DAY_MS,
     acceptedTimeLeft,
     latestConsent,
     mayAskAgain,
+    newConsent,
     parseConsent,
     readConsent,
-    removeConsent,
     saveConsent,
     type StoredConsent,
 } from './storage'
@@ -51,16 +50,16 @@ export function createConsentManager() {
         return () => { listeners.delete(listener) }
     }
 
-    /** The answer in force. An acceptance that has run out is dropped here and counts as no answer. */
+    /**
+     * The answer in force. An acceptance that has run out counts as no answer, but its record stays:
+     * by the time of the removal another tab may have stored a refusal in its place.
+     */
     function currentAnswer(): StoredConsent | null {
         const read = readConsent()
         if (read !== undefined) storedAnswer = read
         const answer = latestConsent(unsavedAnswer, storedAnswer)
         if (answer !== unsavedAnswer) unsavedAnswer = null
-        if (answer?.status !== 'accepted' || acceptedTimeLeft(answer) > 0) return answer
-        unsavedAnswer = null
-        if (read !== undefined) removeConsent() // unread, the record may already be a newer refusal
-        return null
+        return answer
     }
 
     function answerDecides(next: 'granted' | 'denied'): void {
@@ -136,8 +135,8 @@ export function createConsentManager() {
 
     function answer(status: StoredConsent['status']): { saved: boolean } {
         if (!started || state === 'unavailable') return { saved: false }
-        const consent = { status, updatedAt: new Date().toISOString(), version: CONSENT_POLICY_VERSION }
         if (status === 'rejected') answerDecides('denied') // GA4 stops before anything that can fail
+        const consent = newConsent(status, currentAnswer())
         const saved = saveConsent(consent)
         if (saved) storedAnswer = consent
         unsavedAnswer = saved ? null : consent

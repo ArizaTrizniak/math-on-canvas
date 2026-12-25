@@ -46,11 +46,11 @@ export function readConsent(): StoredConsent | null | undefined {
     }
 }
 
-export function removeConsent(): void {
+function removeConsent(): void {
     try {
         localStorage.removeItem(CONSENT_STORAGE_KEY)
     } catch {
-        // storage blocked: the caller remembers what it has handled
+        // storage blocked: the caller keeps the answer in memory
     }
 }
 
@@ -86,8 +86,21 @@ export function mayAskAgain(rejection: StoredConsent, now = Date.now()): boolean
     return now - answeredAt(rejection) >= REJECTED_FOR_MS
 }
 
-/** The later of two answers; a refusal wins a tie. */
-export function latestConsent(a: StoredConsent | null, b: StoredConsent | null): StoredConsent | null {
+/**
+ * A refusal is never dated before the acceptance it ends: the clock may have been set back in between,
+ * and tabs that still know the acceptance compare the dates.
+ */
+export function newConsent(status: StoredConsent['status'], replaced: StoredConsent | null): StoredConsent {
+    const notBefore = status === 'rejected' && replaced?.status === 'accepted' ? answeredAt(replaced) : 0
+    return { status, updatedAt: new Date(Math.max(Date.now(), notBefore)).toISOString(), version: CONSENT_POLICY_VERSION }
+}
+
+const inForce = (consent: StoredConsent | null): StoredConsent | null =>
+    consent?.status === 'accepted' && acceptedTimeLeft(consent) <= 0 ? null : consent
+
+/** The later of two answers in force; a refusal wins a tie. */
+export function latestConsent(first: StoredConsent | null, second: StoredConsent | null): StoredConsent | null {
+    const [a, b] = [inForce(first), inForce(second)]
     if (!a || !b) return a ?? b
     if (answeredAt(a) === answeredAt(b)) return a.status === 'rejected' ? a : b
     return answeredAt(a) > answeredAt(b) ? a : b
