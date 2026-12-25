@@ -108,11 +108,19 @@ export function createConsentManager() {
         return state
     }
 
+    /**
+     * Matters only while the storage cannot be read. Events may be late: a newer answer stays,
+     * and a removal ends an acceptance but never a refusal.
+     */
+    function answerAfterEvent(told: StoredConsent | null): StoredConsent | null {
+        if (told) return latestConsent(storedAnswer, told)
+        return storedAnswer?.status === 'rejected' ? storedAnswer : null
+    }
+
     function listenToOtherTabs(): void {
         window.addEventListener('storage', ({ key, newValue }) => {
             if (key !== CONSENT_STORAGE_KEY && key !== null) return
-            // Matters only while the storage cannot be read. Events may be late, so the newer answer stays.
-            storedAnswer = latestConsent(storedAnswer, parseConsent(newValue))
+            storedAnswer = answerAfterEvent(parseConsent(newValue))
             evaluate()
         })
         try {

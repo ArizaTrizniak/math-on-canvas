@@ -373,6 +373,16 @@ describe('the storage does not take the answer', () => {
         expect(manager.getState()).toBe('denied')
     })
 
+    it.each([CONSENT_STORAGE_KEY, null])('a removed acceptance (key %j) ends although the storage cannot be read', async (key) => {
+        store('accepted', daysAgo(1))
+        fetchMock.mockImplementation(async () => answerEU())
+        const { states } = openPage()
+        vi.spyOn(MemoryStorage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
+        window.dispatchEvent(Object.assign(new Event('storage'), { key, newValue: null }))
+        await settle()
+        expect(states).toEqual(['granted', 'resolving', 'awaiting'])
+    })
+
     it('an acceptance that runs out while the storage cannot be read does not delete a newer refusal', async () => {
         store('accepted', daysAgo(364))
         const { manager } = openPage()
