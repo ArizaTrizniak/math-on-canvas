@@ -360,6 +360,19 @@ describe('the storage does not take the answer', () => {
         expect(stored().status).toBe('rejected')
     })
 
+    it.each(['acceptance', 'removal'])('a late event about an older %s does not undo a refusal while the storage cannot be read', async (what) => {
+        const older = JSON.stringify({ status: 'accepted', updatedAt: daysAgo(1), version: CONSENT_POLICY_VERSION })
+        const { manager } = openPage()
+        await settle()
+        vi.spyOn(MemoryStorage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
+        expect(manager.reject()).toEqual({ saved: true })
+        window.dispatchEvent(Object.assign(new Event('storage'), {
+            key: CONSENT_STORAGE_KEY, newValue: what === 'removal' ? null : older,
+        }))
+        await settle()
+        expect(manager.getState()).toBe('denied')
+    })
+
     it('an acceptance that runs out while the storage cannot be read does not delete a newer refusal', async () => {
         store('accepted', daysAgo(364))
         const { manager } = openPage()

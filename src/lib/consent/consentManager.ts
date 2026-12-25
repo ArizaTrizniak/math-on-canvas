@@ -111,7 +111,8 @@ export function createConsentManager() {
     function listenToOtherTabs(): void {
         window.addEventListener('storage', ({ key, newValue }) => {
             if (key !== CONSENT_STORAGE_KEY && key !== null) return
-            storedAnswer = parseConsent(newValue)
+            // Matters only while the storage cannot be read. Events may be late, so the newer answer stays.
+            storedAnswer = latestConsent(storedAnswer, parseConsent(newValue))
             evaluate()
         })
         try {
