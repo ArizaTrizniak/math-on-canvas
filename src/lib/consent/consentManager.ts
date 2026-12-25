@@ -50,14 +50,18 @@ export function createConsentManager() {
         return () => { listeners.delete(listener) }
     }
 
+    function lastStoredAnswer(): StoredConsent | null {
+        const read = readConsent()
+        if (read !== undefined) storedAnswer = read
+        return storedAnswer
+    }
+
     /**
      * The answer in force. An acceptance that has run out counts as no answer, but its record stays:
      * by the time of the removal another tab may have stored a refusal in its place.
      */
     function currentAnswer(): StoredConsent | null {
-        const read = readConsent()
-        if (read !== undefined) storedAnswer = read
-        const answer = latestConsent(unsavedAnswer, storedAnswer)
+        const answer = latestConsent(unsavedAnswer, lastStoredAnswer())
         if (answer !== unsavedAnswer) unsavedAnswer = null
         return answer
     }
@@ -136,7 +140,7 @@ export function createConsentManager() {
     function answer(status: StoredConsent['status']): { saved: boolean } {
         if (!started || state === 'unavailable') return { saved: false }
         if (status === 'rejected') answerDecides('denied') // GA4 stops before anything that can fail
-        const consent = newConsent(status, currentAnswer())
+        const consent = newConsent(status, lastStoredAnswer())
         const saved = saveConsent(consent)
         if (saved) storedAnswer = consent
         unsavedAnswer = saved ? null : consent

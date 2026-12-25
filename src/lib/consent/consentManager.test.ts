@@ -401,6 +401,8 @@ describe('the storage does not take the answer', () => {
         expect(here.manager.reject()).toEqual({ saved: false })
         await settle()
         expect([here.manager.check(), there.manager.check()]).toEqual(['denied', 'denied'])
+        vi.setSystemTime(NOW)
+        expect([here.manager.check(), there.manager.check()]).toEqual(['denied', 'denied'])
     })
 
     it('blocked storage: the choice lives in this page', async () => {

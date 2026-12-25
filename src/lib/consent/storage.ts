@@ -87,8 +87,8 @@ export function mayAskAgain(rejection: StoredConsent, now = Date.now()): boolean
 }
 
 /**
- * A refusal is never dated before the acceptance it ends: the clock may have been set back in between,
- * and tabs that still know the acceptance compare the dates.
+ * A refusal is never dated before the acceptance it ends: the clock may have been set back in between.
+ * Where the refusal cannot be stored, the acceptance stays in the storage and the dates are compared.
  */
 export function newConsent(status: StoredConsent['status'], replaced: StoredConsent | null): StoredConsent {
     const notBefore = status === 'rejected' && replaced?.status === 'accepted' ? answeredAt(replaced) : 0
