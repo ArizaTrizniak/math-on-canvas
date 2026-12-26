@@ -38,6 +38,7 @@ const stubBrowser = (locationOverrides: Partial<Location> = {}) => {
     vi.stubGlobal('window', { location })
     vi.stubGlobal('location', location)
     vi.stubGlobal('document', { referrer: '' })
+    vi.stubGlobal('navigator', { userAgent: '', maxTouchPoints: 0 })
 }
 
 describe('analytics', () => {
