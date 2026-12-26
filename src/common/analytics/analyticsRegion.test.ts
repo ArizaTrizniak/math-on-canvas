@@ -41,6 +41,7 @@ describe('getAnalyticsRegion', () => {
         ['an error status', async () => json(US, false)],
         ['a network error', async () => { throw new Error('network') }],
         ['invalid JSON', async () => ({ ok: true, json: async () => { throw new SyntaxError() } })],
+        ['an unknown country', async () => json({ allowed: null })],
         ['null', async () => json(null)],
         ['no zones', async () => json({ allowed: true })],
         ['empty zones', async () => json({ allowed: true, blockedTimezones: [] })],

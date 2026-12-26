@@ -1,5 +1,5 @@
 import { AUTH_MODAL_TRIGGERS, type AuthModalTrigger } from '@/common/analytics/events'
-import { isAnalyticsRunning } from '@/common/utils/analytics'
+import { whenAnalyticsRuns } from '@/common/utils/analytics'
 
 /**
  * The trigger of the last sign-in prompt survives the Google redirect in sessionStorage.
@@ -40,7 +40,8 @@ function removeStorage(key: string): void {
 
 /** The trigger is only a parameter of the `login` / `sign_up` events, so without GA4 it is not stored. */
 export function writePendingAuthSession(trigger: AuthModalTrigger): void {
-    if (isAnalyticsRunning()) writeStorage(TRIGGER_KEY, trigger)
+    removeStorage(TRIGGER_KEY)
+    whenAnalyticsRuns(() => writeStorage(TRIGGER_KEY, trigger))
     removeStorage(ACTION_KEY)
 }
 

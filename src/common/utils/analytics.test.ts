@@ -45,6 +45,7 @@ describe('analytics', () => {
     beforeEach(() => {
         vi.resetModules()
         vi.clearAllMocks()
+        gtag.mockReset()
         getAnalyticsRegion.mockResolvedValue('allowed')
         process.env = {
             ...originalEnv,
@@ -160,19 +161,21 @@ describe('analytics', () => {
         it('keeps hits until the region is known, then sends them in order after the start', async () => {
             let answer: (region: string) => void = () => {}
             getAnalyticsRegion.mockReturnValue(new Promise((resolve) => { answer = resolve }))
-            const { initAnalytics, isAnalyticsRunning, trackAnalyticsEvent, trackPageView } = await import('./analytics')
+            const { initAnalytics, trackAnalyticsEvent, trackPageView, whenAnalyticsRuns } = await import('./analytics')
+            const writeRecord = vi.fn()
 
             const started = initAnalytics()
             trackPageView('/en')
             trackAnalyticsEvent('cta_click', { location: 'hero' })
+            whenAnalyticsRuns(writeRecord)
             await Promise.resolve()
             expect(initialize).not.toHaveBeenCalled()
             expect(gtag).not.toHaveBeenCalled()
-            expect(isAnalyticsRunning()).toBe(false)
+            expect(writeRecord).not.toHaveBeenCalled()
 
             answer('allowed')
             await expect(started).resolves.toBe(true)
-            expect(isAnalyticsRunning()).toBe(true)
+            expect(writeRecord).toHaveBeenCalledTimes(1)
             expect(gtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({ page_path: '/en' }))
             expect(event).toHaveBeenCalledTimes(1)
             expect(initialize.mock.invocationCallOrder[0]).toBeLessThan(event.mock.invocationCallOrder[0])
@@ -185,14 +188,16 @@ describe('analytics', () => {
                 get cookie() { return 'lang=de; _ga=GA1.1; _ga_867HQ2RZ7C=GS1' },
                 set cookie(value: string) { written.push(value) }
             })
-            const { initAnalytics, isAnalyticsRunning, trackAnalyticsEvent, trackPageView } = await import('./analytics')
+            const { initAnalytics, trackAnalyticsEvent, trackPageView, whenAnalyticsRuns } = await import('./analytics')
+            const writeRecord = vi.fn()
 
             trackPageView('/de')
+            whenAnalyticsRuns(writeRecord)
             await expect(initAnalytics()).resolves.toBe(false)
             trackAnalyticsEvent('cta_click')
+            whenAnalyticsRuns(writeRecord)
 
-            for (const call of [initialize, gtag, event, send]) expect(call).not.toHaveBeenCalled()
-            expect(isAnalyticsRunning()).toBe(false)
+            for (const call of [initialize, gtag, event, send, writeRecord]) expect(call).not.toHaveBeenCalled()
             expect(written).toEqual(['_ga', '_ga_867HQ2RZ7C'].map((name) => `${name}=; max-age=0; path=/; domain=.math-on-canvas.com`))
         })
 
@@ -263,9 +268,8 @@ describe('analytics', () => {
 
             let settled = false
             const done = flushAnalytics().then(() => { settled = true })
-            await Promise.resolve()
+            await vi.waitFor(() => expect(gtag).toHaveBeenCalledTimes(1))
 
-            expect(gtag).toHaveBeenCalledTimes(1)
             expect(gtag).toHaveBeenCalledWith('get', 'G-TEST123', 'client_id', expect.any(Function))
             expect(settled).toBe(false)
 
@@ -274,6 +278,19 @@ describe('analytics', () => {
             await done
             expect(settled).toBe(true)
             expect(gtag).not.toHaveBeenCalledWith('event', expect.anything(), expect.anything())
+        })
+
+        it('waits for the region first, so the hits held until then are sent', async () => {
+            let answer: (region: string) => void = () => {}
+            getAnalyticsRegion.mockReturnValue(new Promise((resolve) => { answer = resolve }))
+            const { flushAnalytics, trackAnalyticsEvent } = await import('./analytics')
+            trackAnalyticsEvent('cta_click')
+            gtag.mockImplementation((command, _id, _field, callback) => { if (command === 'get') callback('123.456') })
+
+            const done = flushAnalytics()
+            answer('allowed')
+            await done
+            expect(event).toHaveBeenCalledTimes(1)
         })
 
         it('resolves after the timeout when gtag never answers', async () => {

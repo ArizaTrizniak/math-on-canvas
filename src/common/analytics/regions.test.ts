@@ -46,8 +46,8 @@ describe('GET /api/analytics-region', () => {
         expect(await ask(country).json()).toEqual({ allowed: false })
     })
 
-    it.each([undefined, '', 'XX', 'ZZ', 'T1', 'USA'])('blocks GA4 in the unknown country %j', async (country) => {
-        expect(await ask(country).json()).toEqual({ allowed: false })
+    it.each([undefined, '', 'XX', 'ZZ', 'T1', 'USA'])('gives no answer for the unknown country %j', async (country) => {
+        expect(await ask(country).json()).toEqual({ allowed: null })
     })
 
     it.each(['US', 'us', 'CA', 'RU', 'TR', 'RS'])('gives %j the zones to compare in the browser', async (country) => {

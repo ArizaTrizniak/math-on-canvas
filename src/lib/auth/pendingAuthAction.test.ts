@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { clearPendingAuthSession, consumeLastAuthTrigger, writePendingAuthSession } from './pendingAuthAction'
 
 let analyticsRuns = true
-vi.mock('@/common/utils/analytics', () => ({ isAnalyticsRunning: () => analyticsRuns }))
+vi.mock('@/common/utils/analytics', () => ({ whenAnalyticsRuns: (action: () => void) => { if (analyticsRuns) action() } }))
 
 const createMemoryStorage = (): Storage => {
     const data = new Map<string, string>()
@@ -35,6 +35,7 @@ describe('pending auth session (shared with the editor on the same origin)', () 
     })
 
     it('stores no trigger where GA4 does not run', () => {
+        writePendingAuthSession('landing')
         analyticsRuns = false
         writePendingAuthSession('pricing')
 

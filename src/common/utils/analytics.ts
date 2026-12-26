@@ -55,19 +55,20 @@ const pageLocation = (pathname: string) => window.location.origin + pathname
 const canRunHere = (): boolean =>
     isProduction() && Boolean(getMeasurementId()) && isAllowedAnalyticsHostname(window.location.hostname)
 
-/** Hits sent before the region is known; null after that. */
+/** What waits until the region is known; null after that. */
 let waiting: (() => void)[] | null = []
 
-const sendWhenStarted = (send: () => void) => {
+/** Runs the action as soon as GA4 runs, never where it does not. Records for statistics are written only through it. */
+export const whenAnalyticsRuns = (action: () => void): void => {
     if (typeof window === 'undefined') return
-    if (waiting) waiting.push(send)
-    else if (initialized) send()
+    if (waiting) waiting.push(action)
+    else if (initialized) action()
 }
 
 export const syncInternalFromRole = (role: string | undefined): void => {
     if (role !== 'admin') return
     markInternal()
-    sendWhenStarted(() => {
+    whenAnalyticsRuns(() => {
         ReactGA.gtag('set', { traffic_type: 'internal' })
         ReactGA.gtag('set', 'user_properties', { internal: true })
     })
@@ -108,7 +109,7 @@ const start = async (): Promise<boolean> => {
     }
     const hits = waiting ?? []
     waiting = null
-    hits.forEach(sendWhenStarted)
+    hits.forEach(whenAnalyticsRuns)
     return initialized
 }
 
@@ -117,19 +118,16 @@ let started: Promise<boolean> | undefined
 /** Starts GA4 where it may run. Resolves with whether it runs; later calls return the same answer. */
 export const initAnalytics = (): Promise<boolean> => (started ??= start())
 
-/** Whether GA4 runs on this page. Without it no records for statistics are kept in the browser. */
-export const isAnalyticsRunning = (): boolean => initialized
-
 export const trackAnalyticsEvent = (
     eventName: string,
     params?: Record<string, unknown>
 ) => {
-    sendWhenStarted(() => ReactGA.event(eventName, params))
+    whenAnalyticsRuns(() => ReactGA.event(eventName, params))
 }
 
 /** Sends page_view for a pathname. The query is never sent (see startGa4). */
 export const trackPageView = (pathname: string) => {
-    sendWhenStarted(() => {
+    whenAnalyticsRuns(() => {
         const location = pageLocation(pathname)
         // Later events in this page inherit page_location from `set`, not from the URL bar.
         ReactGA.gtag('set', { page_location: location })
@@ -138,18 +136,14 @@ export const trackPageView = (pathname: string) => {
 }
 
 /**
- * Resolves once gtag has processed everything queued before the call (or after `timeoutMs`).
+ * Resolves once the region is known and gtag has processed everything queued before the call (or after `timeoutMs`).
  * Uses a `get` command, which creates no hit: call it before a full-page navigation so the
  * events sent just before it are not lost.
  */
 export const flushAnalytics = (timeoutMs = 1000): Promise<void> => {
-    const measurementId = getMeasurementId()
-    if (!initialized || !measurementId) return Promise.resolve()
-    return new Promise((resolve) => {
-        const timer = setTimeout(resolve, timeoutMs)
-        ReactGA.gtag('get', measurementId, 'client_id', () => {
-            clearTimeout(timer)
-            resolve()
-        })
+    const timeout = new Promise<void>((resolve) => { setTimeout(resolve, timeoutMs) })
+    const processed = initAnalytics().then((running) => {
+        if (running) return new Promise<void>((resolve) => { ReactGA.gtag('get', getMeasurementId(), 'client_id', resolve) })
     })
+    return Promise.race([processed, timeout])
 }

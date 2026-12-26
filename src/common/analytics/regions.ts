@@ -43,8 +43,8 @@ export const NO_ANALYTICS_TIMEZONES: readonly string[] = [
     'Portugal', 'CET', 'MET', 'WET', 'EET',
 ]
 
-/** In a missing or unknown country GA4 does not run. */
-export function isAnalyticsAllowedInCountry(header: string | null): boolean {
+/** Null in a missing or unknown country: GA4 does not run, and nothing proves that the visitor is in the list. */
+export function isAnalyticsAllowedInCountry(header: string | null): boolean | null {
     const country = header?.trim().toUpperCase() ?? ''
-    return ISO_COUNTRIES.has(country) && !NO_ANALYTICS_COUNTRIES.has(country)
+    return ISO_COUNTRIES.has(country) ? !NO_ANALYTICS_COUNTRIES.has(country) : null
 }
