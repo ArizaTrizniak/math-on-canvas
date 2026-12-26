@@ -9,6 +9,8 @@
     "signIn": "Anmelden",
     "error": "Ihre Käufe konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
+    "otherAccount": "Sie sind jetzt mit einem anderen Konto angemeldet.",
+    "reload": "Seite neu laden",
     "empty": "Noch keine Käufe.",
     "pricingLink": "Preise ansehen",
     "products": {
@@ -34,7 +36,7 @@
     },
     "refund": {
         "heading": "Erstattung und Fragen",
-        "terms": "Wir erstatten innerhalb von 14 Tagen den vollen Preis, wenn Sie höchstens 5 KI-Aktionen aus dem Paket genutzt haben.",
-        "how": "Schreiben Sie an {{email}} von der Adresse Ihres Kontos und nennen Sie die Kaufnummer."
+        "terms": "Wir erstatten den vollen Preis, wenn Sie innerhalb von 14 Tagen nach dem Kauf danach fragen und höchstens 5 KI-Aktionen aus diesem Paket genutzt haben.",
+        "how": "Schreiben Sie an {{email}} von der Adresse Ihres Kontos. Mit der Kaufnummer finden wir die Zahlung schneller."
     }
 }

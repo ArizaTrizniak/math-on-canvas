@@ -9,6 +9,8 @@
     "signIn": "Sign in",
     "error": "Could not load your purchases.",
     "retry": "Try again",
+    "otherAccount": "You are now signed in to another account.",
+    "reload": "Reload the page",
     "empty": "No purchases yet.",
     "pricingLink": "See pricing",
     "products": {
@@ -34,7 +36,7 @@
     },
     "refund": {
         "heading": "Refunds and questions",
-        "terms": "We refund the full price within 14 days if you have used no more than 5 AI actions from the pack.",
-        "how": "Email {{email}} from the address of your account and include the purchase number."
+        "terms": "We refund the full price if you ask within 14 days of the purchase and have used no more than 5 AI actions from that pack.",
+        "how": "Email {{email}} from the address of your account. The purchase number helps us find the payment faster."
     }
 }

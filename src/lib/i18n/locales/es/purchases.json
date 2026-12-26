@@ -9,6 +9,8 @@
     "signIn": "Iniciar sesión",
     "error": "No se pudieron cargar tus compras.",
     "retry": "Intentar de nuevo",
+    "otherAccount": "Ahora has iniciado sesión con otra cuenta.",
+    "reload": "Recargar la página",
     "empty": "Todavía no hay compras.",
     "pricingLink": "Ver precios",
     "products": {
@@ -34,7 +36,7 @@
     },
     "refund": {
         "heading": "Reembolsos y preguntas",
-        "terms": "Reembolsamos el precio completo en un plazo de 14 días si no has usado más de 5 acciones de IA del paquete.",
-        "how": "Escribe a {{email}} desde la dirección de tu cuenta e indica el número de compra."
+        "terms": "Reembolsamos el precio completo si lo pides en los 14 días posteriores a la compra y no has usado más de 5 acciones de IA de ese paquete.",
+        "how": "Escribe a {{email}} desde la dirección de tu cuenta. Con el número de compra encontramos el pago más rápido."
     }
 }

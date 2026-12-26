@@ -15,7 +15,7 @@ interface PurchaseListProps {
 /** The result of one request; it counts only while the same user is signed in. */
 interface Loaded {
     user: object
-    purchases: Purchase[] | 'error'
+    purchases: Purchase[] | 'error' | 'otherAccount'
 }
 
 export function PurchaseList({ lang, texts }: PurchaseListProps) {
@@ -29,7 +29,11 @@ export function PurchaseList({ lang, texts }: PurchaseListProps) {
         const finish = (purchases: Loaded['purchases']) => {
             if (!stale) setLoaded({ user, purchases })
         }
-        fetchPurchases().then(finish, () => finish('error'))
+        fetchPurchases().then(
+            // Another tab may have signed in to another account: the cookies are shared, `user` is not.
+            ({ accountId, purchases }) => finish(accountId === user.userId ? purchases : 'otherAccount'),
+            () => finish('error'),
+        )
         return () => {
             stale = true
         }
@@ -62,6 +66,17 @@ export function PurchaseList({ lang, texts }: PurchaseListProps) {
                 <p>{texts.error}</p>
                 <button type="button" className="purchases__button" onClick={retry}>
                     {texts.retry}
+                </button>
+            </div>
+        )
+    }
+
+    if (purchases === 'otherAccount') {
+        return (
+            <div className="purchases__message" role="alert">
+                <p>{texts.otherAccount}</p>
+                <button type="button" className="purchases__button" onClick={() => window.location.reload()}>
+                    {texts.reload}
                 </button>
             </div>
         )

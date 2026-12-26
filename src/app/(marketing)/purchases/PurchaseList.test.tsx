@@ -19,14 +19,14 @@ const PACK: Purchase = {
     purchaseId: 'stripe:pi_1',
     sku: 'ai_pack_50',
     status: 'active',
-    purchasedAt: '2026-12-26T12:00:00Z',
+    purchasedAt: new Date(2026, 11, 26, 12).toISOString(),
     amount: { total: '5.41', tax: '0.41', currency: 'USD' },
 }
 
 const fetchMock = vi.fn()
 
-function answer(purchases: Purchase[]) {
-    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ purchases }), { status: 200 }))
+function answer(purchases: Purchase[], accountId = 'usr_1') {
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ accountId, purchases }), { status: 200 }))
 }
 
 describe('PurchaseList', () => {
@@ -140,6 +140,15 @@ describe('PurchaseList', () => {
         fetchMock.mockReturnValueOnce(new Promise(() => {}))
 
         expect(await render()).not.toContain('$5.41')
+    })
+
+    it('does not show the purchases of an account that another tab signed in to', async () => {
+        answer([PACK], 'usr_2')
+
+        const text = await render()
+
+        expect(text).toContain('You are now signed in to another account')
+        expect(text).not.toContain('$5.41')
     })
 
     it('loads again after an error', async () => {

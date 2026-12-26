@@ -106,3 +106,14 @@
 .purchases__number {
     overflow-wrap: anywhere;
 }
+
+@media (max-width: 480px) {
+    .purchases__details {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .purchases__details dd + dt {
+        margin-block-start: 8px;
+    }
+}

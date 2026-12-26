@@ -19,10 +19,15 @@ export interface Purchase {
     amount?: PurchaseAmount
 }
 
-/** Purchases of the signed-in account, the newest first. */
-export async function fetchPurchases(): Promise<Purchase[]> {
+export interface AccountPurchases {
+    accountId: string
+    /** The newest first. */
+    purchases: Purchase[]
+}
+
+/** Purchases of the account the browser is signed in to. */
+export async function fetchPurchases(): Promise<AccountPurchases> {
     const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL ?? ''}/billing/status`, { credentials: 'include' })
     if (!res.ok) throw new AuthNetworkError(`HTTP ${res.status}`)
-    const body = (await res.json()) as { purchases: Purchase[] }
-    return body.purchases
+    return (await res.json()) as AccountPurchases
 }
