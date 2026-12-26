@@ -1,5 +1,5 @@
 import ReactGA from 'react-ga4'
-import { isAnalyticsAllowedHere } from '@/common/analytics/analyticsRegion'
+import { getAnalyticsRegion } from '@/common/analytics/analyticsRegion'
 
 const STORAGE_KEY = 'moc_internal'
 
@@ -101,8 +101,10 @@ const start = async (): Promise<boolean> => {
     if (typeof window === 'undefined') return false
     readInternalFromQuery()
     if (canRunHere()) {
-        if (await isAnalyticsAllowedHere()) startGa4()
-        else removeGaCookies()
+        const region = await getAnalyticsRegion()
+        if (region === 'allowed') startGa4()
+        // Not after an error: a US visitor would come back to GA4 as a new user.
+        if (region === 'blocked') removeGaCookies()
     }
     const hits = waiting ?? []
     waiting = null

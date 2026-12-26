@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { isAnalyticsAllowedHere } from './analyticsRegion'
+import { getAnalyticsRegion } from './analyticsRegion'
 
 const fetchMock = vi.fn()
 const json = (body: unknown, ok = true) => ({ ok, json: async () => body })
@@ -16,19 +16,28 @@ afterEach(() => {
     vi.unstubAllGlobals()
 })
 
-describe('isAnalyticsAllowedHere', () => {
+describe('getAnalyticsRegion', () => {
     it('US address and a US time zone: allowed', async () => {
-        await expect(isAnalyticsAllowedHere()).resolves.toBe(true)
+        await expect(getAnalyticsRegion()).resolves.toBe('allowed')
         expect(fetchMock).toHaveBeenCalledWith('/api/analytics-region', expect.objectContaining({ cache: 'no-store' }))
     })
 
-    it.each(['Europe/Berlin', '', undefined])('US address and the browser zone %j: not allowed', async (zone) => {
+    it('a European address: blocked', async () => {
+        fetchMock.mockResolvedValue(json({ allowed: false }))
+        await expect(getAnalyticsRegion()).resolves.toBe('blocked')
+    })
+
+    it('US address and a European time zone: blocked', async () => {
+        browserZone('Europe/Berlin')
+        await expect(getAnalyticsRegion()).resolves.toBe('blocked')
+    })
+
+    it.each(['', undefined])('US address and the browser zone %j: unknown', async (zone) => {
         browserZone(zone)
-        await expect(isAnalyticsAllowedHere()).resolves.toBe(false)
+        await expect(getAnalyticsRegion()).resolves.toBe('unknown')
     })
 
     it.each([
-        ['a European address', async () => json({ allowed: false })],
         ['an error status', async () => json(US, false)],
         ['a network error', async () => { throw new Error('network') }],
         ['invalid JSON', async () => ({ ok: true, json: async () => { throw new SyntaxError() } })],
@@ -36,15 +45,15 @@ describe('isAnalyticsAllowedHere', () => {
         ['no zones', async () => json({ allowed: true })],
         ['empty zones', async () => json({ allowed: true, blockedTimezones: [] })],
         ['a string flag', async () => json({ ...US, allowed: 'true' })],
-    ])('%s: not allowed', async (_name, answer) => {
+    ])('%s: unknown', async (_name, answer) => {
         fetchMock.mockImplementation(answer)
-        await expect(isAnalyticsAllowedHere()).resolves.toBe(false)
+        await expect(getAnalyticsRegion()).resolves.toBe('unknown')
     })
 
-    it('no answer in 4 seconds: not allowed', async () => {
+    it('no answer in 4 seconds: unknown', async () => {
         const timeout = vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => AbortSignal.abort())
         fetchMock.mockImplementation(async (_url, { signal }: { signal: AbortSignal }) => { signal.throwIfAborted() })
-        await expect(isAnalyticsAllowedHere()).resolves.toBe(false)
+        await expect(getAnalyticsRegion()).resolves.toBe('unknown')
         expect(timeout).toHaveBeenCalledWith(4000)
         timeout.mockRestore()
     })

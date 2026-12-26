@@ -14,8 +14,8 @@ vi.mock('react-ga4', () => ({
     }
 }))
 
-const isAnalyticsAllowedHere = vi.fn()
-vi.mock('@/common/analytics/analyticsRegion', () => ({ isAnalyticsAllowedHere: () => isAnalyticsAllowedHere() }))
+const getAnalyticsRegion = vi.fn()
+vi.mock('@/common/analytics/analyticsRegion', () => ({ getAnalyticsRegion: () => getAnalyticsRegion() }))
 
 const createMemoryStorage = () => {
     const store = new Map<string, string>()
@@ -45,7 +45,7 @@ describe('analytics', () => {
     beforeEach(() => {
         vi.resetModules()
         vi.clearAllMocks()
-        isAnalyticsAllowedHere.mockResolvedValue(true)
+        getAnalyticsRegion.mockResolvedValue('allowed')
         process.env = {
             ...originalEnv,
             NODE_ENV: 'production',
@@ -101,7 +101,7 @@ describe('analytics', () => {
             expect(gtag).not.toHaveBeenCalled()
             expect(event).not.toHaveBeenCalled()
             expect(send).not.toHaveBeenCalled()
-            expect(isAnalyticsAllowedHere).not.toHaveBeenCalled()
+            expect(getAnalyticsRegion).not.toHaveBeenCalled()
         })
 
         it('does not initialize outside production NODE_ENV', async () => {
@@ -158,8 +158,8 @@ describe('analytics', () => {
 
     describe('region', () => {
         it('keeps hits until the region is known, then sends them in order after the start', async () => {
-            let answer: (allowed: boolean) => void = () => {}
-            isAnalyticsAllowedHere.mockReturnValue(new Promise((resolve) => { answer = resolve }))
+            let answer: (region: string) => void = () => {}
+            getAnalyticsRegion.mockReturnValue(new Promise((resolve) => { answer = resolve }))
             const { initAnalytics, isAnalyticsRunning, trackAnalyticsEvent, trackPageView } = await import('./analytics')
 
             const started = initAnalytics()
@@ -170,7 +170,7 @@ describe('analytics', () => {
             expect(gtag).not.toHaveBeenCalled()
             expect(isAnalyticsRunning()).toBe(false)
 
-            answer(true)
+            answer('allowed')
             await expect(started).resolves.toBe(true)
             expect(isAnalyticsRunning()).toBe(true)
             expect(gtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({ page_path: '/en' }))
@@ -179,7 +179,7 @@ describe('analytics', () => {
         })
 
         it('never starts GA4 in a blocked region and removes its old cookies', async () => {
-            isAnalyticsAllowedHere.mockResolvedValue(false)
+            getAnalyticsRegion.mockResolvedValue('blocked')
             const written: string[] = []
             vi.stubGlobal('document', {
                 get cookie() { return 'lang=de; _ga=GA1.1; _ga_867HQ2RZ7C=GS1' },
@@ -196,10 +196,21 @@ describe('analytics', () => {
             expect(written).toEqual(['_ga', '_ga_867HQ2RZ7C'].map((name) => `${name}=; max-age=0; path=/; domain=.math-on-canvas.com`))
         })
 
+        it('does not start GA4 in an unknown region, but keeps its cookies', async () => {
+            getAnalyticsRegion.mockResolvedValue('unknown')
+            const setCookie = vi.fn()
+            vi.stubGlobal('document', { get cookie() { return '_ga=GA1.1' }, set cookie(value: string) { setCookie(value) } })
+            const { initAnalytics } = await import('./analytics')
+
+            await expect(initAnalytics()).resolves.toBe(false)
+            expect(initialize).not.toHaveBeenCalled()
+            expect(setCookie).not.toHaveBeenCalled()
+        })
+
         it('asks for the region once, however many callers wait for it', async () => {
             const { initAnalytics } = await import('./analytics')
             await Promise.all([initAnalytics(), initAnalytics()])
-            expect(isAnalyticsAllowedHere).toHaveBeenCalledTimes(1)
+            expect(getAnalyticsRegion).toHaveBeenCalledTimes(1)
             expect(initialize).toHaveBeenCalledTimes(1)
         })
     })
