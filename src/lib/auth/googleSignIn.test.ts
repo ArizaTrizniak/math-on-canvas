@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { buildGoogleSignInUrl, startGoogleSignIn } from './googleSignIn'
 
+vi.mock('@/common/utils/analytics', () => ({ whenAnalyticsRuns: (action: () => void) => action() }))
+
 describe('buildGoogleSignInUrl', () => {
     it('points to /auth/login with the current page as redirect_uri', () => {
         const url = buildGoogleSignInUrl('https://auth.example.com', 'https://app.example.com', '/ru/catalog')

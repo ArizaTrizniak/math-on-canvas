@@ -133,8 +133,9 @@
             "lead": "Wir erheben nur die Daten, die für Konten, KI-Funktionen und Käufe nötig sind, und um Math on Canvas zu verbessern.",
             "sections": [
                 {
-                    "heading": "1. Welche Daten wir erheben",
+                    "heading": "1. Wer wir sind und welche Daten wir erheben",
                     "paragraphs": [
+                        "Math on Canvas wird von einem Einzelunternehmer (sole proprietor) in Illinois, USA, betrieben. Er ist für die in dieser Erklärung beschriebenen Daten verantwortlich. Kontakt: {{email}}.",
                         "Sie können den Editor als Gast ohne Konto nutzen. Wenn Sie sich registrieren oder anmelden (mit E-Mail und Passwort oder mit Google, über AWS Cognito), speichern wir Ihre Konto-ID, E-Mail-Adresse, Ihren Anzeigenamen, Ihre Rolle, die für Ihr Konto verfügbaren Funktionen und Ihr Guthaben an KI-Aktionen."
                     ]
                 },
@@ -162,7 +163,14 @@
                 {
                     "heading": "5. Cookies und Analytik",
                     "paragraphs": [
-                        "Wir verwenden notwendige Cookies für Ihre Anmeldung (HttpOnly-Authentifizierungs-Cookies) und Ihre Sprachauswahl. Auf www.math-on-canvas.com nutzen wir außerdem Google Analytics 4 für aggregierte Produktmetriken (Seitenaufrufe und Funktionsereignisse). Dokumentinhalte, Formeln, Kreuzworträtsel-Hinweise und E-Mail-Adressen werden niemals an die Analytik gesendet."
+                        "Wir verwenden notwendige Cookies für Ihre Anmeldung (HttpOnly-Authentifizierungs-Cookies) und Ihre Sprachauswahl.",
+                        "Auf www.math-on-canvas.com zeigt uns Google Analytics 4, welche Seiten und Funktionen genutzt werden. Google erhält eine zufällige Browser-ID, die Adressen der Seiten unserer Website, die Sie öffnen, Ihre Aktionen auf diesen Seiten, den Gerätetyp, den ungefähren Standort und die Adresse der Website, von der Sie zu uns gekommen sind. Dokumentinhalte, Formeln, Kreuzworträtsel-Hinweise und E-Mail-Adressen werden niemals an die Analytik gesendet. Google Analytics speichert Daten zu Ihren Aktionen und die Browser-ID bis zu 14 Monate nach Ihrem letzten Besuch. Danach löscht Google sie bei einer monatlichen Bereinigung. Zusammengefasste Statistiken bleiben erhalten. So verwendet Google diese Daten: https://www.google.com/policies/privacy/partners/",
+                        "Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz verwenden wir Google Analytics nicht und legen die unten genannten Einträge für die Statistik nicht an. Unser Server ermittelt das Land anhand Ihrer IP-Adresse und speichert es nicht. Ihr Browser prüft außerdem seine Zeitzone und sendet sie nicht an uns. Bei Verwendung eines VPN kann das Land falsch erkannt werden.",
+                        "Cookies und Einträge für die Statistik:"
+                    ],
+                    "bullets": [
+                        "_ga und _ga_867HQ2RZ7C: Cookies von Google Analytics 4 mit der zufälligen Browser-ID, Speicherdauer bis zu 2 Jahre (manche Browser löschen sie früher).",
+                        "moc_analytics_*, catalog:viewed:* und moc_last_auth_trigger: Sie verhindern, dass eine Aktion doppelt gezählt wird, und merken sich, wo das Anmeldefenster geöffnet wurde. Sie werden beim Schließen des Tabs gelöscht."
                     ]
                 },
                 {
@@ -174,7 +182,7 @@
                         "Amazon Web Services (AWS) für Anmeldung, KI-Verarbeitung (Amazon Bedrock), Kaufdatensätze und Backend-APIs.",
                         "Stripe für Zahlungen.",
                         "Vercel für Web-Hosting und Auslieferung.",
-                        "Google Analytics 4 für aggregierte Nutzungsanalysen ohne personenbezogene Daten."
+                        "Google (Google Analytics 4) für Nutzungsstatistiken, siehe Abschnitt 5."
                     ]
                 },
                 {

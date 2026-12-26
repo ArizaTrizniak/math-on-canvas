@@ -5,6 +5,7 @@ const syncInternalFromRole = vi.fn()
 vi.mock('@/common/analytics/track', () => ({ track: (...args: unknown[]) => track(...args) }))
 vi.mock('@/common/utils/analytics', () => ({
     syncInternalFromRole: (...args: unknown[]) => syncInternalFromRole(...args),
+    whenAnalyticsRuns: (action: () => void) => action(),
 }))
 
 import {

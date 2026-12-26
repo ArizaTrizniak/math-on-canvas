@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { clearPendingAuthSession, consumeLastAuthTrigger, writePendingAuthSession } from './pendingAuthAction'
 
+let analyticsRuns = true
+vi.mock('@/common/utils/analytics', () => ({ whenAnalyticsRuns: (action: () => void) => { if (analyticsRuns) action() } }))
+
 const createMemoryStorage = (): Storage => {
     const data = new Map<string, string>()
     return {
@@ -15,6 +18,7 @@ const createMemoryStorage = (): Storage => {
 
 describe('pending auth session (shared with the editor on the same origin)', () => {
     beforeEach(() => {
+        analyticsRuns = true
         vi.stubGlobal('sessionStorage', createMemoryStorage())
     })
 
@@ -28,6 +32,14 @@ describe('pending auth session (shared with the editor on the same origin)', () 
         expect(sessionStorage.getItem('moc_last_auth_trigger')).toBe('pricing')
         expect(consumeLastAuthTrigger()).toBe('pricing')
         expect(consumeLastAuthTrigger()).toBeNull()
+    })
+
+    it('stores no trigger where GA4 does not run', () => {
+        writePendingAuthSession('landing')
+        analyticsRuns = false
+        writePendingAuthSession('pricing')
+
+        expect(sessionStorage.length).toBe(0)
     })
 
     it('drops a pending action the editor left behind', () => {

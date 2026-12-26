@@ -9,7 +9,7 @@ export function AnalyticsInit() {
     const pathname = usePathname()
     const { user } = useAuthContext()
 
-    useEffect(() => { initAnalytics() }, [])
+    useEffect(() => { void initAnalytics() }, [])
 
     useEffect(() => {
         if (user?.role) {
