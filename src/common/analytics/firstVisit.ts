@@ -66,13 +66,16 @@ export const removeFirstVisit = (): void => {
     }
 }
 
+/** Billing answers 400 to a value of another type, and that would stop the payment. */
+const hasOnlyText = (source: object): boolean => Object.values(source).every((value) => typeof value === 'string')
+
 export const readFirstVisit = (): VisitSource | undefined => {
     try {
         const raw = localStorage.getItem(STORAGE_KEY)
         if (!raw) return undefined
         const { savedAt, ...source } = JSON.parse(raw) as VisitSource & { savedAt: number }
         const age = Date.now() - savedAt
-        if (age >= 0 && age < LIFETIME_MS) return source
+        if (age >= 0 && age < LIFETIME_MS && hasOnlyText(source)) return source
     } catch {
         // blocked storage or a broken record
     }

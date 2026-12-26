@@ -119,7 +119,8 @@ describe('first visit', () => {
         expect(readFirstVisit()).toMatchObject({ utmSource: 'newsletter' })
     })
 
-    it.each(['{broken', 'null', '{"utmSource":"x"}', '{"utmSource":"x","savedAt":99999999999999}'])(
+    it.each(['{broken', 'null', '{"utmSource":"x"}', '{"utmSource":"x","savedAt":99999999999999}',
+        `{"device":42,"savedAt":${Date.parse('2027-01-09T00:00:00Z')}}`])(
         'does not use the record %s', (raw) => {
             localStorage.setItem(KEY, raw)
             expect(readFirstVisit()).toBeUndefined()
