@@ -14,6 +14,9 @@ vi.mock('react-ga4', () => ({
     }
 }))
 
+const isAnalyticsAllowedHere = vi.fn()
+vi.mock('@/common/analytics/analyticsRegion', () => ({ isAnalyticsAllowedHere: () => isAnalyticsAllowedHere() }))
+
 const createMemoryStorage = () => {
     const store = new Map<string, string>()
     return {
@@ -42,6 +45,7 @@ describe('analytics', () => {
     beforeEach(() => {
         vi.resetModules()
         vi.clearAllMocks()
+        isAnalyticsAllowedHere.mockResolvedValue(true)
         process.env = {
             ...originalEnv,
             NODE_ENV: 'production',
@@ -89,7 +93,7 @@ describe('analytics', () => {
             stubBrowser({ hostname, origin: `https://${hostname}` })
             const { initAnalytics, trackAnalyticsEvent, trackPageView } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
             trackAnalyticsEvent('cta_click', { location: 'hero' })
             trackPageView('/en')
 
@@ -97,13 +101,14 @@ describe('analytics', () => {
             expect(gtag).not.toHaveBeenCalled()
             expect(event).not.toHaveBeenCalled()
             expect(send).not.toHaveBeenCalled()
+            expect(isAnalyticsAllowedHere).not.toHaveBeenCalled()
         })
 
         it('does not initialize outside production NODE_ENV', async () => {
             process.env = { ...process.env, NODE_ENV: 'development' }
             const { initAnalytics } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(initialize).not.toHaveBeenCalled()
         })
@@ -112,7 +117,7 @@ describe('analytics', () => {
             delete process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
             const { initAnalytics } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(initialize).not.toHaveBeenCalled()
         })
@@ -120,7 +125,7 @@ describe('analytics', () => {
         it('initializes on www.math-on-canvas.com and forwards events and pageviews', async () => {
             const { initAnalytics, trackAnalyticsEvent, trackPageView } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(initialize).toHaveBeenCalledWith('G-TEST123', {
                 gtagOptions: { send_page_view: false, page_location: 'https://www.math-on-canvas.com/en' }
@@ -142,7 +147,7 @@ describe('analytics', () => {
             stubBrowser({ hostname: 'math-on-canvas.com', origin: 'https://math-on-canvas.com' })
             const { initAnalytics } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(initialize).toHaveBeenCalledWith('G-TEST123', {
                 gtagOptions: { send_page_view: false, page_location: 'https://math-on-canvas.com/en' }
@@ -151,12 +156,60 @@ describe('analytics', () => {
         })
     })
 
+    describe('region', () => {
+        it('keeps hits until the region is known, then sends them in order after the start', async () => {
+            let answer: (allowed: boolean) => void = () => {}
+            isAnalyticsAllowedHere.mockReturnValue(new Promise((resolve) => { answer = resolve }))
+            const { initAnalytics, isAnalyticsRunning, trackAnalyticsEvent, trackPageView } = await import('./analytics')
+
+            const started = initAnalytics()
+            trackPageView('/en')
+            trackAnalyticsEvent('cta_click', { location: 'hero' })
+            await Promise.resolve()
+            expect(initialize).not.toHaveBeenCalled()
+            expect(gtag).not.toHaveBeenCalled()
+            expect(isAnalyticsRunning()).toBe(false)
+
+            answer(true)
+            await expect(started).resolves.toBe(true)
+            expect(isAnalyticsRunning()).toBe(true)
+            expect(gtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({ page_path: '/en' }))
+            expect(event).toHaveBeenCalledTimes(1)
+            expect(initialize.mock.invocationCallOrder[0]).toBeLessThan(event.mock.invocationCallOrder[0])
+        })
+
+        it('never starts GA4 in a blocked region and removes its old cookies', async () => {
+            isAnalyticsAllowedHere.mockResolvedValue(false)
+            const written: string[] = []
+            vi.stubGlobal('document', {
+                get cookie() { return 'lang=de; _ga=GA1.1; _ga_867HQ2RZ7C=GS1' },
+                set cookie(value: string) { written.push(value) }
+            })
+            const { initAnalytics, isAnalyticsRunning, trackAnalyticsEvent, trackPageView } = await import('./analytics')
+
+            trackPageView('/de')
+            await expect(initAnalytics()).resolves.toBe(false)
+            trackAnalyticsEvent('cta_click')
+
+            for (const call of [initialize, gtag, event, send]) expect(call).not.toHaveBeenCalled()
+            expect(isAnalyticsRunning()).toBe(false)
+            expect(written).toEqual(['_ga', '_ga_867HQ2RZ7C'].map((name) => `${name}=; max-age=0; path=/; domain=.math-on-canvas.com`))
+        })
+
+        it('asks for the region once, however many callers wait for it', async () => {
+            const { initAnalytics } = await import('./analytics')
+            await Promise.all([initAnalytics(), initAnalytics()])
+            expect(isAnalyticsAllowedHere).toHaveBeenCalledTimes(1)
+            expect(initialize).toHaveBeenCalledTimes(1)
+        })
+    })
+
     describe('page_view', () => {
         it('initAnalytics keeps auth markers and other query out of the config page_location and sends no page_view', async () => {
             stubBrowser({ search: '?auth_result=signup', href: 'https://www.math-on-canvas.com/en?auth_result=signup' })
             const { initAnalytics } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(initialize).toHaveBeenCalledWith('G-TEST123', {
                 gtagOptions: { send_page_view: false, page_location: 'https://www.math-on-canvas.com/en' }
@@ -167,7 +220,7 @@ describe('analytics', () => {
 
         it('trackPageView sets page_location before sending page_view with the pathname only', async () => {
             const { initAnalytics, trackPageView } = await import('./analytics')
-            initAnalytics()
+            await initAnalytics()
             gtag.mockClear()
 
             trackPageView('/en/catalog')
@@ -186,7 +239,7 @@ describe('analytics', () => {
         it('resolves immediately without calling gtag when tracking is off', async () => {
             process.env = { ...process.env, NODE_ENV: 'development' }
             const { initAnalytics, flushAnalytics } = await import('./analytics')
-            initAnalytics()
+            await initAnalytics()
 
             await expect(flushAnalytics()).resolves.toBeUndefined()
             expect(gtag).not.toHaveBeenCalled()
@@ -194,7 +247,7 @@ describe('analytics', () => {
 
         it('waits for gtag to answer a get command, which creates no hit', async () => {
             const { initAnalytics, flushAnalytics } = await import('./analytics')
-            initAnalytics()
+            await initAnalytics()
             gtag.mockClear()
 
             let settled = false
@@ -216,7 +269,7 @@ describe('analytics', () => {
             vi.useFakeTimers()
             try {
                 const { initAnalytics, flushAnalytics } = await import('./analytics')
-                initAnalytics()
+                await initAnalytics()
 
                 let settled = false
                 const done = flushAnalytics().then(() => { settled = true })
@@ -236,7 +289,7 @@ describe('analytics', () => {
             stubBrowser({ search: '?internal=1' })
             const { initAnalytics, isInternal } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(isInternal()).toBe(true)
             expect(localStorage.getItem('moc_internal')).toBe('1')
@@ -250,7 +303,7 @@ describe('analytics', () => {
             localStorage.setItem('moc_internal', '1')
             const { initAnalytics } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
 
             expect(initialize).toHaveBeenCalledWith('G-TEST123', {
                 gtagOptions: { traffic_type: 'internal', send_page_view: false, page_location: 'https://www.math-on-canvas.com/en' }
@@ -261,7 +314,7 @@ describe('analytics', () => {
         it('syncInternalFromRole("admin") persists flag and marks active session internal', async () => {
             const { initAnalytics, syncInternalFromRole, isInternal } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
             gtag.mockClear()
 
             syncInternalFromRole('admin')
@@ -275,7 +328,7 @@ describe('analytics', () => {
         it('syncInternalFromRole ignores non-admin roles', async () => {
             const { initAnalytics, syncInternalFromRole, isInternal } = await import('./analytics')
 
-            initAnalytics()
+            await initAnalytics()
             gtag.mockClear()
 
             syncInternalFromRole('free_user')
@@ -292,7 +345,7 @@ describe('analytics', () => {
             stubBrowser({ search: '?internal=1' })
             const { initAnalytics, isInternal, markInternal } = await import('./analytics')
 
-            expect(() => initAnalytics()).not.toThrow()
+            await expect(initAnalytics()).resolves.toBe(true)
             expect(() => markInternal()).not.toThrow()
             expect(isInternal()).toBe(false)
         })

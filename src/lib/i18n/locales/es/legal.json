@@ -162,7 +162,14 @@
                 {
                     "heading": "5. Cookies y analítica",
                     "paragraphs": [
-                        "Usamos cookies esenciales para mantener tu sesión iniciada (cookies HttpOnly de autenticación) y recordar tu idioma. En www.math-on-canvas.com también usamos Google Analytics 4 para métricas agregadas de producto (vistas de página y eventos del embudo). Nunca enviamos a analítica el contenido de documentos, fórmulas, pistas de crucigramas ni direcciones de correo."
+                        "Usamos cookies esenciales para mantener tu sesión iniciada (cookies HttpOnly de autenticación) y recordar tu idioma.",
+                        "En www.math-on-canvas.com, Google Analytics 4 nos muestra qué páginas y funciones se usan. Google recibe un identificador aleatorio del navegador, las direcciones de las páginas de nuestro sitio que abres, tus acciones en ellas, el tipo de dispositivo, la ubicación aproximada y la dirección del sitio desde el que llegaste. Nunca enviamos a analítica el contenido de documentos, fórmulas, pistas de crucigramas ni direcciones de correo. Cómo usa Google estos datos: https://www.google.com/policies/privacy/partners/",
+                        "En el Espacio Económico Europeo, el Reino Unido y Suiza no usamos Google Analytics ni guardamos los registros estadísticos indicados abajo. Nuestro servidor determina el país a partir de tu dirección IP y no lo guarda. Tu navegador también comprueba su zona horaria y no nos la envía. Si usas una VPN, el país puede detectarse mal.",
+                        "Cookies y registros para estadísticas:"
+                    ],
+                    "bullets": [
+                        "_ga y _ga_867HQ2RZ7C: cookies de Google Analytics 4 con el identificador aleatorio del navegador, se conservan hasta 2 años (algunos navegadores las borran antes).",
+                        "moc_analytics_*, catalog:viewed:* y moc_last_auth_trigger: evitan contar dos veces la misma acción y recuerdan desde dónde se abrió la ventana de inicio de sesión. Se borran al cerrar la pestaña."
                     ]
                 },
                 {
@@ -174,7 +181,7 @@
                         "Amazon Web Services (AWS) para la autenticación, el procesamiento de IA (Amazon Bedrock), los registros de compras y las API del backend.",
                         "Stripe para los pagos.",
                         "Vercel para alojamiento web y entrega de contenido.",
-                        "Google Analytics 4 para analítica de uso agregada sin datos personales."
+                        "Google (Google Analytics 4) para estadísticas de uso, ver la sección 5."
                     ]
                 },
                 {

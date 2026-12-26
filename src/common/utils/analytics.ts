@@ -1,4 +1,5 @@
 import ReactGA from 'react-ga4'
+import { isAnalyticsAllowedHere } from '@/common/analytics/analyticsRegion'
 
 const STORAGE_KEY = 'moc_internal'
 
@@ -49,38 +50,35 @@ export const readInternalFromQuery = (): void => {
     }
 }
 
-const canTrack = () => initialized && isProduction()
-
 const pageLocation = (pathname: string) => window.location.origin + pathname
+
+const canRunHere = (): boolean =>
+    isProduction() && Boolean(getMeasurementId()) && isAllowedAnalyticsHostname(window.location.hostname)
+
+/** Hits sent before the region is known; null after that. */
+let waiting: (() => void)[] | null = []
+
+const sendWhenStarted = (send: () => void) => {
+    if (typeof window === 'undefined') return
+    if (waiting) waiting.push(send)
+    else if (initialized) send()
+}
 
 export const syncInternalFromRole = (role: string | undefined): void => {
     if (role !== 'admin') return
     markInternal()
-    if (canTrack()) {
+    sendWhenStarted(() => {
         ReactGA.gtag('set', { traffic_type: 'internal' })
         ReactGA.gtag('set', 'user_properties', { internal: true })
-    }
+    })
 }
 
-export const initAnalytics = () => {
-    if (typeof window === 'undefined') return
-    readInternalFromQuery()
-
-    const measurementId = getMeasurementId()
-    if (
-        initialized ||
-        !isProduction() ||
-        !measurementId ||
-        !isAllowedAnalyticsHostname(window.location.hostname)
-    ) {
-        return
-    }
-
+const startGa4 = () => {
     const internal = isInternal()
     // gtag `config` sends its own page_view unless told not to; the first page_view comes from
     // AnalyticsInit instead. page_location never carries the query, so one-shot markers like
     // ?auth_result / ?auth_error never reach GA4 (BL-0009).
-    ReactGA.initialize(measurementId, {
+    ReactGA.initialize(getMeasurementId()!, {
         gtagOptions: {
             ...(internal ? { traffic_type: 'internal' } : {}),
             send_page_view: false,
@@ -88,25 +86,53 @@ export const initAnalytics = () => {
         }
     })
     ReactGA.gtag('set', 'user_properties', { internal })
-
     initialized = true
 }
+
+/** European visitors who came before 0.11.0 still have the GA4 cookies. */
+const removeGaCookies = () => {
+    for (const cookie of document.cookie.split(';')) {
+        const name = cookie.split('=')[0].trim()
+        if (name.startsWith('_ga')) document.cookie = `${name}=; max-age=0; path=/; domain=.math-on-canvas.com`
+    }
+}
+
+const start = async (): Promise<boolean> => {
+    if (typeof window === 'undefined') return false
+    readInternalFromQuery()
+    if (canRunHere()) {
+        if (await isAnalyticsAllowedHere()) startGa4()
+        else removeGaCookies()
+    }
+    const hits = waiting ?? []
+    waiting = null
+    hits.forEach(sendWhenStarted)
+    return initialized
+}
+
+let started: Promise<boolean> | undefined
+
+/** Starts GA4 where it may run. Resolves with whether it runs; later calls return the same answer. */
+export const initAnalytics = (): Promise<boolean> => (started ??= start())
+
+/** Whether GA4 runs on this page. Without it no records for statistics are kept in the browser. */
+export const isAnalyticsRunning = (): boolean => initialized
 
 export const trackAnalyticsEvent = (
     eventName: string,
     params?: Record<string, unknown>
 ) => {
-    if (!canTrack()) return
-    ReactGA.event(eventName, params)
+    sendWhenStarted(() => ReactGA.event(eventName, params))
 }
 
-/** Sends page_view for a pathname. The query is never sent (see initAnalytics). */
+/** Sends page_view for a pathname. The query is never sent (see startGa4). */
 export const trackPageView = (pathname: string) => {
-    if (!canTrack() || typeof window === 'undefined') return
-    const location = pageLocation(pathname)
-    // Later events in this page inherit page_location from `set`, not from the URL bar.
-    ReactGA.gtag('set', { page_location: location })
-    ReactGA.gtag('event', 'page_view', { page_path: pathname, page_location: location })
+    sendWhenStarted(() => {
+        const location = pageLocation(pathname)
+        // Later events in this page inherit page_location from `set`, not from the URL bar.
+        ReactGA.gtag('set', { page_location: location })
+        ReactGA.gtag('event', 'page_view', { page_path: pathname, page_location: location })
+    })
 }
 
 /**
@@ -116,7 +142,7 @@ export const trackPageView = (pathname: string) => {
  */
 export const flushAnalytics = (timeoutMs = 1000): Promise<void> => {
     const measurementId = getMeasurementId()
-    if (!canTrack() || !measurementId) return Promise.resolve()
+    if (!initialized || !measurementId) return Promise.resolve()
     return new Promise((resolve) => {
         const timer = setTimeout(resolve, timeoutMs)
         ReactGA.gtag('get', measurementId, 'client_id', () => {

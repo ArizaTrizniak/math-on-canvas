@@ -162,7 +162,14 @@
                 {
                     "heading": "5. Cookies and analytics",
                     "paragraphs": [
-                        "We use essential cookies to keep you signed in (HttpOnly authentication cookies) and to remember your language preference. On www.math-on-canvas.com we also use Google Analytics 4 for aggregated product metrics (page views and feature funnel events). Document contents, formulas, crossword clues, and email addresses are never sent to analytics."
+                        "We use essential cookies to keep you signed in (HttpOnly authentication cookies) and to remember your language preference.",
+                        "www.math-on-canvas.com uses Google Analytics 4 to see which pages and features people use. Google receives a random browser ID, the addresses of the pages you open on our site, what you do on them, your device type, approximate location, and the address of the site you came from. Document contents, formulas, crossword clues, and email addresses are never sent to analytics. How Google uses this data: https://www.google.com/policies/privacy/partners/",
+                        "In the European Economic Area, the United Kingdom, and Switzerland we do not run Google Analytics and do not keep the statistics records listed below. Our server finds the country from your IP address and does not store it. Your browser also checks its own time zone and does not send it to us. With a VPN the country can be detected wrongly.",
+                        "Cookies and records used for statistics:"
+                    ],
+                    "bullets": [
+                        "_ga and _ga_867HQ2RZ7C: Google Analytics 4 cookies with the random browser ID, kept for up to 2 years (some browsers delete them earlier).",
+                        "moc_analytics_*, catalog:viewed:*, and moc_last_auth_trigger: they keep one action from being counted twice and remember where the sign-in window was opened. They are deleted when you close the tab."
                     ]
                 },
                 {
@@ -174,7 +181,7 @@
                         "Amazon Web Services (AWS) for authentication, AI processing (Amazon Bedrock), purchase records, and backend APIs.",
                         "Stripe for payments.",
                         "Vercel for web hosting and content delivery.",
-                        "Google Analytics 4 for aggregated, non-PII usage analytics."
+                        "Google (Google Analytics 4) for usage statistics, see section 5."
                     ]
                 },
                 {

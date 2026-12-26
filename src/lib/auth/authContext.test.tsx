@@ -33,6 +33,7 @@ vi.mock('@/lib/i18n', () => ({
 
 vi.mock('@/common/utils/analytics', () => ({
   syncInternalFromRole: vi.fn(),
+  isAnalyticsRunning: () => true,
 }))
 
 vi.mock('@/common/analytics/track', () => ({
