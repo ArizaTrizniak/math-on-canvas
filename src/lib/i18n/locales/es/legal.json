@@ -170,7 +170,8 @@
                     ],
                     "bullets": [
                         "_ga y _ga_867HQ2RZ7C: cookies de Google Analytics 4 con el identificador aleatorio del navegador, se conservan hasta 2 años (algunos navegadores las borran antes).",
-                        "moc_analytics_*, catalog:viewed:* y moc_last_auth_trigger: evitan contar dos veces la misma acción y recuerdan desde dónde se abrió la ventana de inicio de sesión. Se borran al cerrar la pestaña."
+                        "moc_analytics_*, catalog:viewed:* y moc_last_auth_trigger: evitan contar dos veces la misma acción y recuerdan desde dónde se abrió la ventana de inicio de sesión. Se borran al cerrar la pestaña.",
+                        "moc_first_visit: cómo llegaste por primera vez a nuestro sitio: las etiquetas de campaña del enlace, el sitio de origen y el tipo de dispositivo. Si compras algo, guardamos estos datos junto con la compra (véase la sección 4). El registro no cambia durante 90 días. Después ya no lo usamos y se borra la próxima vez que abras nuestro sitio."
                     ]
                 },
                 {

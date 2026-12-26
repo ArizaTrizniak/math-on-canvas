@@ -37,6 +37,7 @@ const stubBrowser = (locationOverrides: Partial<Location> = {}) => {
     }
     vi.stubGlobal('window', { location })
     vi.stubGlobal('location', location)
+    vi.stubGlobal('document', { referrer: '' })
 }
 
 describe('analytics', () => {
@@ -211,6 +212,38 @@ describe('analytics', () => {
             expect(initialize).not.toHaveBeenCalled()
             expect(setCookie).not.toHaveBeenCalled()
         })
+
+        it('keeps the source of the page load, and only once GA4 runs', async () => {
+            let answer: (region: string) => void = () => {}
+            getAnalyticsRegion.mockReturnValue(new Promise((resolve) => { answer = resolve }))
+            stubBrowser({ search: '?utm_source=newsletter' })
+            const { initAnalytics } = await import('./analytics')
+
+            const started = initAnalytics()
+            stubBrowser({ search: '' })
+            await Promise.resolve()
+            expect(localStorage.getItem('moc_first_visit')).toBeNull()
+
+            answer('allowed')
+            await started
+            expect(JSON.parse(localStorage.getItem('moc_first_visit')!)).toMatchObject({ utmSource: 'newsletter' })
+        })
+
+        it.each([['blocked', null], ['unknown', 'kept earlier']])(
+            'writes no first visit record in a region that is %s; the earlier one becomes %s',
+            async (region, record) => {
+                getAnalyticsRegion.mockResolvedValue(region)
+                vi.stubGlobal('document', { referrer: '', cookie: '' })
+                const { initAnalytics } = await import('./analytics')
+                await initAnalytics()
+                expect(localStorage.getItem('moc_first_visit')).toBeNull()
+
+                vi.resetModules()
+                localStorage.setItem('moc_first_visit', 'kept earlier')
+                await (await import('./analytics')).initAnalytics()
+                expect(localStorage.getItem('moc_first_visit')).toBe(record)
+            },
+        )
 
         it('asks for the region once, however many callers wait for it', async () => {
             const { initAnalytics } = await import('./analytics')

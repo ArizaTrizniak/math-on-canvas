@@ -170,7 +170,8 @@
                     ],
                     "bullets": [
                         "_ga and _ga_867HQ2RZ7C: Google Analytics 4 cookies with the random browser ID, kept for up to 2 years (some browsers delete them earlier).",
-                        "moc_analytics_*, catalog:viewed:*, and moc_last_auth_trigger: they keep one action from being counted twice and remember where the sign-in window was opened. They are deleted when you close the tab."
+                        "moc_analytics_*, catalog:viewed:*, and moc_last_auth_trigger: they keep one action from being counted twice and remember where the sign-in window was opened. They are deleted when you close the tab.",
+                        "moc_first_visit: how you first came to our site: the campaign tags of the link, the referring website, and the type of device. If you buy something, we store this with the purchase (see section 4). The record does not change for 90 days. After that we no longer use it, and it is deleted the next time you open our site."
                     ]
                 },
                 {
