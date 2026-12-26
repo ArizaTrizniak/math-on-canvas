@@ -15,7 +15,7 @@ export const SUPPORT_EMAIL = 'mathoncanvasinfo@gmail.com'
 export const SUPPORT_PHONE: string | null = null
 
 /** Effective / last-updated date for Terms of Service, Privacy Policy, and Refund Policy. */
-export const LEGAL_UPDATED_DATE = '2026-12-25'
+export const LEGAL_UPDATED_DATE = '2026-12-26'
 
 export const LEGAL_SLUGS = ['refund', 'terms', 'privacy'] as const
 export type LegalSlug = (typeof LEGAL_SLUGS)[number]

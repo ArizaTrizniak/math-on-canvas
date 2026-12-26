@@ -170,7 +170,8 @@
                     ],
                     "bullets": [
                         "_ga und _ga_867HQ2RZ7C: Cookies von Google Analytics 4 mit der zufälligen Browser-ID, Speicherdauer bis zu 2 Jahre (manche Browser löschen sie früher).",
-                        "moc_analytics_*, catalog:viewed:* und moc_last_auth_trigger: Sie verhindern, dass eine Aktion doppelt gezählt wird, und merken sich, wo das Anmeldefenster geöffnet wurde. Sie werden beim Schließen des Tabs gelöscht."
+                        "moc_analytics_*, catalog:viewed:* und moc_last_auth_trigger: Sie verhindern, dass eine Aktion doppelt gezählt wird, und merken sich, wo das Anmeldefenster geöffnet wurde. Sie werden beim Schließen des Tabs gelöscht.",
+                        "moc_first_visit: wie Sie zum ersten Mal auf unsere Website gekommen sind: die Kampagnen-Parameter des Links, die verweisende Website und der Gerätetyp. Wenn Sie etwas kaufen, speichern wir diese Angaben zusammen mit dem Kauf (siehe Abschnitt 4). Der Eintrag ändert sich 90 Tage lang nicht. Danach verwenden wir ihn nicht mehr, und er wird gelöscht, wenn Sie unsere Website das nächste Mal öffnen."
                     ]
                 },
                 {
