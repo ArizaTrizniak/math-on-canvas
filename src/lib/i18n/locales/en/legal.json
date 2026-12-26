@@ -133,8 +133,9 @@
             "lead": "We collect only the data needed to run accounts, AI features, and purchases, and to improve Math on Canvas.",
             "sections": [
                 {
-                    "heading": "1. Information we collect",
+                    "heading": "1. Who we are and what we collect",
                     "paragraphs": [
+                        "Math on Canvas is run by a sole proprietor in Illinois, USA, who is responsible for the data described in this policy. Contact: {{email}}.",
                         "You can use the editor as a guest without creating an account. When you sign up or sign in (with email and password or with Google, through AWS Cognito), we store your account identifier, email address, display name, role, the features available to your account, and your balance of AI actions."
                     ]
                 },
@@ -163,7 +164,7 @@
                     "heading": "5. Cookies and analytics",
                     "paragraphs": [
                         "We use essential cookies to keep you signed in (HttpOnly authentication cookies) and to remember your language preference.",
-                        "www.math-on-canvas.com uses Google Analytics 4 to see which pages and features people use. Google receives a random browser ID, the addresses of the pages you open on our site, what you do on them, your device type, approximate location, and the address of the site you came from. Document contents, formulas, crossword clues, and email addresses are never sent to analytics. How Google uses this data: https://www.google.com/policies/privacy/partners/",
+                        "www.math-on-canvas.com uses Google Analytics 4 to see which pages and features people use. Google receives a random browser ID, the addresses of the pages you open on our site, what you do on them, your device type, approximate location, and the address of the site you came from. Document contents, formulas, crossword clues, and email addresses are never sent to analytics. Google Analytics keeps data about single actions for 2 months, and data linked to the browser ID for up to 14 months after your last visit. After that Google deletes it in a monthly cleanup. Summary statistics remain. How Google uses this data: https://www.google.com/policies/privacy/partners/",
                         "In the European Economic Area, the United Kingdom, and Switzerland we do not run Google Analytics and do not keep the statistics records listed below. Our server finds the country from your IP address and does not store it. Your browser also checks its own time zone and does not send it to us. With a VPN the country can be detected wrongly.",
                         "Cookies and records used for statistics:"
                     ],

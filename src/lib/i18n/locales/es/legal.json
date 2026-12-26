@@ -133,8 +133,9 @@
             "lead": "Recopilamos solo los datos necesarios para que funcionen las cuentas, las funciones de IA y las compras, y para mejorar Math on Canvas.",
             "sections": [
                 {
-                    "heading": "1. Información que recopilamos",
+                    "heading": "1. Quiénes somos y qué información recopilamos",
                     "paragraphs": [
+                        "Math on Canvas lo gestiona un empresario individual (sole proprietor) en Illinois, EE. UU., que es responsable de los datos descritos en esta política. Contacto: {{email}}.",
                         "Puedes usar el editor como invitado sin crear una cuenta. Cuando te registras o inicias sesión (con correo y contraseña o con Google, a través de AWS Cognito), guardamos el identificador de tu cuenta, tu correo electrónico, tu nombre visible, tu rol, las funciones disponibles en tu cuenta y tu saldo de acciones de IA."
                     ]
                 },
@@ -163,7 +164,7 @@
                     "heading": "5. Cookies y analítica",
                     "paragraphs": [
                         "Usamos cookies esenciales para mantener tu sesión iniciada (cookies HttpOnly de autenticación) y recordar tu idioma.",
-                        "En www.math-on-canvas.com, Google Analytics 4 nos muestra qué páginas y funciones se usan. Google recibe un identificador aleatorio del navegador, las direcciones de las páginas de nuestro sitio que abres, tus acciones en ellas, el tipo de dispositivo, la ubicación aproximada y la dirección del sitio desde el que llegaste. Nunca enviamos a analítica el contenido de documentos, fórmulas, pistas de crucigramas ni direcciones de correo. Cómo usa Google estos datos: https://www.google.com/policies/privacy/partners/",
+                        "En www.math-on-canvas.com, Google Analytics 4 nos muestra qué páginas y funciones se usan. Google recibe un identificador aleatorio del navegador, las direcciones de las páginas de nuestro sitio que abres, tus acciones en ellas, el tipo de dispositivo, la ubicación aproximada y la dirección del sitio desde el que llegaste. Nunca enviamos a analítica el contenido de documentos, fórmulas, pistas de crucigramas ni direcciones de correo. Google Analytics conserva los datos de cada acción durante 2 meses, y los datos vinculados al identificador del navegador hasta 14 meses después de tu última visita. Después Google los elimina en una limpieza mensual. Las estadísticas agregadas se conservan. Cómo usa Google estos datos: https://www.google.com/policies/privacy/partners/",
                         "En el Espacio Económico Europeo, el Reino Unido y Suiza no usamos Google Analytics ni guardamos los registros estadísticos indicados abajo. Nuestro servidor determina el país a partir de tu dirección IP y no lo guarda. Tu navegador también comprueba su zona horaria y no nos la envía. Si usas una VPN, el país puede detectarse mal.",
                         "Cookies y registros para estadísticas:"
                     ],
