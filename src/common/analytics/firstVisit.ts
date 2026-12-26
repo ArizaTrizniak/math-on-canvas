@@ -45,8 +45,8 @@ const deviceType = (): VisitSource['device'] => {
 const withoutEmpty = (source: VisitSource): VisitSource =>
     Object.fromEntries(Object.entries(source).filter(([, value]) => value !== undefined))
 
-/** Null when the page continues a visit. Must be read at page load: the address is cleaned soon after. */
-export const currentVisit = (): VisitSource | null => {
+/** Null when the page continues a visit. */
+const currentVisit = (): VisitSource | null => {
     const referrerHost = hostOf(document.referrer)
     if (referrerHost && isWithinOneVisit(referrerHost)) return null
     const params = new URLSearchParams(location.search)
@@ -80,12 +80,22 @@ export const readFirstVisit = (): VisitSource | undefined => {
     return undefined
 }
 
+/** The privacy policy promises this for every page load, also where nothing new is written. */
+const removeExpiredVisit = (): void => { readFirstVisit() }
+
 /** Does nothing while an earlier visit is kept. */
-export const keepFirstVisit = (visit: VisitSource | null): void => {
-    if (!visit || readFirstVisit()) return
+const keepFirstVisit = (visit: VisitSource): void => {
+    if (readFirstVisit()) return
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...visit, savedAt: Date.now() }))
     } catch {
         // blocked or full storage: the purchase goes without a source
     }
+}
+
+/** Must be called at page load: the address is cleaned soon after, long before `whenAllowed` runs the write. */
+export const captureFirstVisit = (whenAllowed: (write: () => void) => void): void => {
+    removeExpiredVisit()
+    const visit = currentVisit()
+    if (visit) whenAllowed(() => keepFirstVisit(visit))
 }

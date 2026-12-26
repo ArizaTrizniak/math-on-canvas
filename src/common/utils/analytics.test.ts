@@ -229,9 +229,9 @@ describe('analytics', () => {
             expect(JSON.parse(localStorage.getItem('moc_first_visit')!)).toMatchObject({ utmSource: 'newsletter' })
         })
 
-        it.each([['blocked', null], ['unknown', 'kept earlier']])(
-            'writes no first visit record in a region that is %s; the earlier one becomes %s',
-            async (region, record) => {
+        it.each([['blocked', false], ['unknown', true]])(
+            'writes no first visit record in a region that is %s; an earlier one is kept: %s',
+            async (region, isKept) => {
                 getAnalyticsRegion.mockResolvedValue(region)
                 vi.stubGlobal('document', { referrer: '', cookie: '' })
                 const { initAnalytics } = await import('./analytics')
@@ -239,9 +239,9 @@ describe('analytics', () => {
                 expect(localStorage.getItem('moc_first_visit')).toBeNull()
 
                 vi.resetModules()
-                localStorage.setItem('moc_first_visit', 'kept earlier')
+                localStorage.setItem('moc_first_visit', JSON.stringify({ device: 'desktop', savedAt: Date.now() }))
                 await (await import('./analytics')).initAnalytics()
-                expect(localStorage.getItem('moc_first_visit')).toBe(record)
+                expect(localStorage.getItem('moc_first_visit') !== null).toBe(isKept)
             },
         )
 

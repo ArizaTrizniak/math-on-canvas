@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { currentVisit, keepFirstVisit, readFirstVisit, removeFirstVisit } from './firstVisit'
+import { captureFirstVisit, readFirstVisit, removeFirstVisit } from './firstVisit'
 
 const KEY = 'moc_first_visit'
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -10,6 +10,14 @@ const openPage = ({ search = '', referrer = '', userAgent = WINDOWS, maxTouchPoi
     vi.stubGlobal('location', { search })
     vi.stubGlobal('document', { referrer })
     vi.stubGlobal('navigator', { userAgent, maxTouchPoints })
+}
+
+const now = (write: () => void) => write()
+const never = () => {}
+
+const visit = (page: Parameters<typeof openPage>[0] = {}) => {
+    openPage(page)
+    captureFirstVisit(now)
 }
 
 describe('first visit', () => {
@@ -24,22 +32,22 @@ describe('first visit', () => {
         vi.unstubAllGlobals()
     })
 
-    describe('currentVisit', () => {
+    describe('the source', () => {
         it('takes the campaign, the host of the referrer without its path, and the device', () => {
-            openPage({ search: '?utm_source=newsletter&utm_campaign=winter&doc=secret', referrer: 'https://www.pinterest.com/pin/1?q=x' })
-            expect(currentVisit()).toEqual({
+            visit({ search: '?utm_source=newsletter&utm_campaign=winter&doc=secret', referrer: 'https://www.pinterest.com/pin/1?q=x' })
+            expect(readFirstVisit()).toEqual({
                 utmSource: 'newsletter', utmCampaign: 'winter', referrerHost: 'www.pinterest.com', device: 'desktop'
             })
         })
 
         it('keeps only the device when the address was typed in', () => {
-            openPage()
-            expect(currentVisit()).toEqual({ device: 'desktop' })
+            visit()
+            expect(readFirstVisit()).toEqual({ device: 'desktop' })
         })
 
         it('leaves out empty campaign tags and those longer than the contract allows', () => {
-            openPage({ search: `?utm_source=%20&utm_campaign=${'x'.repeat(101)}` })
-            expect(currentVisit()).toEqual({ device: 'desktop' })
+            visit({ search: `?utm_source=%20&utm_campaign=${'x'.repeat(101)}` })
+            expect(readFirstVisit()).toEqual({ device: 'desktop' })
         })
 
         it.each([
@@ -49,18 +57,18 @@ describe('first visit', () => {
             'https://accounts.google.com/',
             'https://checkout.stripe.com/'
         ])('is not a new visit when the page was opened from %s', (referrer) => {
-            openPage({ referrer })
-            expect(currentVisit()).toBeNull()
+            visit({ referrer })
+            expect(localStorage.getItem(KEY)).toBeNull()
         })
 
         it('takes a foreign host that only ends like ours', () => {
-            openPage({ referrer: 'https://evil-math-on-canvas.com/' })
-            expect(currentVisit()).toMatchObject({ referrerHost: 'evil-math-on-canvas.com' })
+            visit({ referrer: 'https://evil-math-on-canvas.com/' })
+            expect(readFirstVisit()).toMatchObject({ referrerHost: 'evil-math-on-canvas.com' })
         })
 
         it('ignores a referrer without a host', () => {
-            openPage({ referrer: 'android-app:' })
-            expect(currentVisit()).toEqual({ device: 'desktop' })
+            visit({ referrer: 'android-app:' })
+            expect(readFirstVisit()).toEqual({ device: 'desktop' })
         })
 
         it.each([
@@ -71,43 +79,57 @@ describe('first visit', () => {
             ['desktop', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/19.0 Safari/605.1.15', 0],
             ['desktop', WINDOWS, 10]
         ])('says %s for %s with %d touch points', (device, userAgent, maxTouchPoints) => {
-            openPage({ userAgent, maxTouchPoints })
-            expect(currentVisit()).toEqual({ device })
+            visit({ userAgent, maxTouchPoints })
+            expect(readFirstVisit()).toEqual({ device })
         })
     })
 
     it('keeps the first visit and does not replace it with a later one', () => {
-        keepFirstVisit({ utmSource: 'newsletter', device: 'desktop' })
+        visit({ search: '?utm_source=newsletter' })
         vi.advanceTimersByTime(89 * DAY_MS)
-        keepFirstVisit({ referrerHost: 'www.google.com', device: 'mobile' })
+        visit({ referrer: 'https://www.google.com/' })
         expect(readFirstVisit()).toEqual({ utmSource: 'newsletter', device: 'desktop' })
     })
 
     it('forgets the record after 90 days and takes the next visit', () => {
-        keepFirstVisit({ utmSource: 'newsletter' })
+        visit({ search: '?utm_source=newsletter' })
         vi.advanceTimersByTime(90 * DAY_MS)
-        expect(readFirstVisit()).toBeUndefined()
+        visit({ referrer: 'https://www.google.com/' })
+        expect(readFirstVisit()).toEqual({ referrerHost: 'www.google.com', device: 'desktop' })
+    })
+
+    it.each([
+        ['statistics are not allowed', '', never],
+        ['the page was opened from our own site', 'https://www.math-on-canvas.com/en', now]
+    ])('removes an old record at page load also when %s', (_case, referrer, whenAllowed) => {
+        visit()
+        vi.advanceTimersByTime(90 * DAY_MS)
+        openPage({ referrer })
+        captureFirstVisit(whenAllowed)
         expect(localStorage.getItem(KEY)).toBeNull()
-        keepFirstVisit({ referrerHost: 'www.google.com' })
-        expect(readFirstVisit()).toEqual({ referrerHost: 'www.google.com' })
+    })
+
+    it('takes the source at page load and writes it only when allowed', () => {
+        let write = () => {}
+        openPage({ search: '?utm_source=newsletter' })
+        captureFirstVisit((action) => { write = action })
+        openPage()
+        expect(localStorage.getItem(KEY)).toBeNull()
+        write()
+        expect(readFirstVisit()).toMatchObject({ utmSource: 'newsletter' })
     })
 
     it.each(['{broken', 'null', '{"utmSource":"x"}', '{"utmSource":"x","savedAt":99999999999999}'])(
         'does not use the record %s', (raw) => {
             localStorage.setItem(KEY, raw)
             expect(readFirstVisit()).toBeUndefined()
-            keepFirstVisit({ device: 'desktop' })
+            visit()
             expect(readFirstVisit()).toEqual({ device: 'desktop' })
         }
     )
 
-    it('writes nothing for a page opened from our own site', () => {
-        keepFirstVisit(null)
-        expect(localStorage.getItem(KEY)).toBeNull()
-    })
-
     it('removes the record', () => {
-        keepFirstVisit({ device: 'desktop' })
+        visit()
         removeFirstVisit()
         expect(localStorage.getItem(KEY)).toBeNull()
     })
@@ -118,7 +140,7 @@ describe('first visit', () => {
             setItem: () => { throw new Error('SecurityError') },
             removeItem: () => { throw new Error('SecurityError') }
         })
-        expect(() => keepFirstVisit({ device: 'desktop' })).not.toThrow()
+        expect(() => visit()).not.toThrow()
         expect(() => removeFirstVisit()).not.toThrow()
         expect(readFirstVisit()).toBeUndefined()
     })
