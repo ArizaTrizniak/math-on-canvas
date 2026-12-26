@@ -62,6 +62,7 @@
     background: none;
     border: none;
     font-size: 14px;
+    text-decoration: none;
     cursor: pointer;
     color: #222;
 }

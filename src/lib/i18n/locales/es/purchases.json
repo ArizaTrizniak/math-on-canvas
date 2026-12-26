@@ -1,0 +1,40 @@
+{
+    "meta": {
+        "title": "Compras — Math on Canvas"
+    },
+    "title": "Compras",
+    "lead": "Lo que has comprado con tu cuenta de Math on Canvas.",
+    "loading": "Cargando tus compras…",
+    "guest": "Inicia sesión para ver tus compras.",
+    "signIn": "Iniciar sesión",
+    "error": "No se pudieron cargar tus compras.",
+    "retry": "Intentar de nuevo",
+    "empty": "Todavía no hay compras.",
+    "pricingLink": "Ver precios",
+    "products": {
+        "ai_pack_50": "Paquete de IA: 50 acciones"
+    },
+    "date": "Fecha",
+    "total": "Total con impuestos",
+    "tax": "Impuesto incluido",
+    "number": "Número de compra",
+    "unknownAmount": "Consulta el recibo",
+    "status": {
+        "active": "Pagado",
+        "expired": "Caducado",
+        "refund_pending": "Reembolso en curso",
+        "refunded": "Reembolsado",
+        "disputed": "En disputa con el banco",
+        "dispute_lost": "Devuelto por el banco"
+    },
+    "receipt": {
+        "heading": "Vendedor y recibo",
+        "seller": "El pago lo cobra Link, un servicio de Stripe. Link figura como vendedor en el recibo (Sold through Link), y el cargo en tu extracto bancario empieza por LINK.COM*.",
+        "receipt": "El recibo llega al correo que indicaste al pagar. Tus pedidos también están en {{link}}."
+    },
+    "refund": {
+        "heading": "Reembolsos y preguntas",
+        "terms": "Reembolsamos el precio completo en un plazo de 14 días si no has usado más de 5 acciones de IA del paquete.",
+        "how": "Escribe a {{email}} desde la dirección de tu cuenta e indica el número de compra."
+    }
+}
