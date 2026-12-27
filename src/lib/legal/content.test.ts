@@ -26,11 +26,21 @@ const FAQ_BY_LANG = {
     de: landingDE.faq.items,
 }
 
+const SELLING_RULES_BY_LANG: Record<LanguageCode, { allowed: RegExp; templateLimit: string }> = {
+    en: { allowed: /you (may|can also) sell (the|your) materials/i, templateLimit: 'A new title, color or size alone is not enough.' },
+    ru: { allowed: /материалы.* можно (и )?продавать/i, templateLimit: 'Одного нового названия, цвета или размера недостаточно.' },
+    es: { allowed: /puedes vender (los|tus) materiales/i, templateLimit: 'No basta con cambiar solo el título, el color o el tamaño.' },
+    de: { allowed: /Sie dürfen (die|Ihre) Materialien.* verkaufen/i, templateLimit: 'Nur ein neuer Titel, eine neue Farbe oder eine neue Größe reicht nicht aus.' },
+}
+
 describe('legal content & metadata', () => {
-    it.each(LANGUAGES.map(({ code }) => code))('allows selling own materials in the Terms and the FAQ: %s', (code) => {
+    it.each(LANGUAGES.map(({ code }) => code))('the Terms and the FAQ allow selling own materials and limit catalog templates: %s', (code) => {
         const terms = getLegalPage(code, 'terms').sections.flatMap((section) => section.paragraphs).join(' ')
-        expect(terms).toContain('Teachers Pay Teachers')
-        expect(FAQ_BY_LANG[code].license.a).toContain('Teachers Pay Teachers')
+        const { allowed, templateLimit } = SELLING_RULES_BY_LANG[code]
+        for (const text of [terms, FAQ_BY_LANG[code].license.a]) {
+            expect(text).toMatch(allowed)
+            expect(text).toContain(templateLimit)
+        }
     })
 
     it('provides complete localized content for all 4 languages and all 3 legal slugs', () => {
