@@ -29,6 +29,7 @@ import {
     trackAuthSuccess,
 } from './authAnalytics'
 import { track } from '@/common/analytics/track'
+import { setAnalyticsUserId } from '@/common/utils/analytics'
 import type { AuthModalTrigger } from '@/common/analytics/events'
 import {
     authReducer,
@@ -132,7 +133,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Install token refresh interceptor
     useEffect(() => {
-        installAuthInterceptor(() => dispatch({ type: 'SET_SESSION_EXPIRED', open: true }))
+        installAuthInterceptor(() => {
+            setAnalyticsUserId(null)
+            dispatch({ type: 'SET_SESSION_EXPIRED', open: true })
+        })
         return () => uninstallAuthInterceptor()
     }, [])
 
@@ -347,6 +351,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, [state.pendingResetEmail, router])
 
     const signOut = useCallback(async () => {
+        setAnalyticsUserId(null)
         dispatch({ type: 'SIGN_OUT' })
         await authApiClient.signOut()
         router.refresh()

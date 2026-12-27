@@ -2,9 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
 const track = vi.fn()
 const syncInternalFromRole = vi.fn()
+const setAnalyticsUserId = vi.fn()
 vi.mock('@/common/analytics/track', () => ({ track: (...args: unknown[]) => track(...args) }))
 vi.mock('@/common/utils/analytics', () => ({
     syncInternalFromRole: (...args: unknown[]) => syncInternalFromRole(...args),
+    setAnalyticsUserId: (...args: unknown[]) => setAnalyticsUserId(...args),
     whenAnalyticsRuns: (action: () => void) => action(),
 }))
 
@@ -45,6 +47,7 @@ const nativeError = (code: string) => new AuthNativeError('x', code)
 beforeEach(() => {
     track.mockClear()
     syncInternalFromRole.mockClear()
+    setAnalyticsUserId.mockClear()
     vi.stubGlobal('sessionStorage', createMemoryStorage())
 })
 
@@ -112,6 +115,19 @@ describe('trackAuthSuccess', () => {
         expect(sessionStorage.getItem(TRIGGER_KEY)).toBeNull()
     })
 
+    it('sets the account id before sending login', () => {
+        trackAuthSuccess(['login'], 'email', profile('free_user'))
+
+        expect(setAnalyticsUserId).toHaveBeenCalledWith('usr_1')
+        expect(setAnalyticsUserId.mock.invocationCallOrder[0]).toBeLessThan(track.mock.invocationCallOrder[0])
+    })
+
+    it('leaves the account id alone when the profile could not be loaded', () => {
+        trackAuthSuccess(['login'], 'email', null)
+
+        expect(setAnalyticsUserId).not.toHaveBeenCalled()
+    })
+
     it('still sends login when the profile could not be loaded', () => {
         trackAuthSuccess(['login'], 'email', null)
 
@@ -153,6 +169,8 @@ describe('settleAuthInit', () => {
         recordAuthTrigger('landing')
 
         settleAuthInit({ result: null, error: null }, profile('free_user'))
+
+        expect(setAnalyticsUserId).toHaveBeenCalledWith('usr_1')
 
         expect(track).not.toHaveBeenCalled()
         expect(sessionStorage.getItem(TRIGGER_KEY)).toBeNull()

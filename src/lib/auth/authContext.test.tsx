@@ -18,6 +18,7 @@ const mockAuthApiClient = vi.hoisted(() => ({
 }))
 
 const mockReloadToRecoverSession = vi.hoisted(() => vi.fn())
+const mockSetAnalyticsUserId = vi.hoisted(() => vi.fn())
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: vi.fn() }),
@@ -33,6 +34,7 @@ vi.mock('@/lib/i18n', () => ({
 
 vi.mock('@/common/utils/analytics', () => ({
   syncInternalFromRole: vi.fn(),
+  setAnalyticsUserId: mockSetAnalyticsUserId,
   whenAnalyticsRuns: (action: () => void) => action(),
 }))
 
@@ -42,6 +44,12 @@ vi.mock('@/common/analytics/track', () => ({
 
 vi.mock('./recoverSession', () => ({
   reloadToRecoverSession: mockReloadToRecoverSession,
+}))
+
+let reportSessionExpired = () => {}
+vi.mock('./authInterceptor', () => ({
+  installAuthInterceptor: (onExpired: () => void) => { reportSessionExpired = onExpired },
+  uninstallAuthInterceptor: vi.fn(),
 }))
 
 vi.mock('./authApiClient', () => ({
@@ -102,6 +110,28 @@ describe('AuthProvider flows', () => {
     })
     container.remove()
     vi.restoreAllMocks()
+  })
+
+  it('clears the analytics user id on sign-out', async () => {
+    mockAuthApiClient.getMe.mockResolvedValueOnce(testUser)
+    await act(async () => root.render(renderProbe()))
+    await flushEffects()
+    expect(mockSetAnalyticsUserId).toHaveBeenLastCalledWith('usr_1')
+
+    await act(async () => { await latestAuth!.signOut() })
+
+    expect(mockSetAnalyticsUserId).toHaveBeenLastCalledWith(null)
+  })
+
+  it('clears the analytics user id when the session expires', async () => {
+    mockAuthApiClient.getMe.mockResolvedValueOnce(testUser)
+    await act(async () => root.render(renderProbe()))
+    await flushEffects()
+
+    await act(async () => reportSessionExpired())
+
+    expect(latestAuth!.sessionExpiredModalOpen).toBe(true)
+    expect(mockSetAnalyticsUserId).toHaveBeenLastCalledWith(null)
   })
 
   it('keeps the modal open when confirmSignUp auto-signIn fails and succeeds on manual signIn', async () => {

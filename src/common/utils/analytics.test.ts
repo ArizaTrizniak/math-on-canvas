@@ -346,6 +346,55 @@ describe('analytics', () => {
         })
     })
 
+    describe('setAnalyticsUserId', () => {
+        const userIdCalls = () => gtag.mock.calls.filter(([, value]) => typeof value === 'object' && 'user_id' in value)
+
+        it('sends the id once and clears it once', async () => {
+            const { initAnalytics, setAnalyticsUserId } = await import('./analytics')
+            await initAnalytics()
+
+            setAnalyticsUserId('usr_0123456789ab')
+            setAnalyticsUserId('usr_0123456789ab')
+            setAnalyticsUserId(null)
+            setAnalyticsUserId(null)
+
+            expect(userIdCalls()).toEqual([['set', { user_id: 'usr_0123456789ab' }], ['set', { user_id: null }]])
+        })
+
+        it('waits for the region and keeps its place before the event', async () => {
+            const { initAnalytics, setAnalyticsUserId, trackAnalyticsEvent } = await import('./analytics')
+            setAnalyticsUserId('usr_1')
+            trackAnalyticsEvent('login')
+            expect(gtag).not.toHaveBeenCalled()
+
+            await initAnalytics()
+
+            const set = gtag.mock.calls.findIndex(([, value]) => value?.user_id === 'usr_1')
+            expect(gtag.mock.invocationCallOrder[set]).toBeLessThan(event.mock.invocationCallOrder[0])
+        })
+
+        it('sends nothing where GA4 may not run', async () => {
+            getAnalyticsRegion.mockResolvedValue('unknown')
+            const { initAnalytics, setAnalyticsUserId } = await import('./analytics')
+            await initAnalytics()
+
+            setAnalyticsUserId('usr_1')
+
+            expect(gtag).not.toHaveBeenCalled()
+        })
+
+        it('sends nothing for a guest, an email or another value that is not an account id', async () => {
+            const { initAnalytics, setAnalyticsUserId } = await import('./analytics')
+            await initAnalytics()
+
+            setAnalyticsUserId(null)
+            setAnalyticsUserId('teacher@example.com')
+            setAnalyticsUserId('usr_teacher@example.com')
+
+            expect(userIdCalls()).toEqual([])
+        })
+    })
+
     describe('internal traffic marking', () => {
         it('persists moc_internal and passes traffic_type: internal when ?internal=1 is present', async () => {
             stubBrowser({ search: '?internal=1' })

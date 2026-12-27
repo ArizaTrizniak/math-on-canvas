@@ -15,6 +15,7 @@ vi.mock('@/lib/i18n', () => ({
 
 vi.mock('@/common/utils/analytics', () => ({
   syncInternalFromRole: vi.fn(),
+  setAnalyticsUserId: vi.fn(),
   whenAnalyticsRuns: (action: () => void) => action(),
 }))
 

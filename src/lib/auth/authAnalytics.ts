@@ -10,7 +10,7 @@ import type {
     SignUpFailureReason,
 } from '@/common/analytics/events'
 import { track } from '@/common/analytics/track'
-import { syncInternalFromRole } from '@/common/utils/analytics'
+import { setAnalyticsUserId, syncInternalFromRole } from '@/common/utils/analytics'
 import type { AuthErrorMarker } from './authErrorMarker'
 import type { AuthResultMarker } from './authResultMarker'
 import { AuthNativeError, type UserProfile } from './authTypes'
@@ -49,8 +49,8 @@ export function recordAuthTrigger(trigger: AuthModalTrigger): void {
 
 /**
  * Sends `login` / `sign_up` after a successful sign-in. The trigger is used up even when
- * no event is sent (password reset), and the admin flag is set first so the events of an
- * admin's first sign-in on a clean browser already count as internal traffic.
+ * no event is sent (password reset). The account id and the admin flag are set first: `login` carries
+ * the id, and an admin's first sign-in on a clean browser already counts as internal traffic.
  */
 export function trackAuthSuccess(
     events: readonly ('sign_up' | 'login')[],
@@ -59,6 +59,7 @@ export function trackAuthSuccess(
 ): void {
     const trigger = consumeLastAuthTrigger() ?? undefined
     syncInternalFromRole(user?.role)
+    if (user) setAnalyticsUserId(user.userId)
     for (const name of events) {
         track({ name, method, trigger })
     }
@@ -72,7 +73,10 @@ export function settleAuthInit(
     if (user) {
         if (markers.result === 'signup') trackAuthSuccess(['sign_up', 'login'], 'google', user)
         else if (markers.result === 'login') trackAuthSuccess(['login'], 'google', user)
-        else clearPendingAuthSession()
+        else {
+            setAnalyticsUserId(user.userId)
+            clearPendingAuthSession()
+        }
         return
     }
     // A failed Google attempt keeps the trigger: the user usually retries from the banner.
