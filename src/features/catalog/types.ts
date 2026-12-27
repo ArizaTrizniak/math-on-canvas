@@ -17,6 +17,8 @@ export interface DocumentSummary {
   viewsCount: number
   metadata: DocumentMetadata
   size: number
+  /** 'free' or 'premium'; absent in older answers, which means free. */
+  access?: string | null
   createdAt: string
   updatedAt: string
 }

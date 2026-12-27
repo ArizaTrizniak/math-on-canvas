@@ -1,0 +1,320 @@
+/* Download dialog, one for the page. Tokens come from .catalog-shell. */
+
+.catalog-download {
+    box-sizing: border-box;
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 20px;
+    background: var(--c-surface, #fff);
+    color: var(--c-ink, #0f172a);
+    box-shadow: 0 30px 80px rgba(15, 23, 42, 0.28);
+}
+
+.catalog-download::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.catalog-download__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.catalog-download :is(h2, h3, p) {
+    margin: 0;
+}
+
+.catalog-download :is(button, a):focus-visible {
+    outline: 2px solid var(--c-accent, #0a6c78);
+    outline-offset: 2px;
+}
+
+/* Head */
+
+.catalog-download__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.catalog-download__thumb {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    background: var(--c-paper, #f3f6f8);
+}
+
+.catalog-download__thumb img {
+    max-width: 60px;
+    max-height: 60px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+}
+
+.catalog-download__about {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.4;
+}
+
+.catalog-download__about h2 {
+    outline: none;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.catalog-download__name {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.catalog-download__info {
+    font-size: 13px;
+    color: var(--c-muted, #4c5c67);
+}
+
+.catalog-download__close {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--c-muted, #4c5c67);
+    cursor: pointer;
+}
+
+.catalog-download__close:hover {
+    background: var(--c-paper, #f3f6f8);
+}
+
+/* Choice */
+
+.catalog-download__option {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 2px solid var(--c-border-strong, rgba(18, 33, 44, 0.14));
+    background: var(--c-surface, #fff);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.catalog-download__option:hover:enabled {
+    border-color: #94a3b8;
+}
+
+.catalog-download__option[aria-pressed='true'],
+.catalog-download__option[aria-pressed='true']:hover {
+    border-color: var(--c-accent, #0a6c78);
+    background: var(--c-accent-soft, #e6f3f4);
+}
+
+.catalog-download__option:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.catalog-download__formats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.catalog-download__formats .catalog-download__option {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 104px;
+    padding: 12px;
+    text-align: left;
+}
+
+.catalog-download__formats strong {
+    font-size: 17px;
+}
+
+.catalog-download__formats span {
+    overflow-wrap: break-word;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--c-muted, #4c5c67);
+}
+
+.catalog-download__sheets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.catalog-download__sheets > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Buttons */
+
+.catalog-download__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(18, 33, 44, 0.2);
+    background: var(--c-surface, #fff);
+    color: var(--c-ink, #0f172a);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.catalog-download__button--warm {
+    border-color: rgba(232, 146, 46, 0.6);
+    background: linear-gradient(135deg, var(--c-warm-from, #ffbe7a), var(--c-warm-to, #e86f1d));
+    color: var(--c-warm-ink, #2c1604);
+}
+
+.catalog-download__button--main {
+    width: 100%;
+    min-height: 54px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.catalog-download__button[aria-disabled='true'] {
+    opacity: 0.75;
+    cursor: progress;
+}
+
+.catalog-download__submit {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.catalog-download__submit p {
+    text-align: center;
+    font-size: 13px;
+    color: var(--c-muted, #4c5c67);
+}
+
+.catalog-download__spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+}
+
+/* Result */
+
+.catalog-download__file {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--c-accent-soft, #e6f3f4);
+    color: var(--c-accent-ink, #08515a);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.catalog-download__file span {
+    font-weight: 600;
+}
+
+.catalog-download__file a {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: -10px;
+    color: inherit;
+    text-decoration: underline;
+}
+
+.catalog-download__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--c-muted, #4c5c67);
+}
+
+.catalog-download__text h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--c-ink, #0f172a);
+}
+
+.catalog-download__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.catalog-download__actions > * {
+    flex: 1 1 170px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .catalog-download__spinner {
+        animation: catalog-download-spin 0.8s linear infinite;
+    }
+}
+
+@keyframes catalog-download-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Phone: a sheet at the bottom edge */
+@media (max-width: 640px) {
+    .catalog-download {
+        width: 100%;
+        max-width: none;
+        max-height: 92dvh;
+        margin: auto 0 0;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .catalog-download__body {
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+}

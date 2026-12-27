@@ -23,6 +23,10 @@ const SAMPLES = {
     language_switch: { name: 'language_switch', lang: 'ru' },
     sign_out: { name: 'sign_out' },
     catalog_search: { name: 'catalog_search', results_bucket: '6+' },
+    catalog_download_opened: { name: 'catalog_download_opened', location: 'catalog-card' },
+    catalog_download: { name: 'catalog_download', location: 'catalog-document', kind: 'pdf', wait_bucket: '16s+' },
+    catalog_download_failed: { name: 'catalog_download_failed', location: 'catalog-card', kind: 'svg', reason: 'timeout' },
+    catalog_download_to_editor: { name: 'catalog_download_to_editor', location: 'catalog-card' },
 } as const satisfies { [K in AnalyticsEventName]: Extract<AnalyticsEvent, { name: K }> }
 
 const params = (event: AnalyticsEvent): Array<[string, unknown]> =>

@@ -125,34 +125,51 @@
     letter-spacing: 0.04em;
 }
 
-/* Hover veil with the editor CTA. Sits above the stretched title link. */
+/* Actions over the preview, above the stretched title link. The empty part of the row lets clicks through. */
 
-.catalog-card__veil {
+.catalog-card__actions {
     position: absolute;
-    inset: 0;
+    inset: auto 12px 12px;
     z-index: 2;
     display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 16px;
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 40%, rgba(15, 23, 42, 0.45) 100%);
-    opacity: 0;
+    justify-content: flex-end;
+    gap: 8px;
     pointer-events: none;
 }
 
-.catalog-card:hover .catalog-card__veil,
-.catalog-card:focus-within .catalog-card__veil {
-    opacity: 1;
-}
-
-.catalog-card__open {
+.catalog-card__download {
     pointer-events: auto;
+    flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    min-height: 40px;
-    padding: 0 16px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(18, 33, 44, 0.16);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--c-accent-ink, #08515a);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+}
+
+.catalog-card__download:hover {
+    border-color: var(--c-accent, #0a6c78);
+    background: #fff;
+}
+
+.catalog-card__open {
+    flex: 1;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 12px;
+    opacity: 0;
     border-radius: 12px;
     border: 1px solid rgba(232, 146, 46, 0.6);
     background: linear-gradient(135deg, var(--c-warm-from, #ffbe7a), var(--c-warm-to, #e86f1d));
@@ -165,7 +182,13 @@
     box-shadow: 0 10px 30px rgba(232, 111, 29, 0.35);
 }
 
-.catalog-card__open:focus-visible {
+.catalog-card:hover .catalog-card__open,
+.catalog-card:focus-within .catalog-card__open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.catalog-card :is(.catalog-card__open, .catalog-card__download):focus-visible {
     outline: 2px solid var(--c-accent, #0a6c78);
     outline-offset: 2px;
 }
@@ -283,24 +306,28 @@
         transform: scale(1.03);
     }
 
-    .catalog-card__veil {
+    .catalog-card__open {
         transition: opacity 160ms ease;
     }
 }
 
 /* Touch screens have no hover: keep the CTA reachable. */
 @media (hover: none) {
-    .catalog-card__veil {
+    .catalog-card__open {
         opacity: 1;
-        background: none;
+        pointer-events: auto;
     }
 }
 
-/* Two-column phone grid: cards are ~165px wide, too narrow for the overlay CTA
-   (the document page carries it) or for stats and sheet label on one line. */
+/* Two-column phone grid: cards are ~165px wide, too narrow for "Open in editor"
+   (the document page and the download dialog carry it) or for stats and sheet label on one line. */
 @media (max-width: 480px) {
-    .catalog-card__veil {
+    .catalog-card__open {
         display: none;
+    }
+
+    .catalog-card__actions {
+        inset: auto 6px 6px;
     }
 
     .catalog-card__footer {

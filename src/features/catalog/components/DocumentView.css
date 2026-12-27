@@ -156,6 +156,29 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+.catalog-doc__download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 18px;
+    border-radius: 14px;
+    border: 2px solid var(--c-accent, #0a6c78);
+    background: var(--c-surface, #fff);
+    color: var(--c-accent-ink, #08515a);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.catalog-doc__download:hover {
+    background: var(--c-accent-soft, #e6f3f4);
+}
+
 .catalog-doc__share {
     display: inline-flex;
     align-items: center;
@@ -165,8 +188,8 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: 12px;
-    border: 1px solid var(--c-border-strong, rgba(18, 33, 44, 0.14));
-    background: var(--c-surface, #fff);
+    border: 0;
+    background: transparent;
     color: var(--c-ink, #0f172a);
     font: inherit;
     font-size: 14px;
@@ -175,10 +198,10 @@
 }
 
 .catalog-doc__share:hover {
-    border-color: #94a3b8;
+    background: var(--c-paper, #f3f6f8);
 }
 
-.catalog-doc :is(.catalog-doc__cta, .catalog-doc__share, a):focus-visible {
+.catalog-doc :is(.catalog-doc__cta, .catalog-doc__download, .catalog-doc__share, a):focus-visible {
     outline: 2px solid var(--c-accent, #0a6c78);
     outline-offset: 2px;
 }
@@ -402,6 +425,7 @@
         min-height: 52px;
     }
 
+    .catalog-doc__download,
     .catalog-doc__share {
         flex: none;
         width: 52px;
@@ -410,6 +434,7 @@
         border-radius: 14px;
     }
 
+    .catalog-doc__download .catalog-download-button__label,
     .catalog-doc__share .catalog-share__label {
         position: absolute;
         width: 1px;
@@ -431,6 +456,11 @@
 
     .catalog-related__row > .catalog-card {
         flex-basis: 170px;
+    }
+
+    /* Too narrow for the button next to the download icon */
+    .catalog-related__row .catalog-card__open {
+        display: none;
     }
 }
 
