@@ -18,6 +18,7 @@ import { consumeAuthErrorMarker, mapOAuthErrorToBanner, type AuthErrorMarker } f
 import { consumeAuthResultMarker, type AuthResultMarker } from './authResultMarker'
 import { AuthNativeError, type UserProfile } from './authTypes'
 import { clearPendingAuthSession } from './pendingAuthAction'
+import { loadSession } from './loadSession'
 import { reloadToRecoverSession } from './recoverSession'
 import {
     loginFailureReason,
@@ -108,7 +109,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             result: consumeAuthResultMarker(),
             error: consumeAuthErrorMarker(),
         }
-        authApiClient.getMe().then(
+        loadSession().then(
             (user) => {
                 if (cancelled) return
                 // Before AUTH_INIT_DONE: the admin flag is set before AnalyticsInit sees the user.

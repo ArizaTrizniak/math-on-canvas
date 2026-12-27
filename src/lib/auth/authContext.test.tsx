@@ -3,7 +3,7 @@
 import React, { act, useEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { AuthUnauthenticatedError, type UserProfile } from './authTypes'
+import { AuthNativeError, AuthNetworkError, AuthUnauthenticatedError, type UserProfile } from './authTypes'
 
 const mockAuthApiClient = vi.hoisted(() => ({
   getMe: vi.fn(),
@@ -87,6 +87,7 @@ describe('AuthProvider flows', () => {
   beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     vi.clearAllMocks()
+    mockAuthApiClient.refresh.mockRejectedValue(new AuthNativeError('Refresh token is missing', 'invalid_token'))
     window.history.replaceState(null, '', '/en/catalog')
 
     container = document.createElement('div')
@@ -185,6 +186,46 @@ describe('AuthProvider flows', () => {
 
     expect(latestAuth?.status).toBe('authenticated')
     expect(latestAuth?.nativeAuthModalOpen).toBe(false)
+  })
+
+  it('restores the session on load when the access token has expired', async () => {
+    mockAuthApiClient.getMe
+      .mockRejectedValueOnce(new AuthNativeError('Invalid or expired access token', 'unauthorized'))
+      .mockResolvedValueOnce(testUser)
+    mockAuthApiClient.refresh.mockResolvedValueOnce({ expiresIn: 900 })
+
+    await act(async () => {
+      root.render(renderProbe())
+    })
+    await flushEffects()
+
+    expect(latestAuth?.status).toBe('authenticated')
+    expect(latestAuth?.user).toEqual(testUser)
+  })
+
+  it('shows a guest, without the "session expired" window, when there is no session to restore', async () => {
+    mockAuthApiClient.getMe.mockRejectedValueOnce(new AuthNativeError('No authentication token provided', 'unauthorized'))
+
+    await act(async () => {
+      root.render(renderProbe())
+    })
+    await flushEffects()
+
+    expect(mockAuthApiClient.refresh).toHaveBeenCalledTimes(1)
+    expect(latestAuth?.status).toBe('guest')
+    expect(latestAuth?.sessionExpiredModalOpen).toBe(false)
+  })
+
+  it('does not refresh the token when the profile request fails for another reason', async () => {
+    mockAuthApiClient.getMe.mockRejectedValueOnce(new AuthNetworkError())
+
+    await act(async () => {
+      root.render(renderProbe())
+    })
+    await flushEffects()
+
+    expect(mockAuthApiClient.refresh).not.toHaveBeenCalled()
+    expect(latestAuth?.status).toBe('guest')
   })
 
   it('calls reloadToRecoverSession and keeps the modal open when getMe fails after signIn', async () => {
