@@ -38,7 +38,7 @@
         "export": "Export to PDF, PNG, SVG",
         "catalog": "Template catalog: open any diagram in the editor",
         "languages": "Interface in 4 languages",
-        "sell": "Sell what you make, no extra license",
+        "sell": "Sell what you make without an extra license; change the content of catalog templates first",
         "sourceSave": "Save source files — reload and edit later",
         "aiActions": "50 AI actions in the crossword tool",
         "aiActionCost": "Filling a crossword or replacing one word uses 1 action",
