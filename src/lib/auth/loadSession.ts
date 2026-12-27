@@ -8,11 +8,11 @@ import { AuthNativeError, AuthUnauthenticatedError, type UserProfile } from './a
  */
 export async function loadSession(): Promise<UserProfile> {
     try {
-        return await authApiClient.getMe()
+        return await authApiClient.getMe({ refresh: false })
     } catch (err) {
         if (!isUnauthorized(err)) throw err
         await authApiClient.refresh()
-        return authApiClient.getMe()
+        return authApiClient.getMe({ refresh: false })
     }
 }
 

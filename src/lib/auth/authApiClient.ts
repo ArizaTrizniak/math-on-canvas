@@ -1,3 +1,4 @@
+import { fetchWithoutRefresh } from './authInterceptor'
 import {
     AuthNativeError,
     AuthNetworkError,
@@ -40,10 +41,10 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
     return res.json() as Promise<T>
 }
 
-async function get<T>(path: string): Promise<T> {
+async function get<T>(path: string, send: typeof fetch = fetch): Promise<T> {
     let res: Response
     try {
-        res = await fetch(`${baseUrl()}${path}`, {
+        res = await send(`${baseUrl()}${path}`, {
             method: 'GET',
             credentials: 'include',
         })
@@ -87,8 +88,8 @@ export const authApiClient = {
         })
     },
 
-    getMe() {
-        return get<UserProfile>('/auth/me')
+    getMe(options?: { refresh: false }) {
+        return get<UserProfile>('/auth/me', options?.refresh === false ? fetchWithoutRefresh : undefined)
     },
 
     async refresh() {

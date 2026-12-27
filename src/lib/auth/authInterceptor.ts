@@ -62,6 +62,10 @@ export function installAuthInterceptor(onSessionExpired: () => void): void {
     }
 }
 
+/** For callers that handle a 401 themselves: no refresh, no "session expired" window. */
+export const fetchWithoutRefresh: typeof globalThis.fetch = (input, init) =>
+    (originalFetch ?? globalThis.fetch)(input, init)
+
 export function uninstallAuthInterceptor(): void {
     if (!installed || !originalFetch) return
     globalThis.fetch = originalFetch
