@@ -2,9 +2,11 @@
 
 import React from 'react'
 import { createPortal } from 'react-dom'
+import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { track } from '@/common/analytics/track'
 import { useAuthContext } from '@/lib/auth/authContext'
+import { normalizeLanguage } from '@/lib/i18n/constants'
 import './UserMenu.css'
 
 interface UserMenuProps {
@@ -22,7 +24,7 @@ function getInitials(name: string): string {
 }
 
 export const UserMenu: React.FC<UserMenuProps> = ({ displayName: serverDisplayName, signOutLabel }) => {
-    const { t } = useTranslation('landing')
+    const { t, i18n } = useTranslation('landing')
     const { user: contextUser, status, signOut } = useAuthContext()
     const [open, setOpen] = React.useState(false)
     const [dropdownPos, setDropdownPos] = React.useState({ top: 0, right: 0 })
@@ -71,6 +73,13 @@ export const UserMenu: React.FC<UserMenuProps> = ({ displayName: serverDisplayNa
                     >
                         <div className="user-menu__name">{displayName}</div>
                         <hr className="user-menu__divider" />
+                        <Link
+                            href={`/${normalizeLanguage(i18n.language)}/purchases`}
+                            className="user-menu__item"
+                            onClick={() => setOpen(false)}
+                        >
+                            {t('cta.purchases')}
+                        </Link>
                         <button
                             type="button"
                             className="user-menu__item"

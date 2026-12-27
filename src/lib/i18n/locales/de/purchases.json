@@ -1,0 +1,42 @@
+{
+    "meta": {
+        "title": "Käufe — Math on Canvas"
+    },
+    "title": "Käufe",
+    "lead": "Was Sie in Ihrem Math-on-Canvas-Konto gekauft haben.",
+    "loading": "Ihre Käufe werden geladen…",
+    "guest": "Melden Sie sich an, um Ihre Käufe zu sehen.",
+    "signIn": "Anmelden",
+    "error": "Ihre Käufe konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "otherAccount": "Sie sind jetzt mit einem anderen Konto angemeldet.",
+    "reload": "Seite neu laden",
+    "empty": "Noch keine Käufe.",
+    "pricingLink": "Preise ansehen",
+    "products": {
+        "ai_pack_50": "KI-Paket: 50 Aktionen"
+    },
+    "date": "Datum",
+    "total": "Gesamt mit Steuer",
+    "tax": "Darin enthaltene Steuer",
+    "number": "Kaufnummer",
+    "unknownAmount": "Siehe Beleg",
+    "status": {
+        "active": "Bezahlt",
+        "expired": "Abgelaufen",
+        "refund_pending": "Erstattung läuft",
+        "refunded": "Erstattet",
+        "disputed": "Bei der Bank angefochten",
+        "dispute_lost": "Von der Bank zurückgebucht"
+    },
+    "receipt": {
+        "heading": "Verkäufer und Beleg",
+        "seller": "Die Zahlung nimmt Link entgegen, ein Dienst von Stripe. Link steht als Verkäufer auf dem Beleg (Sold through Link), und die Abbuchung auf Ihrem Kontoauszug beginnt mit LINK.COM*.",
+        "receipt": "Der Beleg kommt an die E-Mail-Adresse, die Sie bei der Zahlung angegeben haben. Ihre Bestellungen finden Sie auch auf {{link}}."
+    },
+    "refund": {
+        "heading": "Erstattung und Fragen",
+        "terms": "Wir erstatten den vollen Preis, wenn Sie innerhalb von 14 Tagen nach dem Kauf danach fragen und höchstens 5 KI-Aktionen aus diesem Paket genutzt haben.",
+        "how": "Schreiben Sie an {{email}} von der Adresse Ihres Kontos. Mit der Kaufnummer finden wir die Zahlung schneller."
+    }
+}

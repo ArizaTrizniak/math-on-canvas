@@ -1,0 +1,42 @@
+{
+    "meta": {
+        "title": "Purchases — Math on Canvas"
+    },
+    "title": "Purchases",
+    "lead": "What you bought on your Math on Canvas account.",
+    "loading": "Loading your purchases…",
+    "guest": "Sign in to see your purchases.",
+    "signIn": "Sign in",
+    "error": "Could not load your purchases.",
+    "retry": "Try again",
+    "otherAccount": "You are now signed in to another account.",
+    "reload": "Reload the page",
+    "empty": "No purchases yet.",
+    "pricingLink": "See pricing",
+    "products": {
+        "ai_pack_50": "AI pack: 50 actions"
+    },
+    "date": "Date",
+    "total": "Total with tax",
+    "tax": "Tax included",
+    "number": "Purchase number",
+    "unknownAmount": "See the receipt",
+    "status": {
+        "active": "Paid",
+        "expired": "Expired",
+        "refund_pending": "Refund in progress",
+        "refunded": "Refunded",
+        "disputed": "Disputed with the bank",
+        "dispute_lost": "Returned by the bank"
+    },
+    "receipt": {
+        "heading": "Seller and receipt",
+        "seller": "Payments are taken by Link, a Stripe service. It is the seller on the receipt (Sold through Link), and the charge on your bank statement starts with LINK.COM*.",
+        "receipt": "The receipt comes to the email address you entered at checkout. Your orders are also on {{link}}."
+    },
+    "refund": {
+        "heading": "Refunds and questions",
+        "terms": "We refund the full price if you ask within 14 days of the purchase and have used no more than 5 AI actions from that pack.",
+        "how": "Email {{email}} from the address of your account. The purchase number helps us find the payment faster."
+    }
+}
