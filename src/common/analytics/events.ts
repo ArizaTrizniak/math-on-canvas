@@ -7,7 +7,7 @@
 import type { LanguageCode } from '@/lib/i18n/constants'
 
 /** Where the sign-in prompt (menu or modal) was opened from. */
-export const AUTH_MODAL_TRIGGERS = ['landing', 'pricing', 'catalog', 'session_expired'] as const
+export const AUTH_MODAL_TRIGGERS = ['landing', 'pricing', 'catalog', 'purchases', 'session_expired'] as const
 export type AuthModalTrigger = (typeof AUTH_MODAL_TRIGGERS)[number]
 
 export type AuthMethod = 'email' | 'google'

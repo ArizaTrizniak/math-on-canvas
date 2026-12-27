@@ -14,6 +14,7 @@ const stagingProxyRewrites = STAGING_API_PROXY
   ? [
       { source: "/catalog/:path*", destination: `${STAGING_API_PROXY}/catalog/:path*` },
       { source: "/documents/:path*", destination: `${STAGING_API_PROXY}/documents/:path*` },
+      { source: "/billing/:path*", destination: `${STAGING_API_PROXY}/billing/:path*` },
     ]
   : [];
 
