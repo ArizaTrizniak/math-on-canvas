@@ -6,7 +6,7 @@ export interface Tier {
     featureKeys: string[]
 }
 
-const GUEST_FEATURES = ['editor', 'latex', 'shapes3d', 'shapes2d', 'text', 'tools', 'export', 'catalog', 'languages']
+const GUEST_FEATURES = ['editor', 'latex', 'shapes3d', 'shapes2d', 'text', 'tools', 'export', 'catalog', 'languages', 'sell']
 
 export const TIERS: Tier[] = [
     {

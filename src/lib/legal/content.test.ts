@@ -3,6 +3,10 @@ import { LANGUAGES, type LanguageCode } from '@/lib/i18n/constants'
 import { BASE_URL, LEGAL_SLUGS, OG_IMAGE, SUPPORT_EMAIL } from '@/lib/site'
 import { TIERS } from '@/lib/pricing/tiers'
 import { buildLegalMetadata, getLegalContent, getLegalPage, interpolateLegalText } from './content'
+import landingEN from '@/lib/i18n/locales/en/landing.json'
+import landingRU from '@/lib/i18n/locales/ru/landing.json'
+import landingES from '@/lib/i18n/locales/es/landing.json'
+import landingDE from '@/lib/i18n/locales/de/landing.json'
 import pricingEN from '@/lib/i18n/locales/en/pricing.json'
 import pricingRU from '@/lib/i18n/locales/ru/pricing.json'
 import pricingES from '@/lib/i18n/locales/es/pricing.json'
@@ -15,7 +19,30 @@ const PRICING_BY_LANG: Record<LanguageCode, typeof pricingEN> = {
     de: pricingDE,
 }
 
+const FAQ_BY_LANG = {
+    en: landingEN.faq.items,
+    ru: landingRU.faq.items,
+    es: landingES.faq.items,
+    de: landingDE.faq.items,
+}
+
+const SELLING_RULES_BY_LANG: Record<LanguageCode, { allowed: RegExp; templateLimit: string }> = {
+    en: { allowed: /you (may|can also) sell (the|your) materials/i, templateLimit: 'A new title, color or size alone is not enough.' },
+    ru: { allowed: /материалы.* можно (и )?продавать/i, templateLimit: 'Одного нового названия, цвета или размера недостаточно.' },
+    es: { allowed: /puedes vender (los|tus) materiales/i, templateLimit: 'No basta con cambiar solo el título, el color o el tamaño.' },
+    de: { allowed: /Sie dürfen (die|Ihre) Materialien.* verkaufen/i, templateLimit: 'Nur ein neuer Titel, eine neue Farbe oder eine neue Größe reicht nicht aus.' },
+}
+
 describe('legal content & metadata', () => {
+    it.each(LANGUAGES.map(({ code }) => code))('the Terms and the FAQ allow selling own materials and limit catalog templates: %s', (code) => {
+        const terms = getLegalPage(code, 'terms').sections.flatMap((section) => section.paragraphs).join(' ')
+        const { allowed, templateLimit } = SELLING_RULES_BY_LANG[code]
+        for (const text of [terms, FAQ_BY_LANG[code].license.a]) {
+            expect(text).toMatch(allowed)
+            expect(text).toContain(templateLimit)
+        }
+    })
+
     it('provides complete localized content for all 4 languages and all 3 legal slugs', () => {
         for (const { code } of LANGUAGES) {
             const bundle = getLegalContent(code)
@@ -74,6 +101,10 @@ describe('legal content & metadata', () => {
 })
 
 describe('pricing tiers & locales', () => {
+    it.each(['guest', 'free'])('the %s card says that own materials may be sold', (id) => {
+        expect(TIERS.find((tier) => tier.id === id)?.featureKeys).toContain('sell')
+    })
+
     it('defines every tier and feature key across all 4 locales', () => {
         for (const { code } of LANGUAGES) {
             const t = PRICING_BY_LANG[code]
