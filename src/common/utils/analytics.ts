@@ -75,8 +75,8 @@ export const syncInternalFromRole = (role: string | undefined): void => {
     })
 }
 
-/** The backend creates ids as `usr_` and random hex. Anything else, an email above all, must not reach GA4. */
-const ACCOUNT_ID = /^usr_\w+$/
+/** The backend creates ids as `usr_` and 12 random hex characters. Anything else, an email above all, must not reach GA4. */
+const ACCOUNT_ID = /^usr_[0-9a-f]{12}$/
 
 let currentUserId: string | null = null
 

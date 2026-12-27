@@ -363,13 +363,13 @@ describe('analytics', () => {
 
         it('waits for the region and keeps its place before the event', async () => {
             const { initAnalytics, setAnalyticsUserId, trackAnalyticsEvent } = await import('./analytics')
-            setAnalyticsUserId('usr_1')
+            setAnalyticsUserId('usr_0123456789ab')
             trackAnalyticsEvent('login')
             expect(gtag).not.toHaveBeenCalled()
 
             await initAnalytics()
 
-            const set = gtag.mock.calls.findIndex(([, value]) => value?.user_id === 'usr_1')
+            const set = gtag.mock.calls.findIndex(([, value]) => value?.user_id === 'usr_0123456789ab')
             expect(gtag.mock.invocationCallOrder[set]).toBeLessThan(event.mock.invocationCallOrder[0])
         })
 
@@ -378,7 +378,7 @@ describe('analytics', () => {
             const { initAnalytics, setAnalyticsUserId } = await import('./analytics')
             await initAnalytics()
 
-            setAnalyticsUserId('usr_1')
+            setAnalyticsUserId('usr_0123456789ab')
 
             expect(gtag).not.toHaveBeenCalled()
         })
@@ -390,6 +390,8 @@ describe('analytics', () => {
             setAnalyticsUserId(null)
             setAnalyticsUserId('teacher@example.com')
             setAnalyticsUserId('usr_teacher@example.com')
+            setAnalyticsUserId('usr_Jane_Smith')
+            setAnalyticsUserId('usr_0123')
 
             expect(userIdCalls()).toEqual([])
         })
