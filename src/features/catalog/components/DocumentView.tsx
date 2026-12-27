@@ -6,6 +6,9 @@ import { categoryGlyph, resolveDocumentCategory } from '../taxonomy'
 import { formatCompactCount, sheetOrientation } from '../format'
 import { buildPageStrip, formatRelativeDate } from '../docPage'
 import { documentLocalizedMeta } from '../seo/metadata'
+import { buildThumbnailUrl } from '../thumbnail'
+import { DownloadButton } from '../download/DownloadButton'
+import { isDownloadable } from '../download/isDownloadable'
 import { OpenInEditorCTA } from './OpenInEditorCTA'
 import { ViewBeacon } from './ViewBeacon'
 import { RelatedRow } from './RelatedRow'
@@ -87,6 +90,20 @@ export function DocumentView({ doc, lang, related }: Props) {
               documentId={doc.documentId}
               label={strings.open}
             />
+            {isDownloadable(doc) && (
+              <DownloadButton
+                className="catalog-doc__download"
+                target={{
+                  documentId: doc.documentId,
+                  title,
+                  thumbnailUrl: buildThumbnailUrl(doc.thumbnailS3Key),
+                  sheetCount: doc.metadata?.pageCount || null,
+                  language: doc.language,
+                }}
+                location="catalog-document"
+                label={strings.download.button}
+              />
+            )}
             <ShareButton label={strings.share} copiedLabel={strings.shareCopied} className="catalog-doc__share" />
           </div>
           <GuestOnly>
@@ -96,7 +113,7 @@ export function DocumentView({ doc, lang, related }: Props) {
           <dl className="catalog-doc__facts">
             <div>
               <dt>{s.format}</dt>
-              <dd>{orientation === 'portrait' ? `A4 ▯ ${s.portrait}` : `A4 ▭ ${s.landscape}`}</dd>
+              <dd>{orientation === 'portrait' ? `▯ ${s.portrait}` : `▭ ${s.landscape}`}</dd>
             </div>
             {doc.metadata?.pageCount ? (
               <div>

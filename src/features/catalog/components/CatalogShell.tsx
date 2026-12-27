@@ -13,6 +13,7 @@ import commonDE from '@/lib/i18n/locales/de/common.json'
 import LanguageSwitch from '@/app/(marketing)/landing/widgets/LanguageSwitch/LandingLanguageSwitch'
 import { LandingAuthSlot } from '@/app/(marketing)/landing/widgets/LandingAuthSlot/LandingAuthSlot'
 import { LandingCTALink } from '@/app/(marketing)/landing/widgets/LandingCTALink/LandingCTALink'
+import { DownloadProvider } from '../download/DownloadProvider'
 import { getCatalogStrings } from '../i18n'
 import { LEGAL_SLUGS } from '@/lib/site'
 import { getLegalContent } from '@/lib/legal/content'
@@ -80,7 +81,11 @@ export function CatalogShell({ lang, pathSuffix, children }: Props) {
         </div>
       </header>
 
-      <main className="catalog-shell__main catalog-shell__container">{children}</main>
+      <main className="catalog-shell__main catalog-shell__container">
+        <DownloadProvider lang={lang} strings={tCatalog.download} openLabel={tCatalog.open}>
+          {children}
+        </DownloadProvider>
+      </main>
 
       <footer className="catalog-shell__footer">
         <div className="catalog-shell__container catalog-shell__footer-inner">

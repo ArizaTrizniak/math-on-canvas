@@ -1,11 +1,11 @@
 {
   "meta": {
     "hubTitle": "Plantillas de diagramas y fórmulas matemáticas | Math on Canvas",
-    "hubDescription": "Explora diagramas matemáticos, figuras geométricas y pósters de fórmulas listos para usar. Abre cualquier plantilla en el editor y personalízala."
+    "hubDescription": "Explora diagramas matemáticos, figuras geométricas y pósters de fórmulas listos para usar. Descárgalos gratis en PDF, PNG o SVG o modifícalos en el editor."
   },
   "nav": "Catálogo",
   "hubHeadline": "Plantillas y ejemplos matemáticos",
-  "hubIntro": "Diagramas matemáticos y pósters de fórmulas listos para usar. Abre cualquiera en el editor y adáptalo a tu lección.",
+  "hubIntro": "Diagramas matemáticos y pósters de fórmulas listos para usar. Descárgalos gratis en PDF, PNG o SVG o modifícalos en el editor.",
   "popular": "Popular",
   "filters": { "category": "Categoría", "language": "Idioma", "sort": "Ordenar", "allCategories": "Todas las categorías", "allLanguages": "Todos los idiomas", "newest": "Más recientes", "mostLiked": "Más valorados", "mostViewed": "Más vistos", "reset": "Restablecer filtros", "all": "Todas", "removeFilter": "Quitar filtro {label}", "resetAll": "Borrar todo", "sortGroup": "Ordenación", "relevance": "Más relevantes" },
   "search": { "label": "Buscar en el catálogo", "placeholder": "Tema o título, p. ej.: triángulos", "submit": "Buscar", "clear": "Borrar búsqueda", "tooShort": "Escribe al menos 2 letras o dígitos.", "tooLong": "La búsqueda es demasiado larga: hasta 100 caracteres.", "found": "Resultados: {count}", "emptyTitle": "No se encontró nada para «{q}»", "emptyBody": "Revisa la ortografía, prueba otra palabra o quita algunos filtros." },
@@ -23,7 +23,34 @@
   "stats": { "views": "Vistas", "likes": "Me gusta", "pages": "{count} pág." },
   "emptyState": { "title": "No se encontró nada", "body": "Prueba a quitar algunos filtros o elige otro tema.", "create": "Crear tu propia hoja" },
   "pagination": { "label": "Paginación", "next": "Siguiente →", "first": "← Volver al inicio" },
+  "download": {
+      "button": "Descargar",
+      "buttonFor": "Descargar: {title}",
+      "close": "Cerrar",
+      "formatGroup": "Formato",
+      "pdfHint": "Para imprimir",
+      "pngHint": "Imagen para diapositivas y chats",
+      "svgHint": "Vector para editar",
+      "sheetsGroup": "Qué hojas descargar",
+      "allSheets": "Todas las hojas (ZIP)",
+      "sheet": "Hoja {n}",
+      "submit": "Descargar {format}",
+      "preparing": "Preparando el archivo…",
+      "sheetCount": "Hojas: {count}",
+      "docLanguage": "Idioma: {language}",
+      "free": "Gratis · sin necesidad de cuenta",
+      "doneTitle": "Tu archivo se está descargando",
+      "saveAgain": "¿No se descargó? Guardar el archivo",
+      "editTitle": "¿Necesitas tus propios números o palabras?",
+      "editBody": "Abre esta hoja en el editor: la plantilla original no cambia y tendrás tu propia copia.",
+      "otherFormat": "Otro formato",
+      "errorTitle": "No se pudo preparar el archivo",
+      "errorBody": "Comprueba tu conexión e inténtalo de nuevo, o descarga el archivo desde el editor.",
+      "retry": "Intentar de nuevo"
+  },
   "doc": {
+      "metaTitle": "{title}: descargar gratis en PDF, PNG, SVG",
+      "metaDownload": "Descárgala gratis e imprímela o modifícala en línea.",
       "backToResults": "← Volver a los resultados",
       "updated": "actualizado {date}",
       "expand": "Ver más",
@@ -45,9 +72,9 @@
       "landscape": "horizontal",
       "howTo": {
           "title": "Cómo usarla",
-          "step1": "Abre la plantilla en el editor: tendrás tu propia copia editable",
-          "step2": "Cambia el texto, los números y las fórmulas para tu clase",
-          "step3": "Imprímela o expórtala a PDF"
+          "step1": "Si te sirve tal cual: descarga el PDF e imprímelo",
+          "step2": "Si quieres cambiarla: ábrela en el editor y tendrás tu propia copia",
+          "step3": "Edita el texto, los números y las fórmulas y descarga tu versión"
       },
       "allInCategory": "Todo en «{category}» →",
       "relatedTitle": "Plantillas similares"
@@ -67,11 +94,11 @@
   "categoryHub": {
     "heading": "Plantillas de {category}",
     "metaTitle": "Plantillas de {category} | Math on Canvas",
-    "metaDescription": "Explora diagramas, figuras y plantillas de fórmulas de {category} listas para usar. Abre cualquiera en el editor y personalízala."
+    "metaDescription": "Explora diagramas, figuras y plantillas de fórmulas de {category} listos para usar. Descárgalos gratis en PDF, PNG o SVG o modifícalos en el editor."
   },
   "tagHub": {
     "heading": "Plantillas etiquetadas \"{tag}\"",
     "metaTitle": "Plantillas matemáticas de {tag} | Math on Canvas",
-    "metaDescription": "Explora plantillas matemáticas etiquetadas \"{tag}\". Abre cualquiera en el editor y adáptala a tu lección."
+    "metaDescription": "Explora plantillas matemáticas etiquetadas \"{tag}\". Descárgalas gratis en PDF, PNG o SVG o modifícalas en el editor."
   }
 }

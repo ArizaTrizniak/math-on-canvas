@@ -16,6 +16,20 @@ describe('catalog locale files', () => {
     }
   })
 
+  it('have the same placeholders in every locale', () => {
+    const placeholders = (value: unknown): unknown =>
+      typeof value === 'string'
+        ? (value.match(/\{\w+\}/g) ?? []).sort()
+        : Object.fromEntries(Object.entries(value as object).map(([k, v]) => [k, placeholders(v)]))
+    const en = placeholders(getCatalogStrings('en'))
+    for (const { code } of LANGUAGES) expect(placeholders(getCatalogStrings(code)), code).toEqual(en)
+  })
+
+  it('include the download strings', () => {
+    expect(getCatalogStrings('en').download.submit).toBe('Download {format}')
+    expect(getCatalogStrings('ru').download.allSheets).toBe('Все листы (ZIP)')
+  })
+
   it('include the redesign strings', () => {
     const ru = getCatalogStrings('ru')
     expect(ru.emptyState.title).toBe('Ничего не нашлось')

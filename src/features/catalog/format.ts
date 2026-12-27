@@ -14,8 +14,8 @@ export function sheetOrientation(meta: MaybeMetadata): 'portrait' | 'landscape' 
   return meta?.orientation === 'landscape' ? 'landscape' : 'portrait'
 }
 
-/** "A4 · 2 стр." from a `{count}` template, or null when the page count is unknown. */
+/** "2 стр." from a `{count}` template, or null when the page count is unknown. */
 export function formatSheet(meta: MaybeMetadata, pagesLabel: string): string | null {
   if (!meta?.pageCount) return null
-  return `A4 · ${pagesLabel.replace('{count}', String(meta.pageCount))}`
+  return pagesLabel.replace('{count}', String(meta.pageCount))
 }

@@ -6,6 +6,8 @@ import { getCatalogStrings, getCategoryLabel } from '../i18n'
 import { categoryGlyph, resolveDocumentCategory } from '../taxonomy'
 import { formatCompactCount, formatSheet, sheetOrientation } from '../format'
 import type { DocumentSummary } from '../types'
+import { DownloadButton } from '../download/DownloadButton'
+import { isDownloadable } from '../download/isDownloadable'
 import { OpenInEditorCTA } from './OpenInEditorCTA'
 import './CatalogCard.css'
 
@@ -18,6 +20,7 @@ const MAX_TAGS = 3
 
 export function CatalogCard({ doc, lang }: Props) {
   const strings = getCatalogStrings(lang)
+  const title = localizedTitle(doc, lang)
   const href = `/${lang}/catalog/${buildSlug(doc.title, doc.documentId)}`
   const thumbnailUrl = buildThumbnailUrl(doc.thumbnailS3Key)
   const orientation = sheetOrientation(doc.metadata)
@@ -56,18 +59,34 @@ export function CatalogCard({ doc, lang }: Props) {
           </span>
         )}
 
-        <div className="catalog-card__veil">
+        <div className="catalog-card__actions">
           <OpenInEditorCTA
             className="catalog-card__open"
             documentId={doc.documentId}
             label={strings.open}
           />
+          {isDownloadable(doc) && (
+            <DownloadButton
+              className="catalog-card__download"
+              target={{
+                documentId: doc.documentId,
+                title,
+                thumbnailUrl,
+                sheetCount: doc.metadata?.pageCount || null,
+                language: doc.language,
+              }}
+              location="catalog-card"
+              label={strings.download.button}
+              ariaLabel={strings.download.buttonFor.replace('{title}', () => title)}
+              iconOnly
+            />
+          )}
         </div>
       </div>
 
       <div className="catalog-card__body">
         <Link href={href} className="catalog-card__link">
-          {localizedTitle(doc, lang)}
+          {title}
         </Link>
 
         {tags.length > 0 && (

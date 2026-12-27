@@ -1,11 +1,11 @@
 {
   "meta": {
     "hubTitle": "Vorlagen für Mathe-Diagramme und Formeln | Math on Canvas",
-    "hubDescription": "Durchsuchen Sie fertige Mathe-Diagramme, geometrische Figuren und Formel-Poster. Öffnen Sie eine Vorlage im Editor und gestalten Sie sie nach Ihren Wünschen."
+    "hubDescription": "Durchsuchen Sie fertige Mathe-Diagramme, geometrische Figuren und Formel-Poster. Kostenlos als PDF, PNG oder SVG herunterladen oder im Editor anpassen."
   },
   "nav": "Katalog",
   "hubHeadline": "Mathe-Vorlagen & Beispiele",
-  "hubIntro": "Fertige Mathe-Diagramme und Formel-Poster. Öffnen Sie beliebige im Editor und passen Sie sie für Ihre Unterrichtsstunde an.",
+  "hubIntro": "Fertige Mathe-Diagramme und Formel-Poster. Kostenlos als PDF, PNG oder SVG herunterladen oder im Editor anpassen.",
   "popular": "Beliebt",
   "filters": { "category": "Kategorie", "language": "Sprache", "sort": "Sortieren", "allCategories": "Alle Kategorien", "allLanguages": "Alle Sprachen", "newest": "Neueste", "mostLiked": "Beliebteste", "mostViewed": "Meistgesehen", "reset": "Filter zurücksetzen", "all": "Alle", "removeFilter": "Filter {label} entfernen", "resetAll": "Alle zurücksetzen", "sortGroup": "Sortierung", "relevance": "Beste Treffer" },
   "search": { "label": "Katalog durchsuchen", "placeholder": "Thema oder Titel, z. B. Dreiecke", "submit": "Suchen", "clear": "Suche löschen", "tooShort": "Geben Sie mindestens 2 Buchstaben oder Ziffern ein.", "tooLong": "Die Suche ist zu lang: höchstens 100 Zeichen.", "found": "Gefunden: {count}", "emptyTitle": "Keine Treffer für „{q}“", "emptyBody": "Prüfen Sie die Schreibweise, versuchen Sie ein anderes Wort oder entfernen Sie einige Filter." },
@@ -23,7 +23,34 @@
   "stats": { "views": "Aufrufe", "likes": "Likes", "pages": "{count} S." },
   "emptyState": { "title": "Nichts gefunden", "body": "Entfernen Sie einige Filter oder wählen Sie ein anderes Thema.", "create": "Eigenes Blatt erstellen" },
   "pagination": { "label": "Seitennavigation", "next": "Weiter →", "first": "← Zum Anfang" },
+  "download": {
+      "button": "Herunterladen",
+      "buttonFor": "Herunterladen: {title}",
+      "close": "Schließen",
+      "formatGroup": "Format",
+      "pdfHint": "Zum Drucken",
+      "pngHint": "Bild für Folien und Chats",
+      "svgHint": "Vektor zum Bearbeiten",
+      "sheetsGroup": "Welche Blätter",
+      "allSheets": "Alle Blätter (ZIP)",
+      "sheet": "Blatt {n}",
+      "submit": "{format} herunterladen",
+      "preparing": "Datei wird vorbereitet…",
+      "sheetCount": "Blätter: {count}",
+      "docLanguage": "Sprache: {language}",
+      "free": "Kostenlos · kein Konto erforderlich",
+      "doneTitle": "Ihre Datei wird heruntergeladen",
+      "saveAgain": "Kein Download? Datei speichern",
+      "editTitle": "Eigene Zahlen oder Wörter nötig?",
+      "editBody": "Öffnen Sie dieses Blatt im Editor: Die Vorlage bleibt unverändert, Sie erhalten eine eigene Kopie.",
+      "otherFormat": "Anderes Format",
+      "errorTitle": "Datei konnte nicht vorbereitet werden",
+      "errorBody": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder laden Sie die Datei im Editor herunter.",
+      "retry": "Erneut versuchen"
+  },
   "doc": {
+      "metaTitle": "{title}: PDF, PNG, SVG kostenlos herunterladen",
+      "metaDownload": "Kostenlos herunterladen und ausdrucken oder online bearbeiten.",
       "backToResults": "← Zurück zu den Ergebnissen",
       "updated": "aktualisiert {date}",
       "expand": "Mehr anzeigen",
@@ -45,9 +72,9 @@
       "landscape": "Querformat",
       "howTo": {
           "title": "So funktioniert’s",
-          "step1": "Öffnen Sie die Vorlage im Editor – Sie erhalten eine eigene bearbeitbare Kopie",
-          "step2": "Passen Sie Text, Zahlen und Formeln an Ihre Stunde an",
-          "step3": "Drucken oder als PDF exportieren"
+          "step1": "Passt so: PDF herunterladen und ausdrucken",
+          "step2": "Etwas ändern: im Editor öffnen, Sie erhalten eine eigene Kopie",
+          "step3": "Text, Zahlen und Formeln anpassen und Ihre Version herunterladen"
       },
       "allInCategory": "Alle in „{category}“ →",
       "relatedTitle": "Ähnliche Vorlagen"
@@ -67,11 +94,11 @@
   "categoryHub": {
     "heading": "{category}-Vorlagen",
     "metaTitle": "{category}-Vorlagen | Math on Canvas",
-    "metaDescription": "Durchsuchen Sie fertige {category}-Diagramme, Figuren und Formel-Vorlagen. Öffnen Sie beliebige im Editor und gestalten Sie sie nach Ihren Wünschen."
+    "metaDescription": "Durchsuchen Sie fertige {category}-Diagramme, Figuren und Formel-Vorlagen. Kostenlos als PDF, PNG oder SVG herunterladen oder im Editor anpassen."
   },
   "tagHub": {
     "heading": "Vorlagen mit dem Tag „{tag}“",
     "metaTitle": "Mathe-Vorlagen mit dem Tag {tag} | Math on Canvas",
-    "metaDescription": "Mathe-Vorlagen mit dem Tag „{tag}“. Öffnen Sie beliebige im Editor und passen Sie sie für Ihre Unterrichtsstunde an."
+    "metaDescription": "Mathe-Vorlagen mit dem Tag „{tag}“. Kostenlos als PDF, PNG oder SVG herunterladen oder im Editor anpassen."
   }
 }

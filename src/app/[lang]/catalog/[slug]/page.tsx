@@ -5,7 +5,7 @@ import { LANGUAGES, type LanguageCode } from '@/lib/i18n/constants'
 import { getPublicDocumentMeta, listPublicDocuments } from '@/features/catalog/serverClient'
 import { isDocumentSlug, parseIdFromSlug } from '@/features/catalog/slug'
 import { DocumentView } from '@/features/catalog/components/DocumentView'
-import { documentLocalizedMeta, hreflangAlternates } from '@/features/catalog/seo/metadata'
+import { documentLocalizedMeta, documentSearchMeta, hreflangAlternates } from '@/features/catalog/seo/metadata'
 import { creativeWork, breadcrumbList } from '@/features/catalog/seo/jsonld'
 import { buildThumbnailUrl } from '@/features/catalog/thumbnail'
 import { getCatalogStrings, getCategoryLabel } from '@/features/catalog/i18n'
@@ -30,7 +30,7 @@ export async function generateMetadata({
         return { title: 'Not found' }
     }
 
-    const { title, description } = documentLocalizedMeta(doc, lang)
+    const { title, description } = documentSearchMeta(doc, lang)
     const canonical = `${BASE_URL}/${lang}/catalog/${slug}`
     const thumbnailUrl = buildThumbnailUrl(doc.thumbnailS3Key)
 

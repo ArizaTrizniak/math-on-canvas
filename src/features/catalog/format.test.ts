@@ -30,8 +30,8 @@ describe('sheetOrientation', () => {
 })
 
 describe('formatSheet', () => {
-  it('renders the format and page count', () => {
-    expect(formatSheet({ orientation: 'portrait', pageCount: 2 }, '{count} стр.')).toBe('A4 · 2 стр.')
+  it('renders the page count without a paper size, which the catalog does not know', () => {
+    expect(formatSheet({ orientation: 'portrait', pageCount: 2 }, '{count} стр.')).toBe('2 стр.')
   })
 
   it('returns null without a page count', () => {

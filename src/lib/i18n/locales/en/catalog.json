@@ -1,11 +1,11 @@
 {
   "meta": {
     "hubTitle": "Math diagram & formula templates | Math on Canvas",
-    "hubDescription": "Browse ready-made math diagrams, geometry figures and formula posters. Open any template in the editor and make it yours."
+    "hubDescription": "Browse ready-made math diagrams, geometry figures and formula posters. Download as PDF, PNG or SVG for free, or customize it in the editor."
   },
   "nav": "Catalog",
   "hubHeadline": "Math templates & examples",
-  "hubIntro": "Ready-made math diagrams and formula posters. Open any one in the editor and adapt it to your lesson.",
+  "hubIntro": "Ready-made math diagrams and formula posters. Download as PDF, PNG or SVG for free, or customize it in the editor.",
   "popular": "Popular",
   "filters": { "category": "Category", "language": "Language", "sort": "Sort", "allCategories": "All categories", "allLanguages": "All languages", "newest": "Newest", "mostLiked": "Most liked", "mostViewed": "Most viewed", "reset": "Reset filters", "all": "All", "removeFilter": "Remove filter {label}", "resetAll": "Clear all", "sortGroup": "Sorting", "relevance": "Best match" },
   "search": { "label": "Search the catalog", "placeholder": "Topic or title, e.g. triangles", "submit": "Search", "clear": "Clear search", "tooShort": "Type at least 2 letters or digits.", "tooLong": "The query is too long: up to 100 characters.", "found": "Found: {count}", "emptyTitle": "Nothing found for “{q}”", "emptyBody": "Check the spelling, try another word or remove some filters." },
@@ -23,7 +23,34 @@
   "stats": { "views": "Views", "likes": "Likes", "pages": "{count} p." },
   "emptyState": { "title": "Nothing found", "body": "Try removing some filters or pick another topic.", "create": "Create your own sheet" },
   "pagination": { "label": "Pagination", "next": "Next →", "first": "← Back to start" },
+  "download": {
+      "button": "Download",
+      "buttonFor": "Download: {title}",
+      "close": "Close",
+      "formatGroup": "Format",
+      "pdfHint": "For printing",
+      "pngHint": "Picture for slides and chats",
+      "svgHint": "Vector for editing",
+      "sheetsGroup": "Which sheets",
+      "allSheets": "All sheets (ZIP)",
+      "sheet": "Sheet {n}",
+      "submit": "Download {format}",
+      "preparing": "Preparing the file…",
+      "sheetCount": "Sheets: {count}",
+      "docLanguage": "Language: {language}",
+      "free": "Free · no account required",
+      "doneTitle": "Your file is downloading",
+      "saveAgain": "Didn’t download? Save the file",
+      "editTitle": "Need your own numbers or words?",
+      "editBody": "Open this sheet in the editor. The template stays as it is, you get your own copy.",
+      "otherFormat": "Another format",
+      "errorTitle": "Could not prepare the file",
+      "errorBody": "Check your connection and try again, or download it from the editor.",
+      "retry": "Try again"
+  },
   "doc": {
+      "metaTitle": "{title}: free PDF, PNG, SVG download",
+      "metaDownload": "Download it for free and print, or edit it online.",
       "backToResults": "← Back to results",
       "updated": "updated {date}",
       "expand": "Show more",
@@ -45,9 +72,9 @@
       "landscape": "landscape",
       "howTo": {
           "title": "How to use",
-          "step1": "Open the template in the editor — you get your own editable copy",
-          "step2": "Change the text, numbers and formulas for your lesson",
-          "step3": "Print it or export to PDF"
+          "step1": "Ready as it is: download the PDF and print it",
+          "step2": "Want changes: open it in the editor, you get your own copy",
+          "step3": "Edit the text, numbers and formulas and download your version"
       },
       "allInCategory": "All in “{category}” →",
       "relatedTitle": "Similar templates"
@@ -67,11 +94,11 @@
   "categoryHub": {
     "heading": "{category} templates",
     "metaTitle": "{category} templates | Math on Canvas",
-    "metaDescription": "Browse ready-made {category} diagrams, figures and formula templates. Open any one in the editor and make it yours."
+    "metaDescription": "Browse ready-made {category} diagrams, figures and formula templates. Download as PDF, PNG or SVG for free, or customize it in the editor."
   },
   "tagHub": {
     "heading": "Templates tagged \"{tag}\"",
     "metaTitle": "{tag} math templates | Math on Canvas",
-    "metaDescription": "Browse math templates tagged \"{tag}\". Open any one in the editor and adapt it to your lesson."
+    "metaDescription": "Browse math templates tagged \"{tag}\". Download as PDF, PNG or SVG for free, or customize it in the editor."
   }
 }
