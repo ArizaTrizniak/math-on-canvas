@@ -27,11 +27,10 @@ const FAQ_BY_LANG = {
 }
 
 describe('legal content & metadata', () => {
-    it.each(LANGUAGES.map(({ code }) => code))('allows selling own materials in the Terms, the FAQ and the pricing: %s', (code) => {
+    it.each(LANGUAGES.map(({ code }) => code))('allows selling own materials in the Terms and the FAQ: %s', (code) => {
         const terms = getLegalPage(code, 'terms').sections.flatMap((section) => section.paragraphs).join(' ')
         expect(terms).toContain('Teachers Pay Teachers')
         expect(FAQ_BY_LANG[code].license.a).toContain('Teachers Pay Teachers')
-        expect(PRICING_BY_LANG[code].features.sell).toBeTruthy()
     })
 
     it('provides complete localized content for all 4 languages and all 3 legal slugs', () => {
@@ -92,6 +91,10 @@ describe('legal content & metadata', () => {
 })
 
 describe('pricing tiers & locales', () => {
+    it.each(['guest', 'free'])('the %s card says that own materials may be sold', (id) => {
+        expect(TIERS.find((tier) => tier.id === id)?.featureKeys).toContain('sell')
+    })
+
     it('defines every tier and feature key across all 4 locales', () => {
         for (const { code } of LANGUAGES) {
             const t = PRICING_BY_LANG[code]
