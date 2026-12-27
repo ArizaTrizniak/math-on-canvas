@@ -3,6 +3,10 @@ import { LANGUAGES, type LanguageCode } from '@/lib/i18n/constants'
 import { BASE_URL, LEGAL_SLUGS, OG_IMAGE, SUPPORT_EMAIL } from '@/lib/site'
 import { TIERS } from '@/lib/pricing/tiers'
 import { buildLegalMetadata, getLegalContent, getLegalPage, interpolateLegalText } from './content'
+import landingEN from '@/lib/i18n/locales/en/landing.json'
+import landingRU from '@/lib/i18n/locales/ru/landing.json'
+import landingES from '@/lib/i18n/locales/es/landing.json'
+import landingDE from '@/lib/i18n/locales/de/landing.json'
 import pricingEN from '@/lib/i18n/locales/en/pricing.json'
 import pricingRU from '@/lib/i18n/locales/ru/pricing.json'
 import pricingES from '@/lib/i18n/locales/es/pricing.json'
@@ -15,7 +19,21 @@ const PRICING_BY_LANG: Record<LanguageCode, typeof pricingEN> = {
     de: pricingDE,
 }
 
+const FAQ_BY_LANG = {
+    en: landingEN.faq.items,
+    ru: landingRU.faq.items,
+    es: landingES.faq.items,
+    de: landingDE.faq.items,
+}
+
 describe('legal content & metadata', () => {
+    it.each(LANGUAGES.map(({ code }) => code))('allows selling own materials in the Terms, the FAQ and the pricing: %s', (code) => {
+        const terms = getLegalPage(code, 'terms').sections.flatMap((section) => section.paragraphs).join(' ')
+        expect(terms).toContain('Teachers Pay Teachers')
+        expect(FAQ_BY_LANG[code].license.a).toContain('Teachers Pay Teachers')
+        expect(PRICING_BY_LANG[code].features.sell).toBeTruthy()
+    })
+
     it('provides complete localized content for all 4 languages and all 3 legal slugs', () => {
         for (const { code } of LANGUAGES) {
             const bundle = getLegalContent(code)
