@@ -94,7 +94,7 @@
                         "El paquete de IA cuesta $5 (USD) e incluye 50 acciones de IA en la herramienta de crucigramas. Es un pago único, no una suscripción, y no se renueva. El impuesto sobre las ventas, si corresponde, se añade al pagar. Los pagos los procesa Stripe.",
                         "Una acción de IA es una solicitud de IA en la herramienta de crucigramas, por ejemplo rellenar un crucigrama o reemplazar una palabra. Si una solicitud de IA falla, la acción vuelve a tu saldo.",
                         "Las acciones de IA no caducan. Solo funcionan en la herramienta de crucigramas, pertenecen a la cuenta que las compró y no se pueden pasar a otra cuenta ni cambiar por dinero. Si tienes más de un paquete, primero se usan las acciones del paquete más antiguo.",
-                        "Cuando la compra esté abierta, solo estará disponible para clientes de Estados Unidos."
+                        "Cuando la compra esté abierta, el paquete de IA estará disponible en la mayoría de los países. Stripe no acepta compras desde algunos países."
                     ]
                 },
                 {

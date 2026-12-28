@@ -94,7 +94,7 @@
                         "The AI pack costs $5 (USD) and gives 50 AI actions in the crossword tool. It is a one-time payment, not a subscription, and it never renews. Sales tax, if it applies, is added at checkout. Payments are processed by Stripe.",
                         "One AI action is one AI request in the crossword tool, such as filling a crossword or replacing one word. If an AI request fails, the action goes back to your balance.",
                         "AI actions do not expire. They work only in the crossword tool, belong to the account that bought them, cannot be moved to another account, and cannot be exchanged for money. If you have more than one pack, actions from the oldest pack are used first.",
-                        "When purchases are open, they are limited to customers in the United States."
+                        "When purchases are open, the AI pack is available in most countries. Stripe does not accept purchases from some countries."
                     ]
                 },
                 {

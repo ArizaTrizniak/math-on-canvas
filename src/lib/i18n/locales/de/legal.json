@@ -94,7 +94,7 @@
                         "Das KI-Paket kostet $5 (USD) und enthält 50 KI-Aktionen im Kreuzworträtsel-Tool. Es ist eine Einmalzahlung, kein Abo, und verlängert sich nicht. Umsatzsteuer wird, falls fällig, beim Bezahlen hinzugefügt. Zahlungen wickelt Stripe ab.",
                         "Eine KI-Aktion ist eine KI-Anfrage im Kreuzworträtsel-Tool, zum Beispiel ein Rätsel füllen oder ein Wort ersetzen. Schlägt eine KI-Anfrage fehl, geht die Aktion an Ihr Guthaben zurück.",
                         "KI-Aktionen verfallen nicht. Sie gelten nur im Kreuzworträtsel-Tool, gehören dem Konto, das sie gekauft hat, und können weder auf ein anderes Konto übertragen noch in Geld umgetauscht werden. Wenn Sie mehrere Pakete haben, werden zuerst die Aktionen des ältesten Pakets verbraucht.",
-                        "Sobald Käufe möglich sind, stehen sie nur Kunden in den USA offen."
+                        "Sobald der Kauf möglich ist, ist das KI-Paket in den meisten Ländern erhältlich. Aus einigen Ländern nimmt Stripe keine Käufe an."
                     ]
                 },
                 {
