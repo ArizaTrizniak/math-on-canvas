@@ -75,6 +75,22 @@ export const syncInternalFromRole = (role: string | undefined): void => {
     })
 }
 
+/** The backend creates ids as `usr_` and 12 random hex characters. Anything else, an email above all, must not reach GA4. */
+const ACCOUNT_ID = /^usr_[0-9a-f]{12}$/
+
+let currentUserId: string | null = null
+
+/**
+ * Joins the visits of one account from several browsers; the editor does the same. Null after a sign-out.
+ * Without a sign-in nothing is sent: `null` would add an empty `uid` to every hit of a guest.
+ */
+export const setAnalyticsUserId = (userId: string | null): void => {
+    const next = userId && ACCOUNT_ID.test(userId) ? userId : null
+    if (next === currentUserId) return
+    currentUserId = next
+    whenAnalyticsRuns(() => ReactGA.gtag('set', { user_id: next }))
+}
+
 const startGa4 = () => {
     const internal = isInternal()
     // gtag `config` sends its own page_view unless told not to; the first page_view comes from
