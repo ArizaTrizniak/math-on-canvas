@@ -1,0 +1,196 @@
+.landing__poster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 48px;
+    align-items: center;
+    width: 100%;
+    max-width: 1880px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 48px 56px;
+    border: 1px solid #e5e7eb;
+    border-top: 3px solid var(--accent-warm);
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+}
+
+.landing__poster-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.landing__poster-copy h2,
+.landing__poster-copy p {
+    margin: 0;
+}
+
+.landing__poster-copy h2 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.landing__poster-copy p {
+    color: #4b5563;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.landing__poster-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: poster-step;
+}
+
+.landing__poster-steps li {
+    position: relative;
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 4px 0 0 46px;
+    font-size: 17px;
+    line-height: 1.45;
+    counter-increment: poster-step;
+}
+
+/* The same numbered circles as in the video. */
+.landing__poster-steps li::before {
+    content: counter(poster-step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ff8f57;
+    color: #2c1604;
+    font-weight: 800;
+}
+
+.landing__poster-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+}
+
+.landing__poster-cta {
+    text-decoration: none;
+}
+
+.landing__poster-example {
+    color: var(--accent-cool);
+    font-size: 16px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+}
+
+.landing__poster-copy .landing__poster-note {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.landing__poster-play,
+.landing__poster-video {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
+}
+
+.landing__poster-play {
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: #fdf3e3;
+    cursor: pointer;
+}
+
+.landing .landing__poster-play:focus-visible,
+.landing .landing__poster-video:focus-visible {
+    outline: 3px solid var(--accent-cool);
+    outline-offset: 3px;
+    border-radius: 16px;
+}
+
+.landing__poster-play img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.landing__poster-video {
+    height: auto;
+    background: #fdf3e3;
+}
+
+.landing__poster-video--wide {
+    aspect-ratio: 16 / 9;
+}
+
+.landing__poster-video--vertical {
+    aspect-ratio: 9 / 16;
+}
+
+.landing__poster-cover {
+    position: relative;
+    display: block;
+}
+
+/* The bottom left corner is empty on both covers, so the icon hides nothing. */
+.landing__poster-play-icon {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+    fill: #0f172a;
+    transition: fill 120ms ease;
+}
+
+.landing__poster-play:hover .landing__poster-play-icon {
+    fill: var(--accent-cool);
+}
+
+.landing__poster-play-label {
+    display: block;
+    padding: 13px 16px;
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 120ms ease;
+}
+
+.landing__poster-play:hover .landing__poster-play-label {
+    background: var(--accent-cool);
+}
+
+@media (max-width: 1100px) {
+    .landing__poster {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 36px 32px;
+    }
+}
+
+@media (max-width: 720px) {
+    .landing__poster {
+        padding: 28px 20px;
+    }
+
+    .landing__poster-play,
+    .landing__poster-video {
+        max-width: 380px;
+        margin: 0 auto;
+    }
+}

@@ -100,6 +100,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
 export const config = {
     matcher: [
-        '/((?!api|_next|images|assets|favicon\\.ico).*)',
+        '/((?!api|_next|images|videos|assets|favicon\\.ico).*)',
     ],
 }

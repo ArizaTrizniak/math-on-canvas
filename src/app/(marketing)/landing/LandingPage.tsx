@@ -16,6 +16,7 @@ import { getLegalContent } from '@/lib/legal/content'
 import LanguageSwitch from './widgets/LanguageSwitch/LandingLanguageSwitch'
 import { LandingFilmstrip } from './widgets/LandingFilmstrip/LandingFilmstrip'
 import { LandingCTALink } from './widgets/LandingCTALink/LandingCTALink'
+import { LandingPoster } from './widgets/LandingPoster/LandingPoster'
 import { LandingCrossword } from './widgets/LandingCrossword/LandingCrossword'
 import { LandingAuthSlot } from './widgets/LandingAuthSlot/LandingAuthSlot'
 import {
@@ -147,6 +148,8 @@ export function LandingPage({ lang }: LandingPageProps) {
                 </section>
 
                 <LandingFilmstrip images={filmstripImages} label={t.preview.caption} />
+
+                <LandingPoster t={t.posterFromSheets} />
 
                 <LandingCrossword lang={lang} t={t.crossword} pricingLabel={t.cta.pricing} />
 

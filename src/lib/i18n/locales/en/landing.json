@@ -88,6 +88,21 @@
             }
         }
     },
+    "posterFromSheets": {
+        "title": "Big math posters from your regular printer",
+        "description": "Choose how many sheets your poster takes. The editor divides it into Letter or A4 pages, and you tape them into one poster that the whole class can see.",
+        "steps": [
+            "In the page size menu, choose “Poster from sheets…” and set the number of sheets.",
+            "Click “Download” and turn on splitting into sheets: each sheet becomes a page of the PDF.",
+            "Print the pages at 100% scale.",
+            "Trim the edges, overlap the sheets and tape them together."
+        ],
+        "cta": "Make a poster",
+        "example": "Open the poster from the video",
+        "note": "Free, no account needed.",
+        "play": "Watch the video, 35 seconds",
+        "videoLabel": "How to print a big poster on a regular printer"
+    },
     "crossword": {
         "badge": "New",
         "aiBadge": "With an AI helper",
@@ -220,7 +235,7 @@
             },
             "poster": {
                 "q": "Can I print at poster size?",
-                "a": "Yes. Choose the 11×17 poster format, or set each page to A4 or US Letter, portrait or landscape. Everything is vector, so it stays sharp at any size."
+                "a": "Yes, a regular printer is enough. In the page size menu, choose “Poster from sheets…”, and the editor divides the poster into Letter or A4 sheets. When you download the PDF, turn on splitting into sheets, then print the pages at 100% scale and tape them together. For a print shop, choose a large format such as 18×24 in, 24×36 in or A1 and download one page. Text, formulas and shapes stay sharp at any size."
             },
             "edit": {
                 "q": "Can I edit a diagram later?",

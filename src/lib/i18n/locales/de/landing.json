@@ -88,6 +88,21 @@
             }
         }
     },
+    "posterFromSheets": {
+        "title": "Große Mathe-Poster mit Ihrem normalen Drucker",
+        "description": "Wählen Sie, aus wie vielen Blättern Ihr Poster besteht. Der Editor teilt es in A4- oder Letter-Seiten, und Sie kleben sie zu einem Poster zusammen, das die ganze Klasse sehen kann.",
+        "steps": [
+            "Wählen Sie im Menü für das Seitenformat „Poster aus Blättern…“ und legen Sie die Anzahl der Blätter fest.",
+            "Klicken Sie auf „Herunterladen“ und schalten Sie die Aufteilung in Blätter ein: Jedes Blatt wird eine PDF-Seite.",
+            "Drucken Sie die Seiten in Originalgröße (100 %).",
+            "Schneiden Sie die Ränder ab, legen Sie die Blätter überlappend aneinander und kleben Sie sie zusammen."
+        ],
+        "cta": "Poster erstellen",
+        "example": "Poster aus dem Video öffnen",
+        "note": "Kostenlos und ohne Konto.",
+        "play": "Video ansehen, 35 Sekunden",
+        "videoLabel": "So drucken Sie ein großes Poster mit einem normalen Drucker"
+    },
     "crossword": {
         "badge": "Neu",
         "aiBadge": "Mit KI-Assistent",
@@ -220,7 +235,7 @@
             },
             "poster": {
                 "q": "Kann ich in Postergröße drucken?",
-                "a": "Ja. Wählen Sie das Posterformat 11×17 oder stellen Sie jede Seite auf A4 bzw. US Letter, Hoch- oder Querformat. Alles ist vektorbasiert und bleibt in jeder Größe scharf."
+                "a": "Ja, ein normaler Drucker genügt. Wählen Sie im Menü für das Seitenformat „Poster aus Blättern…“, und der Editor teilt das Poster in A4- oder Letter-Blätter. Schalten Sie beim Herunterladen der PDF die Aufteilung in Blätter ein, drucken Sie die Seiten in Originalgröße (100 %) und kleben Sie sie zusammen. Für eine Druckerei wählen Sie ein großes Format wie A1, 18×24 oder 24×36 Zoll und laden eine einzige Seite herunter. Text, Formeln und Figuren bleiben in jeder Größe scharf."
             },
             "edit": {
                 "q": "Kann ich ein Diagramm später bearbeiten?",

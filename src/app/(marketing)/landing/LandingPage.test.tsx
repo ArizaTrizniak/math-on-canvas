@@ -72,7 +72,8 @@ describe('LandingPage crosswords', () => {
 
     it.each(LANGUAGE_CODES)('%s: only links to the editor send cta_click', (lang) => {
         const links = [...render(lang).querySelectorAll('[data-sends-cta-click]')]
-        expect(new Set(links.map((link) => link.getAttribute('href')))).toEqual(new Set(['/editor']))
+        for (const link of links) expect(link.getAttribute('href')).toMatch(/^\/editor(\?doc=|$)/)
+        expect(links.length).toBeGreaterThan(0)
     })
 
     it.each(LANGUAGE_CODES)('%s: the crossword FAQ answer, and only it, links to pricing', (lang) => {
@@ -97,5 +98,29 @@ describe('LandingPage crosswords', () => {
         const [buy] = select(render(lang), '.landing__crossword-ai-actions').querySelectorAll('a')
         expect(buy.textContent).toBe(pricing[lang].tiers.aiPack.cta)
         expect(buy.getAttribute('href')).toBe('/editor')
+    })
+})
+
+describe('LandingPage poster from sheets', () => {
+    // The names of the menu item in the editor (toolbar.json, pageFormat.sheetsItem).
+    const MENU_ITEM = { en: 'Poster from sheets…', ru: 'Постер из листов…', es: 'Póster de hojas…', de: 'Poster aus Blättern…' }
+
+    it.each(LANGUAGE_CODES)('%s: the steps and the FAQ answer name the menu item of the editor', (lang) => {
+        const page = render(lang)
+        expect(page.querySelectorAll('.landing__poster-steps li')).toHaveLength(4)
+        expect(select(page, '.landing__poster-steps').textContent).toContain(MENU_ITEM[lang])
+        expect(matching(page, '.landing__faq-item', new RegExp(MENU_ITEM[lang]))).toHaveLength(1)
+    })
+
+    it.each(LANGUAGE_CODES)('%s: the buttons open the editor and the poster of the video', (lang) => {
+        const page = render(lang)
+        expect(select(page, '[data-testid="landing-poster"]').getAttribute('href')).toBe('/editor')
+        expect(select(page, '[data-testid="landing-poster-example"]').getAttribute('href')).toBe('/editor?doc=4e607050-012b-427d-8224-258c93811a16')
+    })
+
+    it('does not load the video before a click', () => {
+        const page = render('en')
+        expect(page.querySelector('video')).toBeNull()
+        expect(select(page, '.landing__poster-play').getAttribute('aria-label')).toBeTruthy()
     })
 })
