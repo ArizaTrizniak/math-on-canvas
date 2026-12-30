@@ -2,7 +2,7 @@
  * Typed analytics events of the site. A copy of the editor's `src/analytics/events.ts`
  * (math_poster_editor): the site and the editor write to the same GA4 property from the
  * same origin, so event names, params and allowed values must match (BL-0009).
- * The trigger list and the site-only `catalog_search` and `catalog_download*` events differ between the two apps.
+ * The trigger list and the site-only `video_play`, `catalog_search` and `catalog_download*` events differ between the two apps.
  */
 import type { LanguageCode } from '@/lib/i18n/constants'
 
@@ -18,7 +18,7 @@ export type SignUpFailureReason = 'email_exists' | 'weak_password' | 'invalid_co
 export type DownloadLocation = 'catalog-card' | 'catalog-document'
 export type DownloadKind = 'pdf' | 'png' | 'svg'
 export type DownloadFailureReason = 'not_found' | 'network' | 'render' | 'timeout'
-export type CtaLocation = 'landing' | 'header' | 'hero' | 'crossword' | 'catalog-header'
+export type CtaLocation = 'landing' | 'header' | 'hero' | 'crossword' | 'poster' | 'poster-example' | 'catalog-header'
 
 export type AnalyticsEvent =
     // Sign-in / sign-up funnel. `login` and `sign_up` are GA4 recommended event names;
@@ -31,6 +31,8 @@ export type AnalyticsEvent =
     | { name: 'sign_up'; method: AuthMethod; trigger?: AuthModalTrigger }
     // Site navigation
     | { name: 'cta_click'; location: CtaLocation }
+    // The poster video on the landing page: a click on the cover
+    | { name: 'video_play'; location: 'poster' }
     | { name: 'language_switch'; lang: LanguageCode }
     | { name: 'sign_out' }
     // Catalog search: only the size of the result. The query text is never sent (BL-0062).
@@ -51,7 +53,7 @@ export const EVENT_PROP_VALUES: Record<string, readonly string[]> = {
     // login_failed, sign_up_failed and catalog_download_failed share the GA4 `reason` dimension
     reason: ['invalid_credentials', 'not_confirmed', 'email_exists', 'weak_password', 'invalid_code', 'rate_limited', 'network', 'other', 'not_found', 'render', 'timeout'],
     step: ['submit', 'confirm'],
-    location: ['landing', 'header', 'hero', 'crossword', 'catalog-header', 'catalog-card', 'catalog-document'],
+    location: ['landing', 'header', 'hero', 'crossword', 'poster', 'poster-example', 'catalog-header', 'catalog-card', 'catalog-document'],
     lang: ['en', 'es', 'de', 'ru'],
     results_bucket: ['0', '1-5', '6+'],
     kind: ['pdf', 'png', 'svg'],

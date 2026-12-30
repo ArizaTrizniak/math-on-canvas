@@ -88,6 +88,21 @@
             }
         }
     },
+    "posterFromSheets": {
+        "title": "Pósteres grandes de matemáticas con tu impresora normal",
+        "description": "Elige cuántas hojas ocupa tu póster. El editor lo divide en páginas A4 o Letter y tú las pegas en un solo póster que ve toda la clase.",
+        "steps": [
+            "En el menú de tamaño de página, elige «Póster de hojas…» e indica el número de hojas.",
+            "Haz clic en «Descargar» y activa la división en hojas: cada hoja será una página del PDF.",
+            "Imprime las páginas a escala 100 %.",
+            "Recorta los bordes, superpón las hojas y pégalas."
+        ],
+        "cta": "Crear un póster",
+        "example": "Abrir el póster del vídeo",
+        "note": "Gratis y sin cuenta.",
+        "play": "Ver el vídeo, 35 segundos",
+        "videoLabel": "Cómo imprimir un póster grande con una impresora normal"
+    },
     "crossword": {
         "badge": "Novedad",
         "aiBadge": "Con asistente de IA",
@@ -220,7 +235,7 @@
             },
             "poster": {
                 "q": "¿Puedo imprimir en tamaño póster?",
-                "a": "Sí. Elige el formato de póster 11×17, o asigna a cada página A4 o US Letter, en vertical u horizontal. Todo es vectorial, así que se mantiene nítido a cualquier tamaño."
+                "a": "Sí, basta con una impresora normal. En el menú de tamaño de página, elige «Póster de hojas…» y el editor dividirá el póster en hojas A4 o Letter. Al descargar el PDF, activa la división en hojas, imprime las páginas a escala 100 % y pégalas. Para una imprenta, elige un formato grande, como A1, 18×24 o 24×36 pulgadas, y descarga una sola página. El texto, las fórmulas y las figuras se ven nítidos a cualquier tamaño."
             },
             "edit": {
                 "q": "¿Puedo editar un diagrama más adelante?",

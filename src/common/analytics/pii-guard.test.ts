@@ -20,6 +20,7 @@ const SAMPLES = {
     sign_up_failed: { name: 'sign_up_failed', step: 'confirm', reason: 'invalid_code' },
     sign_up: { name: 'sign_up', method: 'email', trigger: 'catalog' },
     cta_click: { name: 'cta_click', location: 'catalog-header' },
+    video_play: { name: 'video_play', location: 'poster' },
     language_switch: { name: 'language_switch', lang: 'ru' },
     sign_out: { name: 'sign_out' },
     catalog_search: { name: 'catalog_search', results_bucket: '6+' },
