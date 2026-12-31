@@ -31,12 +31,12 @@
     },
     "receipt": {
         "heading": "Verkäufer und Beleg",
-        "seller": "Die Zahlung nimmt Link entgegen, ein Dienst von Stripe. Link steht als Verkäufer auf dem Beleg (Sold through Link), und die Abbuchung auf Ihrem Kontoauszug beginnt mit LINK.COM*.",
+        "seller": "Die Zahlung nimmt Link entgegen, ein Dienst von Stripe. Auf dem Beleg steht Sold through Link, und die Abbuchung auf Ihrem Kontoauszug beginnt mit LINK.COM*. Verkäufer ist der Betreiber von Math on Canvas.",
         "receipt": "Der Beleg kommt an die E-Mail-Adresse, die Sie bei der Zahlung angegeben haben. Ihre Bestellungen finden Sie auch auf {{link}}."
     },
     "refund": {
         "heading": "Erstattung und Fragen",
-        "terms": "Wir erstatten den vollen Preis, wenn Sie innerhalb von 14 Tagen nach dem Kauf danach fragen und höchstens 5 KI-Aktionen aus diesem Paket genutzt haben.",
+        "terms": "Sie können ein Paket innerhalb von 14 Tagen nach dem Kauf ohne Angabe von Gründen zurückgeben. Wir erstatten den vollen Preis.",
         "how": "Schreiben Sie an {{email}} von der Adresse Ihres Kontos. Mit der Kaufnummer finden wir die Zahlung schneller."
     }
 }

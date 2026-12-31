@@ -23,7 +23,8 @@
                 {
                     "heading": "1. Full refund within 14 days",
                     "paragraphs": [
-                        "We refund the full price of an AI pack if you ask within 14 days of the purchase and have used no more than 5 AI actions from that pack."
+                        "You can return an AI pack for any reason within 14 days of the purchase. We refund the full price, no matter how many AI actions you have used.",
+                        "If an account buys packs and returns them again and again, we may stop selling to it."
                     ]
                 },
                 {
@@ -35,11 +36,12 @@
                 {
                     "heading": "3. How to request a refund",
                     "paragraphs": [
-                        "Email {{email}} from the address of your Math on Canvas account. If you write from another address, include your account email and the date of the purchase."
+                        "You do not need to give a reason. Email {{email}} from the address of your Math on Canvas account. If you write from another address, include your account email and the date of the purchase."
                     ],
                     "bullets": [
                         "We reply within 2 business days.",
-                        "Requests outside the conditions above are reviewed case by case."
+                        "We send the refund within 14 days of your request at the latest.",
+                        "Requests made after 14 days are reviewed case by case."
                     ]
                 },
                 {
@@ -57,7 +59,9 @@
                 {
                     "heading": "6. Refund processing time",
                     "paragraphs": [
-                        "Refunds go back to the original payment method through our payment provider, Stripe. Depending on your bank, the money appears within 5 to 10 business days."
+                        "Refunds go back to the original payment method through our payment provider, Stripe. Depending on your bank, the money appears within 5 to 10 business days.",
+                        "Link, the Stripe service that takes the payment, can also refund a purchase within 60 days under its own policy, for example if you did not get what you paid for.",
+                        "This policy does not limit the rights you have under the consumer law of your country."
                     ]
                 }
             ]

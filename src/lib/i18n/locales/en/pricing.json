@@ -43,7 +43,7 @@
         "aiActions": "50 AI actions in the crossword tool",
         "aiActionCost": "Filling a crossword or replacing one word uses 1 action",
         "aiNoExpiry": "Actions never expire",
-        "aiRefund": "Full refund within 14 days if you used 5 actions or fewer"
+        "aiRefund": "Full refund within 14 days, for any reason"
     },
     "billingNote": "The AI pack is a one-time payment, not a subscription. Sales tax, if any, is shown at checkout. Refund terms are in our",
     "refundLink": "Refund Policy",

@@ -31,12 +31,12 @@
     },
     "receipt": {
         "heading": "Vendedor y recibo",
-        "seller": "El pago lo cobra Link, un servicio de Stripe. Link figura como vendedor en el recibo (Sold through Link), y el cargo en tu extracto bancario empieza por LINK.COM*.",
+        "seller": "El pago lo cobra Link, un servicio de Stripe. En el recibo pone Sold through Link, y el cargo en tu extracto bancario empieza por LINK.COM*. El vendedor es el operador de Math on Canvas.",
         "receipt": "El recibo llega al correo que indicaste al pagar. Tus pedidos también están en {{link}}."
     },
     "refund": {
         "heading": "Reembolsos y preguntas",
-        "terms": "Reembolsamos el precio completo si lo pides en los 14 días posteriores a la compra y no has usado más de 5 acciones de IA de ese paquete.",
+        "terms": "Puedes devolver un paquete por cualquier motivo en los 14 días posteriores a la compra. Reembolsamos el precio completo.",
         "how": "Escribe a {{email}} desde la dirección de tu cuenta. Con el número de compra encontramos el pago más rápido."
     }
 }

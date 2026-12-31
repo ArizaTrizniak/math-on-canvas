@@ -31,12 +31,12 @@
     },
     "receipt": {
         "heading": "Seller and receipt",
-        "seller": "Payments are taken by Link, a Stripe service. It is the seller on the receipt (Sold through Link), and the charge on your bank statement starts with LINK.COM*.",
+        "seller": "Payments are taken by Link, a Stripe service. The receipt says Sold through Link, and the charge on your bank statement starts with LINK.COM*. The seller is the operator of Math on Canvas.",
         "receipt": "The receipt comes to the email address you entered at checkout. Your orders are also on {{link}}."
     },
     "refund": {
         "heading": "Refunds and questions",
-        "terms": "We refund the full price if you ask within 14 days of the purchase and have used no more than 5 AI actions from that pack.",
+        "terms": "You can return a pack for any reason within 14 days of the purchase. We refund the full price.",
         "how": "Email {{email}} from the address of your account. The purchase number helps us find the payment faster."
     }
 }

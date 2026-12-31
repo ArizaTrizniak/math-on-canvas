@@ -43,7 +43,7 @@
         "aiActions": "50 KI-Aktionen im Kreuzworträtsel-Tool",
         "aiActionCost": "Ein Rätsel füllen oder ein Wort ersetzen kostet 1 Aktion",
         "aiNoExpiry": "Aktionen verfallen nicht",
-        "aiRefund": "Volle Erstattung innerhalb von 14 Tagen, wenn höchstens 5 Aktionen genutzt wurden"
+        "aiRefund": "Volle Erstattung innerhalb von 14 Tagen ohne Angabe von Gründen"
     },
     "billingNote": "Das KI-Paket ist eine Einmalzahlung, kein Abo. Umsatzsteuer wird, falls fällig, beim Bezahlen angezeigt. Die Erstattungsbedingungen stehen in unserer",
     "refundLink": "Rückerstattungsrichtlinie",

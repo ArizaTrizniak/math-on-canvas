@@ -43,7 +43,7 @@
         "aiActions": "50 acciones de IA en la herramienta de crucigramas",
         "aiActionCost": "Rellenar un crucigrama o reemplazar una palabra usa 1 acción",
         "aiNoExpiry": "Las acciones no caducan",
-        "aiRefund": "Reembolso completo en 14 días si usaste 5 acciones o menos"
+        "aiRefund": "Reembolso completo en 14 días por cualquier motivo"
     },
     "billingNote": "El paquete de IA es un pago único, no una suscripción. El impuesto sobre las ventas, si corresponde, se muestra al pagar. Las condiciones de reembolso están en nuestra",
     "refundLink": "Política de reembolsos",
