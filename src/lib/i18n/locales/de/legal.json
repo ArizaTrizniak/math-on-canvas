@@ -23,7 +23,8 @@
                 {
                     "heading": "1. Volle Erstattung innerhalb von 14 Tagen",
                     "paragraphs": [
-                        "Wir erstatten den vollen Preis eines KI-Pakets, wenn Sie innerhalb von 14 Tagen nach dem Kauf danach fragen und höchstens 5 KI-Aktionen aus diesem Paket genutzt haben."
+                        "Sie können ein KI-Paket innerhalb von 14 Tagen nach dem Kauf ohne Angabe von Gründen zurückgeben. Wir erstatten den vollen Preis, egal wie viele KI-Aktionen Sie genutzt haben.",
+                        "Wenn ein Konto immer wieder Pakete kauft und zurückgibt, können wir den Verkauf an dieses Konto einstellen."
                     ]
                 },
                 {
@@ -35,11 +36,12 @@
                 {
                     "heading": "3. So fordern Sie eine Erstattung an",
                     "paragraphs": [
-                        "Schreiben Sie an {{email}} von der E-Mail-Adresse Ihres Math-on-Canvas-Kontos. Wenn Sie von einer anderen Adresse schreiben, nennen Sie die E-Mail-Adresse des Kontos und das Kaufdatum."
+                        "Sie müssen keinen Grund nennen. Schreiben Sie an {{email}} von der E-Mail-Adresse Ihres Math-on-Canvas-Kontos. Wenn Sie von einer anderen Adresse schreiben, nennen Sie die E-Mail-Adresse des Kontos und das Kaufdatum."
                     ],
                     "bullets": [
                         "Wir antworten innerhalb von 2 Werktagen.",
-                        "Anfragen außerhalb dieser Bedingungen prüfen wir im Einzelfall."
+                        "Wir senden die Erstattung spätestens 14 Tage nach Ihrer Anfrage.",
+                        "Anfragen nach Ablauf der 14 Tage prüfen wir im Einzelfall."
                     ]
                 },
                 {
@@ -57,7 +59,9 @@
                 {
                     "heading": "6. Bearbeitungszeit",
                     "paragraphs": [
-                        "Erstattungen gehen über unseren Zahlungsanbieter Stripe an die ursprüngliche Zahlungsmethode zurück. Je nach Bank ist das Geld nach 5 bis 10 Werktagen sichtbar."
+                        "Erstattungen gehen über unseren Zahlungsanbieter Stripe an die ursprüngliche Zahlungsmethode zurück. Je nach Bank ist das Geld nach 5 bis 10 Werktagen sichtbar.",
+                        "Link, der Stripe-Dienst, der die Zahlung entgegennimmt, kann einen Kauf innerhalb von 60 Tagen auch nach seinen eigenen Regeln erstatten, zum Beispiel wenn Sie nicht erhalten haben, wofür Sie bezahlt haben.",
+                        "Diese Richtlinie schränkt Ihre Rechte nach dem Verbraucherrecht Ihres Landes nicht ein."
                     ]
                 }
             ]

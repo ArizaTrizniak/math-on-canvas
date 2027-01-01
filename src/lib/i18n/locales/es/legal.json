@@ -23,7 +23,8 @@
                 {
                     "heading": "1. Reembolso completo en 14 días",
                     "paragraphs": [
-                        "Reembolsamos el precio completo de un paquete de IA si lo pides en los 14 días posteriores a la compra y no has usado más de 5 acciones de IA de ese paquete."
+                        "Puedes devolver un paquete de IA por cualquier motivo en los 14 días posteriores a la compra. Reembolsamos el precio completo, sin importar cuántas acciones de IA hayas usado.",
+                        "Si una cuenta compra y devuelve paquetes una y otra vez, podemos dejar de venderle."
                     ]
                 },
                 {
@@ -35,11 +36,12 @@
                 {
                     "heading": "3. Cómo pedir un reembolso",
                     "paragraphs": [
-                        "Escribe a {{email}} desde la dirección de tu cuenta de Math on Canvas. Si escribes desde otra dirección, indica el correo de tu cuenta y la fecha de la compra."
+                        "No hace falta indicar el motivo. Escribe a {{email}} desde la dirección de tu cuenta de Math on Canvas. Si escribes desde otra dirección, indica el correo de tu cuenta y la fecha de la compra."
                     ],
                     "bullets": [
                         "Respondemos en un plazo de 2 días hábiles.",
-                        "Las solicitudes fuera de estas condiciones se revisan caso por caso."
+                        "Enviamos el reembolso como máximo 14 días después de tu solicitud.",
+                        "Las solicitudes enviadas después de los 14 días se revisan caso por caso."
                     ]
                 },
                 {
@@ -57,7 +59,9 @@
                 {
                     "heading": "6. Plazo del reembolso",
                     "paragraphs": [
-                        "Los reembolsos vuelven al método de pago original a través de nuestro proveedor de pagos, Stripe. Según tu banco, el dinero aparece en un plazo de 5 a 10 días hábiles."
+                        "Los reembolsos vuelven al método de pago original a través de nuestro proveedor de pagos, Stripe. Según tu banco, el dinero aparece en un plazo de 5 a 10 días hábiles.",
+                        "Link, el servicio de Stripe que cobra el pago, también puede reembolsar una compra en un plazo de 60 días según su propia política, por ejemplo si no recibiste lo que pagaste.",
+                        "Esta política no limita los derechos que te da la ley de consumo de tu país."
                     ]
                 }
             ]
